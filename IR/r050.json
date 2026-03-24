@@ -1,0 +1,17 @@
+{
+  "rule_id": "R050",
+  "rule_type": "exception",
+  "priority": 10,
+  "conditions": {
+    "logic": "AND",
+    "items": [
+      {"field": "age", "operator": "greater_or_equal", "value": 60},
+      {"field": "fund_type", "operator": "in", "value": ["research", "development_fund"]}
+    ]
+  },
+  "effects": [
+    {"field": "transport_class", "action": "set", "value": "actual_cost", "unit": null}
+  ],
+  "exception_of": null,
+  "source_text": "年满60周岁使用科研经费出差可据实报销。"
+}

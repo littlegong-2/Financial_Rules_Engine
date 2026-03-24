@@ -1,0 +1,1693 @@
+[
+  {
+    "id": 1,
+    "policy": "北京大学国内差旅费管理暂行办法",
+    "nl": "因教学科研业务出差，一类人员可乘坐火车软席。",
+    "ir": {
+      "expense_type": "transport_intercity",
+      "rule_id": "PKU_DOMESTIC_TRAVEL_RESEARCH_TRAIN_CLASS1",
+      "rule_type": "default",
+      "priority": 10,
+      "conditions": {
+        "logic": "AND",
+        "items": [
+          {
+            "field": "business_type",
+            "operator": "equal",
+            "value": "teaching_research"
+          },
+          {
+            "field": "employee_level",
+            "operator": "equal",
+            "value": "class_1"
+          },
+          {
+            "field": "transport_type",
+            "operator": "equal",
+            "value": "train"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "field": "transport_class_train",
+          "action": "max_allowed",
+          "value": "soft_seat",
+          "value_type": "ordered_enum",
+          "enum_ref": "transport_class_train",
+          "on_violation": "reject",
+          "violation_message": "实际乘坐{actual_value}超出政策上限{max_value}，不予通过。"
+        }
+      ],
+      "exception_of": null,
+      "source_text": "因教学科研业务出差，一类人员可乘坐火车软席。"
+    }
+  },
+  {
+    "id": 2,
+    "policy": "北京大学国内差旅费管理暂行办法",
+    "nl": "因教学科研业务出差，一类人员可乘坐高铁/动车商务座",
+    "ir": {
+      "expense_type": "transport_intercity",
+      "rule_id": "PKU_DOMESTIC_TRAVEL_RESEARCH_HIGHSPEEDTRAIN_CLASS1",
+      "rule_type": "default",
+      "priority": 10,
+      "conditions": {
+        "logic": "AND",
+        "items": [
+          {
+            "field": "business_type",
+            "operator": "equal",
+            "value": "teaching_research"
+          },
+          {
+            "field": "employee_level",
+            "operator": "equal",
+            "value": "class_1"
+          },
+          {
+            "field": "transport_type",
+            "operator": "equal",
+            "value": "high_speed_train"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "field": "transport_class_high_speed_train",
+          "action": "max_allowed",
+          "value": "business_seat",
+          "value_type": "ordered_enum",
+          "enum_ref": "transport_class_high_speed_train",
+          "on_violation": "reject",
+          "violation_message": "实际乘坐{actual_value}超出政策上限{max_value}，不予通过。"
+        }
+      ],
+      "exception_of": null,
+      "source_text": "因教学科研业务出差，一类人员可乘坐高铁/动车商务座。"
+    }
+  },
+  {
+    "id": 3,
+    "policy": "北京大学国内差旅费管理暂行办法",
+    "nl": "因教学科研业务出差，一类人员可乘坐全列软席列车一等软座",
+    "ir": {
+      "expense_type": "transport_intercity",
+      "rule_id": "PKU_DOMESTIC_TRAVEL_RESEARCH_SOFTTRAIN_CLASS1",
+      "rule_type": "default",
+      "priority": 10,
+      "conditions": {
+        "logic": "AND",
+        "items": [
+          {
+            "field": "business_type",
+            "operator": "equal",
+            "value": "teaching_research"
+          },
+          {
+            "field": "employee_level",
+            "operator": "equal",
+            "value": "class_1"
+          },
+          {
+            "field": "transport_type",
+            "operator": "equal",
+            "value": "soft_train"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "field": "transport_class_soft_train",
+          "action": "max_allowed",
+          "value": "first_class_soft_seat",
+          "value_type": "ordered_enum",
+          "enum_ref": "transport_class_soft_train",
+          "on_violation": "reject",
+          "violation_message": "实际乘坐{actual_value}超出政策上限{max_value}，不予通过。"
+        }
+      ],
+      "exception_of": null,
+      "source_text": "因教学科研业务出差，一类人员可乘坐全列软席列车一等软座。"
+    }
+  },
+  {
+    "id": 4,
+    "policy": "北京大学国内差旅费管理暂行办法",
+    "nl": "因教学科研业务出差，一类人员可乘坐轮船一等舱",
+    "ir": {
+      "expense_type": "transport_intercity",
+      "rule_id": "PKU_DOMESTIC_TRAVEL_RESEARCH_SHIP_CLASS1",
+      "rule_type": "default",
+      "priority": 10,
+      "conditions": {
+        "logic": "AND",
+        "items": [
+          {
+            "field": "business_type",
+            "operator": "equal",
+            "value": "teaching_research"
+          },
+          {
+            "field": "employee_level",
+            "operator": "equal",
+            "value": "class_1"
+          },
+          {
+            "field": "transport_type",
+            "operator": "equal",
+            "value": "ship"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "field": "transport_class_ship",
+          "action": "max_allowed",
+          "value": "first_class_cabin",
+          "value_type": "ordered_enum",
+          "enum_ref": "transport_class_ship",
+          "on_violation": "reject",
+          "violation_message": "实际乘坐{actual_value}超出政策上限{max_value}，不予通过。"
+        }
+      ],
+      "exception_of": null,
+      "source_text": "因教学科研业务出差，一类人员可乘坐轮船一等舱。"
+    }
+  },
+  {
+    "id": 5,
+    "policy": "北京大学国内差旅费管理暂行办法",
+    "nl": "因教学科研业务出差，一类人员可乘坐飞机头等舱",
+    "ir": {
+      "expense_type": "transport_intercity",
+      "rule_id": "PKU_DOMESTIC_TRAVEL_RESEARCH_AIRPLANE_CLASS1",
+      "rule_type": "default",
+      "priority": 10,
+      "conditions": {
+        "logic": "AND",
+        "items": [
+          {
+            "field": "business_type",
+            "operator": "equal",
+            "value": "teaching_research"
+          },
+          {
+            "field": "employee_level",
+            "operator": "equal",
+            "value": "class_1"
+          },
+          {
+            "field": "transport_type",
+            "operator": "equal",
+            "value": "airplane"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "field": "transport_class_airplane",
+          "action": "max_allowed",
+          "value": "first_class",
+          "value_type": "ordered_enum",
+          "enum_ref": "transport_class_airplane",
+          "on_violation": "reject",
+          "violation_message": "实际乘坐{actual_value}超出政策上限{max_value}，不予通过。"
+        }
+      ],
+      "exception_of": null,
+      "source_text": "因教学科研业务出差，一类人员可乘坐飞机头等舱。"
+    }
+  },
+  {
+    "id": 6,
+    "policy": "北京大学国内差旅费管理暂行办法",
+    "nl": "因教学科研业务出差，二类人员可乘坐火车软席",
+    "ir": {
+      "expense_type": "transport_intercity",
+      "rule_id": "PKU_DOMESTIC_TRAVEL_RESEARCH_TRAIN_CLASS2",
+      "rule_type": "default",
+      "priority": 10,
+      "conditions": {
+        "logic": "AND",
+        "items": [
+          {
+            "field": "business_type",
+            "operator": "equal",
+            "value": "teaching_research"
+          },
+          {
+            "field": "employee_level",
+            "operator": "equal",
+            "value": "class_2"
+          },
+          {
+            "field": "transport_type",
+            "operator": "equal",
+            "value": "train"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "field": "transport_class_train",
+          "action": "max_allowed",
+          "value": "soft_seat",
+          "value_type": "ordered_enum",
+          "enum_ref": "transport_class_train",
+          "on_violation": "reject",
+          "violation_message": "实际乘坐{actual_value}超出政策上限{max_value}，不予通过。"
+        }
+      ],
+      "exception_of": null,
+      "source_text": "因教学科研业务出差，二类人员可乘坐火车软席。"
+    }
+  },
+  {
+    "id": 7,
+    "policy": "北京大学国内差旅费管理暂行办法",
+    "nl": "因教学科研业务出差，二类人员可乘坐高铁/动车一等座",
+    "ir": {
+      "expense_type": "transport_intercity",
+      "rule_id": "PKU_DOMESTIC_TRAVEL_RESEARCH_HIGHSPEEDTRAIN_CLASS2",
+      "rule_type": "default",
+      "priority": 10,
+      "conditions": {
+        "logic": "AND",
+        "items": [
+          {
+            "field": "business_type",
+            "operator": "equal",
+            "value": "teaching_research"
+          },
+          {
+            "field": "employee_level",
+            "operator": "equal",
+            "value": "class_2"
+          },
+          {
+            "field": "transport_type",
+            "operator": "equal",
+            "value": "high_speed_train"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "field": "transport_class_high_speed_train",
+          "action": "max_allowed",
+          "value": "first_class_seat",
+          "value_type": "ordered_enum",
+          "enum_ref": "transport_class_high_speed_train",
+          "on_violation": "reject",
+          "violation_message": "实际乘坐{actual_value}超出政策上限{max_value}，不予通过。"
+        }
+      ],
+      "exception_of": null,
+      "source_text": "因教学科研业务出差，二类人员可乘坐高铁/动车一等座。"
+    }
+  },
+  {
+    "id": 8,
+    "policy": "北京大学国内差旅费管理暂行办法",
+    "nl": "因教学科研业务出差，二类人员可乘坐全列软席列车一等软座",
+    "ir": {
+      "expense_type": "transport_intercity",
+      "rule_id": "PKU_DOMESTIC_TRAVEL_RESEARCH_SOFTTRAIN_CLASS2",
+      "rule_type": "default",
+      "priority": 10,
+      "conditions": {
+        "logic": "AND",
+        "items": [
+          {
+            "field": "business_type",
+            "operator": "equal",
+            "value": "teaching_research"
+          },
+          {
+            "field": "employee_level",
+            "operator": "equal",
+            "value": "class_2"
+          },
+          {
+            "field": "transport_type",
+            "operator": "equal",
+            "value": "soft_train"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "field": "transport_class_soft_train",
+          "action": "max_allowed",
+          "value": "first_class_soft_seat",
+          "value_type": "ordered_enum",
+          "enum_ref": "transport_class_soft_train",
+          "on_violation": "reject",
+          "violation_message": "实际乘坐{actual_value}超出政策上限{max_value}，不予通过。"
+        }
+      ],
+      "exception_of": null,
+      "source_text": "因教学科研业务出差，二类人员可乘坐全列软席列车一等软座。"
+    }
+  },
+  {
+    "id": 9,
+    "policy": "北京大学国内差旅费管理暂行办法",
+    "nl": "因教学科研业务出差，二类人员可乘坐轮船二等舱",
+    "ir": {
+      "expense_type": "transport_intercity",
+      "rule_id": "PKU_DOMESTIC_TRAVEL_RESEARCH_SHIP_CLASS2",
+      "rule_type": "default",
+      "priority": 10,
+      "conditions": {
+        "logic": "AND",
+        "items": [
+          {
+            "field": "business_type",
+            "operator": "equal",
+            "value": "teaching_research"
+          },
+          {
+            "field": "employee_level",
+            "operator": "equal",
+            "value": "class_2"
+          },
+          {
+            "field": "transport_type",
+            "operator": "equal",
+            "value": "ship"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "field": "transport_class_ship",
+          "action": "max_allowed",
+          "value": "second_class_cabin",
+          "value_type": "ordered_enum",
+          "enum_ref": "transport_class_ship",
+          "on_violation": "reject",
+          "violation_message": "实际乘坐{actual_value}超出政策上限{max_value}，不予通过。"
+        }
+      ],
+      "exception_of": null,
+      "source_text": "因教学科研业务出差，二类人员可乘坐轮船二等舱。"
+    }
+  },
+  {
+    "id": 10,
+    "policy": "北京大学国内差旅费管理暂行办法",
+    "nl": "因教学科研业务出差，二类人员可乘坐飞机公务舱",
+    "ir": {
+      "expense_type": "transport_intercity",
+      "rule_id": "PKU_DOMESTIC_TRAVEL_RESEARCH_AIRPLANE_CLASS2",
+      "rule_type": "default",
+      "priority": 10,
+      "conditions": {
+        "logic": "AND",
+        "items": [
+          {
+            "field": "business_type",
+            "operator": "equal",
+            "value": "teaching_research"
+          },
+          {
+            "field": "employee_level",
+            "operator": "equal",
+            "value": "class_2"
+          },
+          {
+            "field": "transport_type",
+            "operator": "equal",
+            "value": "airplane"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "field": "transport_class_airplane",
+          "action": "max_allowed",
+          "value": "business_class",
+          "value_type": "ordered_enum",
+          "enum_ref": "transport_class_airplane",
+          "on_violation": "reject",
+          "violation_message": "实际乘坐{actual_value}超出政策上限{max_value}，不予通过。"
+        }
+      ],
+      "exception_of": null,
+      "source_text": "因教学科研业务出差，二类人员可乘坐飞机公务舱。"
+    }
+  },
+  {
+    "id": 11,
+    "policy": "北京大学国内差旅费管理暂行办法",
+    "nl": "因教学科研业务出差，三类人员可乘坐火车硬席",
+    "ir": {
+      "expense_type": "transport_intercity",
+      "rule_id": "PKU_DOMESTIC_TRAVEL_RESEARCH_TRAIN_CLASS3",
+      "rule_type": "default",
+      "priority": 10,
+      "conditions": {
+        "logic": "AND",
+        "items": [
+          {
+            "field": "business_type",
+            "operator": "equal",
+            "value": "teaching_research"
+          },
+          {
+            "field": "employee_level",
+            "operator": "equal",
+            "value": "class_3"
+          },
+          {
+            "field": "transport_type",
+            "operator": "equal",
+            "value": "train"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "field": "transport_class_train",
+          "action": "max_allowed",
+          "value": "hard_seat",
+          "value_type": "ordered_enum",
+          "enum_ref": "transport_class_train",
+          "on_violation": "reject",
+          "violation_message": "实际乘坐{actual_value}超出政策上限{max_value}，不予通过。"
+        }
+      ],
+      "exception_of": null,
+      "source_text": "因教学科研业务出差，三类人员可乘坐火车硬席。"
+    }
+  },
+  {
+    "id": 12,
+    "policy": "北京大学国内差旅费管理暂行办法",
+    "nl": "因教学科研业务出差，三类人员可乘坐高铁/动车二等座",
+    "ir": {
+      "expense_type": "transport_intercity",
+      "rule_id": "PKU_DOMESTIC_TRAVEL_RESEARCH_HIGHSPEEDTRAIN_CLASS3",
+      "rule_type": "default",
+      "priority": 10,
+      "conditions": {
+        "logic": "AND",
+        "items": [
+          {
+            "field": "business_type",
+            "operator": "equal",
+            "value": "teaching_research"
+          },
+          {
+            "field": "employee_level",
+            "operator": "equal",
+            "value": "class_3"
+          },
+          {
+            "field": "transport_type",
+            "operator": "equal",
+            "value": "high_speed_train"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "field": "transport_class_high_speed_train",
+          "action": "max_allowed",
+          "value": "second_class_seat",
+          "value_type": "ordered_enum",
+          "enum_ref": "transport_class_high_speed_train",
+          "on_violation": "reject",
+          "violation_message": "实际乘坐{actual_value}超出政策上限{max_value}，不予通过。"
+        }
+      ],
+      "exception_of": null,
+      "source_text": "因教学科研业务出差，三类人员可乘坐高铁/动车二等座。"
+    }
+  },
+  {
+    "id": 13,
+    "policy": "北京大学国内差旅费管理暂行办法",
+    "nl": "因教学科研业务出差，三类人员可乘坐全列软席列车二等软座",
+    "ir": {
+      "expense_type": "transport_intercity",
+      "rule_id": "PKU_DOMESTIC_TRAVEL_RESEARCH_SOFTTRAIN_CLASS3",
+      "rule_type": "default",
+      "priority": 10,
+      "conditions": {
+        "logic": "AND",
+        "items": [
+          {
+            "field": "business_type",
+            "operator": "equal",
+            "value": "teaching_research"
+          },
+          {
+            "field": "employee_level",
+            "operator": "equal",
+            "value": "class_3"
+          },
+          {
+            "field": "transport_type",
+            "operator": "equal",
+            "value": "soft_train"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "field": "transport_class_soft_train",
+          "action": "max_allowed",
+          "value": "second_class_soft_seat",
+          "value_type": "ordered_enum",
+          "enum_ref": "transport_class_soft_train",
+          "on_violation": "reject",
+          "violation_message": "实际乘坐{actual_value}超出政策上限{max_value}，不予通过。"
+        }
+      ],
+      "exception_of": null,
+      "source_text": "因教学科研业务出差，三类人员可乘坐全列软席列车二等软座。"
+    }
+  },
+  {
+    "id": 14,
+    "policy": "北京大学国内差旅费管理暂行办法",
+    "nl": "因教学科研业务出差，三类人员可乘坐轮船三等舱",
+    "ir": {
+      "expense_type": "transport_intercity",
+      "rule_id": "PKU_DOMESTIC_TRAVEL_RESEARCH_SHIP_CLASS3",
+      "rule_type": "default",
+      "priority": 10,
+      "conditions": {
+        "logic": "AND",
+        "items": [
+          {
+            "field": "business_type",
+            "operator": "equal",
+            "value": "teaching_research"
+          },
+          {
+            "field": "employee_level",
+            "operator": "equal",
+            "value": "class_3"
+          },
+          {
+            "field": "transport_type",
+            "operator": "equal",
+            "value": "ship"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "field": "transport_class_ship",
+          "action": "max_allowed",
+          "value": "third_class_cabin",
+          "value_type": "ordered_enum",
+          "enum_ref": "transport_class_ship",
+          "on_violation": "reject",
+          "violation_message": "实际乘坐{actual_value}超出政策上限{max_value}，不予通过。"
+        }
+      ],
+      "exception_of": null,
+      "source_text": "因教学科研业务出差，三类人员可乘坐轮船三等舱。"
+    }
+  },
+  {
+    "id": 15,
+    "policy": "北京大学国内差旅费管理暂行办法",
+    "nl": "因教学科研业务出差，三类人员可乘坐飞机经济舱",
+    "ir": {
+      "expense_type": "transport_intercity",
+      "rule_id": "PKU_DOMESTIC_TRAVEL_RESEARCH_AIRPLANE_CLASS3",
+      "rule_type": "default",
+      "priority": 10,
+      "conditions": {
+        "logic": "AND",
+        "items": [
+          {
+            "field": "business_type",
+            "operator": "equal",
+            "value": "teaching_research"
+          },
+          {
+            "field": "employee_level",
+            "operator": "equal",
+            "value": "class_3"
+          },
+          {
+            "field": "transport_type",
+            "operator": "equal",
+            "value": "airplane"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "field": "transport_class_airplane",
+          "action": "max_allowed",
+          "value": "economy_class",
+          "value_type": "ordered_enum",
+          "enum_ref": "transport_class_airplane",
+          "on_violation": "reject",
+          "violation_message": "实际乘坐{actual_value}超出政策上限{max_value}，不予通过。"
+        }
+      ],
+      "exception_of": null,
+      "source_text": "因教学科研业务出差，三类人员可乘坐飞机经济舱。"
+    }
+  },
+  {
+    "id": 16,
+    "policy": "北京大学国内差旅费管理暂行办法",
+    "nl": "其他业务出差，一类人员可乘坐火车软席",
+    "ir": {
+      "expense_type": "transport_intercity",
+      "rule_id": "PKU_DOMESTIC_TRAVEL_OTHER_TRAIN_CLASS1",
+      "rule_type": "default",
+      "priority": 10,
+      "conditions": {
+        "logic": "AND",
+        "items": [
+          {
+            "field": "business_type",
+            "operator": "equal",
+            "value": "other"
+          },
+          {
+            "field": "employee_level",
+            "operator": "equal",
+            "value": "class_1"
+          },
+          {
+            "field": "transport_type",
+            "operator": "equal",
+            "value": "train"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "field": "transport_class_train",
+          "action": "max_allowed",
+          "value": "soft_seat",
+          "value_type": "ordered_enum",
+          "enum_ref": "transport_class_train",
+          "on_violation": "reject",
+          "violation_message": "实际乘坐{actual_value}超出政策上限{max_value}，不予通过。"
+        }
+      ],
+      "exception_of": null,
+      "source_text": "其他业务出差，一类人员可乘坐火车软席。"
+    }
+  },
+  {
+    "id": 17,
+    "policy": "北京大学国内差旅费管理暂行办法",
+    "nl": "其他业务出差，一类人员可乘坐高铁/动车商务座",
+    "ir": {
+      "expense_type": "transport_intercity",
+      "rule_id": "PKU_DOMESTIC_TRAVEL_OTHER_HIGHSPEEDTRAIN_CLASS1",
+      "rule_type": "default",
+      "priority": 10,
+      "conditions": {
+        "logic": "AND",
+        "items": [
+          {
+            "field": "business_type",
+            "operator": "equal",
+            "value": "other"
+          },
+          {
+            "field": "employee_level",
+            "operator": "equal",
+            "value": "class_1"
+          },
+          {
+            "field": "transport_type",
+            "operator": "equal",
+            "value": "high_speed_train"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "field": "transport_class_high_speed_train",
+          "action": "max_allowed",
+          "value": "business_seat",
+          "value_type": "ordered_enum",
+          "enum_ref": "transport_class_high_speed_train",
+          "on_violation": "reject",
+          "violation_message": "实际乘坐{actual_value}超出政策上限{max_value}，不予通过。"
+        }
+      ],
+      "exception_of": null,
+      "source_text": "其他业务出差，一类人员可乘坐高铁/动车商务座。"
+    }
+  },
+  {
+    "id": 18,
+    "policy": "北京大学国内差旅费管理暂行办法",
+    "nl": "其他业务出差，一类人员可乘坐全列软席列车一等软座",
+    "ir": {
+      "expense_type": "transport_intercity",
+      "rule_id": "PKU_DOMESTIC_TRAVEL_OTHER_SOFTTRAIN_CLASS1",
+      "rule_type": "default",
+      "priority": 10,
+      "conditions": {
+        "logic": "AND",
+        "items": [
+          {
+            "field": "business_type",
+            "operator": "equal",
+            "value": "other"
+          },
+          {
+            "field": "employee_level",
+            "operator": "equal",
+            "value": "class_1"
+          },
+          {
+            "field": "transport_type",
+            "operator": "equal",
+            "value": "soft_train"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "field": "transport_class_soft_train",
+          "action": "max_allowed",
+          "value": "first_class_soft_seat",
+          "value_type": "ordered_enum",
+          "enum_ref": "transport_class_soft_train",
+          "on_violation": "reject",
+          "violation_message": "实际乘坐{actual_value}超出政策上限{max_value}，不予通过。"
+        }
+      ],
+      "exception_of": null,
+      "source_text": "其他业务出差，一类人员可乘坐全列软席列车一等软座。"
+    }
+  },
+  {
+    "id": 19,
+    "policy": "北京大学国内差旅费管理暂行办法",
+    "nl": "其他业务出差，一类人员可乘坐轮船一等舱",
+    "ir": {
+      "expense_type": "transport_intercity",
+      "rule_id": "PKU_DOMESTIC_TRAVEL_OTHER_SHIP_CLASS1",
+      "rule_type": "default",
+      "priority": 10,
+      "conditions": {
+        "logic": "AND",
+        "items": [
+          {
+            "field": "business_type",
+            "operator": "equal",
+            "value": "other"
+          },
+          {
+            "field": "employee_level",
+            "operator": "equal",
+            "value": "class_1"
+          },
+          {
+            "field": "transport_type",
+            "operator": "equal",
+            "value": "ship"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "field": "transport_class_ship",
+          "action": "max_allowed",
+          "value": "first_class_cabin",
+          "value_type": "ordered_enum",
+          "enum_ref": "transport_class_ship",
+          "on_violation": "reject",
+          "violation_message": "实际乘坐{actual_value}超出政策上限{max_value}，不予通过。"
+        }
+      ],
+      "exception_of": null,
+      "source_text": "其他业务出差，一类人员可乘坐轮船一等舱。"
+    }
+  },
+  {
+    "id": 20,
+    "policy": "北京大学国内差旅费管理暂行办法",
+    "nl": "其他业务出差，一类人员可乘坐飞机头等舱",
+    "ir": {
+      "expense_type": "transport_intercity",
+      "rule_id": "PKU_DOMESTIC_TRAVEL_OTHER_AIRPLANE_CLASS1",
+      "rule_type": "default",
+      "priority": 10,
+      "conditions": {
+        "logic": "AND",
+        "items": [
+          {
+            "field": "business_type",
+            "operator": "equal",
+            "value": "other"
+          },
+          {
+            "field": "employee_level",
+            "operator": "equal",
+            "value": "class_1"
+          },
+          {
+            "field": "transport_type",
+            "operator": "equal",
+            "value": "airplane"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "field": "transport_class_airplane",
+          "action": "max_allowed",
+          "value": "first_class",
+          "value_type": "ordered_enum",
+          "enum_ref": "transport_class_airplane",
+          "on_violation": "reject",
+          "violation_message": "实际乘坐{actual_value}超出政策上限{max_value}，不予通过。"
+        }
+      ],
+      "exception_of": null,
+      "source_text": "其他业务出差，一类人员可乘坐飞机头等舱。"
+    }
+  },
+  {
+    "id": 21,
+    "policy": "北京大学国内差旅费管理暂行办法",
+    "nl": "其他业务出差，二类人员可乘坐火车软席",
+    "ir": {
+      "expense_type": "transport_intercity",
+      "rule_id": "PKU_DOMESTIC_TRAVEL_OTHER_TRAIN_CLASS2",
+      "rule_type": "default",
+      "priority": 10,
+      "conditions": {
+        "logic": "AND",
+        "items": [
+          {
+            "field": "business_type",
+            "operator": "equal",
+            "value": "other"
+          },
+          {
+            "field": "employee_level",
+            "operator": "equal",
+            "value": "class_2"
+          },
+          {
+            "field": "transport_type",
+            "operator": "equal",
+            "value": "train"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "field": "transport_class_train",
+          "action": "max_allowed",
+          "value": "soft_seat",
+          "value_type": "ordered_enum",
+          "enum_ref": "transport_class_train",
+          "on_violation": "reject",
+          "violation_message": "实际乘坐{actual_value}超出政策上限{max_value}，不予通过。"
+        }
+      ],
+      "exception_of": null,
+      "source_text": "其他业务出差，二类人员可乘坐火车软席。"
+    }
+  },
+  {
+    "id": 22,
+    "policy": "北京大学国内差旅费管理暂行办法",
+    "nl": "其他业务出差，二类人员可乘坐高铁/动车一等座",
+    "ir": {
+      "expense_type": "transport_intercity",
+      "rule_id": "PKU_DOMESTIC_TRAVEL_OTHER_HIGHSPEEDTRAIN_CLASS2",
+      "rule_type": "default",
+      "priority": 10,
+      "conditions": {
+        "logic": "AND",
+        "items": [
+          {
+            "field": "business_type",
+            "operator": "equal",
+            "value": "other"
+          },
+          {
+            "field": "employee_level",
+            "operator": "equal",
+            "value": "class_2"
+          },
+          {
+            "field": "transport_type",
+            "operator": "equal",
+            "value": "high_speed_train"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "field": "transport_class_high_speed_train",
+          "action": "max_allowed",
+          "value": "first_class_seat",
+          "value_type": "ordered_enum",
+          "enum_ref": "transport_class_high_speed_train",
+          "on_violation": "reject",
+          "violation_message": "实际乘坐{actual_value}超出政策上限{max_value}，不予通过。"
+        }
+      ],
+      "exception_of": null,
+      "source_text": "其他业务出差，二类人员可乘坐高铁/动车一等座。"
+    }
+  },
+  {
+    "id": 23,
+    "policy": "北京大学国内差旅费管理暂行办法",
+    "nl": "其他业务出差，二类人员可乘坐全列软席列车一等软座",
+    "ir": {
+      "expense_type": "transport_intercity",
+      "rule_id": "PKU_DOMESTIC_TRAVEL_OTHER_SOFTTRAIN_CLASS2",
+      "rule_type": "default",
+      "priority": 10,
+      "conditions": {
+        "logic": "AND",
+        "items": [
+          {
+            "field": "business_type",
+            "operator": "equal",
+            "value": "other"
+          },
+          {
+            "field": "employee_level",
+            "operator": "equal",
+            "value": "class_2"
+          },
+          {
+            "field": "transport_type",
+            "operator": "equal",
+            "value": "soft_train"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "field": "transport_class_soft_train",
+          "action": "max_allowed",
+          "value": "first_class_soft_seat",
+          "value_type": "ordered_enum",
+          "enum_ref": "transport_class_soft_train",
+          "on_violation": "reject",
+          "violation_message": "实际乘坐{actual_value}超出政策上限{max_value}，不予通过。"
+        }
+      ],
+      "exception_of": null,
+      "source_text": "其他业务出差，二类人员可乘坐全列软席列车一等软座。"
+    }
+  },
+  {
+    "id": 24,
+    "policy": "北京大学国内差旅费管理暂行办法",
+    "nl": "其他业务出差，二类人员可乘坐轮船二等舱",
+    "ir": {
+      "expense_type": "transport_intercity",
+      "rule_id": "PKU_DOMESTIC_TRAVEL_OTHER_SHIP_CLASS2",
+      "rule_type": "default",
+      "priority": 10,
+      "conditions": {
+        "logic": "AND",
+        "items": [
+          {
+            "field": "business_type",
+            "operator": "equal",
+            "value": "other"
+          },
+          {
+            "field": "employee_level",
+            "operator": "equal",
+            "value": "class_2"
+          },
+          {
+            "field": "transport_type",
+            "operator": "equal",
+            "value": "ship"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "field": "transport_class_ship",
+          "action": "max_allowed",
+          "value": "second_class_cabin",
+          "value_type": "ordered_enum",
+          "enum_ref": "transport_class_ship",
+          "on_violation": "reject",
+          "violation_message": "实际乘坐{actual_value}超出政策上限{max_value}，不予通过。"
+        }
+      ],
+      "exception_of": null,
+      "source_text": "其他业务出差，二类人员可乘坐轮船二等舱。"
+    }
+  },
+  {
+    "id": 25,
+    "policy": "北京大学国内差旅费管理暂行办法",
+    "nl": "其他业务出差，二类人员可乘坐飞机经济舱",
+    "ir": {
+      "expense_type": "transport_intercity",
+      "rule_id": "PKU_DOMESTIC_TRAVEL_OTHER_AIRPLANE_CLASS2",
+      "rule_type": "default",
+      "priority": 10,
+      "conditions": {
+        "logic": "AND",
+        "items": [
+          {
+            "field": "business_type",
+            "operator": "equal",
+            "value": "other"
+          },
+          {
+            "field": "employee_level",
+            "operator": "equal",
+            "value": "class_2"
+          },
+          {
+            "field": "transport_type",
+            "operator": "equal",
+            "value": "airplane"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "field": "transport_class_airplane",
+          "action": "max_allowed",
+          "value": "economy_class",
+          "value_type": "ordered_enum",
+          "enum_ref": "transport_class_airplane",
+          "on_violation": "reject",
+          "violation_message": "实际乘坐{actual_value}超出政策上限{max_value}，不予通过。"
+        }
+      ],
+      "exception_of": null,
+      "source_text": "其他业务出差，二类人员可乘坐飞机经济舱。"
+    }
+  },
+  {
+    "id": 26,
+    "policy": "北京大学国内差旅费管理暂行办法",
+    "nl": "其他业务出差，三类人员可乘坐火车硬席",
+    "ir": {
+      "expense_type": "transport_intercity",
+      "rule_id": "PKU_DOMESTIC_TRAVEL_OTHER_TRAIN_CLASS3",
+      "rule_type": "default",
+      "priority": 10,
+      "conditions": {
+        "logic": "AND",
+        "items": [
+          {
+            "field": "business_type",
+            "operator": "equal",
+            "value": "other"
+          },
+          {
+            "field": "employee_level",
+            "operator": "equal",
+            "value": "class_3"
+          },
+          {
+            "field": "transport_type",
+            "operator": "equal",
+            "value": "train"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "field": "transport_class_train",
+          "action": "max_allowed",
+          "value": "hard_seat",
+          "value_type": "ordered_enum",
+          "enum_ref": "transport_class_train",
+          "on_violation": "reject",
+          "violation_message": "实际乘坐{actual_value}超出政策上限{max_value}，不予通过。"
+        }
+      ],
+      "exception_of": null,
+      "source_text": "其他业务出差，三类人员可乘坐火车硬席。"
+    }
+  },
+  {
+    "id": 27,
+    "policy": "北京大学国内差旅费管理暂行办法",
+    "nl": "其他业务出差，三类人员可乘坐高铁/动车二等座",
+    "ir": {
+      "expense_type": "transport_intercity",
+      "rule_id": "PKU_DOMESTIC_TRAVEL_OTHER_HIGHSPEEDTRAIN_CLASS3",
+      "rule_type": "default",
+      "priority": 10,
+      "conditions": {
+        "logic": "AND",
+        "items": [
+          {
+            "field": "business_type",
+            "operator": "equal",
+            "value": "other"
+          },
+          {
+            "field": "employee_level",
+            "operator": "equal",
+            "value": "class_3"
+          },
+          {
+            "field": "transport_type",
+            "operator": "equal",
+            "value": "high_speed_train"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "field": "transport_class_high_speed_train",
+          "action": "max_allowed",
+          "value": "second_class_seat",
+          "value_type": "ordered_enum",
+          "enum_ref": "transport_class_high_speed_train",
+          "on_violation": "reject",
+          "violation_message": "实际乘坐{actual_value}超出政策上限{max_value}，不予通过。"
+        }
+      ],
+      "exception_of": null,
+      "source_text": "其他业务出差，三类人员可乘坐高铁/动车二等座。"
+    }
+  },
+  {
+    "id": 28,
+    "policy": "北京大学国内差旅费管理暂行办法",
+    "nl": "其他业务出差，三类人员可乘坐全列软席列车二等软座",
+    "ir": {
+      "expense_type": "transport_intercity",
+      "rule_id": "PKU_DOMESTIC_TRAVEL_OTHER_SOFTTRAIN_CLASS3",
+      "rule_type": "default",
+      "priority": 10,
+      "conditions": {
+        "logic": "AND",
+        "items": [
+          {
+            "field": "business_type",
+            "operator": "equal",
+            "value": "other"
+          },
+          {
+            "field": "employee_level",
+            "operator": "equal",
+            "value": "class_3"
+          },
+          {
+            "field": "transport_type",
+            "operator": "equal",
+            "value": "soft_train"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "field": "transport_class_soft_train",
+          "action": "max_allowed",
+          "value": "second_class_soft_seat",
+          "value_type": "ordered_enum",
+          "enum_ref": "transport_class_soft_train",
+          "on_violation": "reject",
+          "violation_message": "实际乘坐{actual_value}超出政策上限{max_value}，不予通过。"
+        }
+      ],
+      "exception_of": null,
+      "source_text": "其他业务出差，三类人员可乘坐全列软席列车二等软座。"
+    }
+  },
+  {
+    "id": 29,
+    "policy": "北京大学国内差旅费管理暂行办法",
+    "nl": "其他业务出差，三类人员可乘坐轮船三等舱",
+    "ir": {
+      "expense_type": "transport_intercity",
+      "rule_id": "PKU_DOMESTIC_TRAVEL_OTHER_SHIP_CLASS3",
+      "rule_type": "default",
+      "priority": 10,
+      "conditions": {
+        "logic": "AND",
+        "items": [
+          {
+            "field": "business_type",
+            "operator": "equal",
+            "value": "other"
+          },
+          {
+            "field": "employee_level",
+            "operator": "equal",
+            "value": "class_3"
+          },
+          {
+            "field": "transport_type",
+            "operator": "equal",
+            "value": "ship"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "field": "transport_class_ship",
+          "action": "max_allowed",
+          "value": "third_class_cabin",
+          "value_type": "ordered_enum",
+          "enum_ref": "transport_class_ship",
+          "on_violation": "reject",
+          "violation_message": "实际乘坐{actual_value}超出政策上限{max_value}，不予通过。"
+        }
+      ],
+      "exception_of": null,
+      "source_text": "其他业务出差，三类人员可乘坐轮船三等舱。"
+    }
+  },
+  {
+    "id": 30,
+    "policy": "北京大学国内差旅费管理暂行办法",
+    "nl": "其他业务出差，三类人员可乘坐飞机经济舱",
+    "ir": {
+      "expense_type": "transport_intercity",
+      "rule_id": "PKU_DOMESTIC_TRAVEL_OTHER_AIRPLANE_CLASS3",
+      "rule_type": "default",
+      "priority": 10,
+      "conditions": {
+        "logic": "AND",
+        "items": [
+          {
+            "field": "business_type",
+            "operator": "equal",
+            "value": "other"
+          },
+          {
+            "field": "employee_level",
+            "operator": "equal",
+            "value": "class_3"
+          },
+          {
+            "field": "transport_type",
+            "operator": "equal",
+            "value": "airplane"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "field": "transport_class_airplane",
+          "action": "max_allowed",
+          "value": "economy_class",
+          "value_type": "ordered_enum",
+          "enum_ref": "transport_class_airplane",
+          "on_violation": "reject",
+          "violation_message": "实际乘坐{actual_value}超出政策上限{max_value}，不予通过。"
+        }
+      ],
+      "exception_of": null,
+      "source_text": "其他业务出差，三类人员可乘坐飞机经济舱。"
+    }
+  },
+  {
+    "id": 31,
+    "policy": "北京大学国内差旅费管理暂行办法",
+    "nl": "一类人员出差，因工作需要，随行一人可乘坐同等级交通工具。",
+    "ir": {
+      "expense_type": "transport_intercity",
+      "rule_id": "PKU_DOMESTIC_TRAVEL_COMPANION_CLASS1",
+      "rule_type": "exception",
+      "priority": 20,
+      "conditions": {
+        "logic": "AND",
+        "items": [
+          {
+            "field": "employee_level",
+            "operator": "equal",
+            "value": "class_1"
+          },
+          {
+            "field": "companion_count",
+            "operator": "less_equal",
+            "value": 1
+          }
+        ]
+      },
+      "effects": [
+        {
+          "field": "companion_transport_class",
+          "action": "same_as",
+          "value": "employee_transport_class",
+          "value_type": "field_ref"
+        }
+      ],
+      "exception_of": [
+        "PKU_DOMESTIC_TRAVEL_RESEARCH_TRAIN_CLASS1",
+        "PKU_DOMESTIC_TRAVEL_RESEARCH_HIGHSPEEDTRAIN_CLASS1",
+        "PKU_DOMESTIC_TRAVEL_RESEARCH_SOFTTRAIN_CLASS1",
+        "PKU_DOMESTIC_TRAVEL_RESEARCH_SHIP_CLASS1",
+        "PKU_DOMESTIC_TRAVEL_RESEARCH_AIRPLANE_CLASS1",
+        "PKU_DOMESTIC_TRAVEL_OTHER_TRAIN_CLASS1",
+        "PKU_DOMESTIC_TRAVEL_OTHER_HIGHSPEEDTRAIN_CLASS1",
+        "PKU_DOMESTIC_TRAVEL_OTHER_SOFTTRAIN_CLASS1",
+        "PKU_DOMESTIC_TRAVEL_OTHER_SHIP_CLASS1",
+        "PKU_DOMESTIC_TRAVEL_OTHER_AIRPLANE_CLASS1"
+      ],
+      "source_text": "一类人员出差，因工作需要，随行一人可乘坐同等级交通工具。"
+    }
+  },
+  {
+    "id": 32,
+    "policy": "北京大学国内差旅费管理暂行办法",
+    "nl": "乘坐夕发朝至列车的，出差人员可据实报销软卧车票。",
+    "ir": {
+      "expense_type": "transport_intercity",
+      "rule_id": "PKU_DOMESTIC_TRAVEL_TRAIN_OVERNIGHT",
+      "rule_type": "exception",
+      "priority": 20,
+      "conditions": {
+        "logic": "AND",
+        "items": [
+          {
+            "field": "transport_type",
+            "operator": "equal",
+            "value": "train"
+          },
+          {
+            "field": "train_schedule_type",
+            "operator": "equal",
+            "value": "overnight"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "field": "transport_class_train",
+          "action": "max_allowed",
+          "value": "soft_sleeper",
+          "value_type": "ordered_enum",
+          "enum_ref": "transport_class_train",
+          "on_violation": "reject",
+          "violation_message": "实际乘坐{actual_value}超出政策上限{max_value}，不予通过。"
+        }
+      ],
+      "exception_of": [
+        "PKU_DOMESTIC_TRAVEL_RESEARCH_TRAIN_CLASS1",
+        "PKU_DOMESTIC_TRAVEL_RESEARCH_TRAIN_CLASS2",
+        "PKU_DOMESTIC_TRAVEL_RESEARCH_TRAIN_CLASS3",
+        "PKU_DOMESTIC_TRAVEL_OTHER_TRAIN_CLASS1",
+        "PKU_DOMESTIC_TRAVEL_OTHER_TRAIN_CLASS2",
+        "PKU_DOMESTIC_TRAVEL_OTHER_TRAIN_CLASS3"
+      ],
+      "source_text": "乘坐夕发朝至列车的，出差人员可据实报销软卧车票。"
+    }
+  },
+  {
+    "id": 33,
+    "policy": "北京大学国内差旅费管理暂行办法",
+    "nl": "因教学科研业务出差需要，住宿费按《北京大学国内差旅住宿费限额标准明细表》上浮80%的范围内凭票据实报销。",
+    "ir": {
+      "expense_type": "lodging",
+      "rule_id": "PKU_DOMESTIC_TRAVEL_RESEARCH_ACCOMMODATION_LIMIT",
+      "rule_type": "default",
+      "priority": 10,
+      "conditions": {
+        "logic": "AND",
+        "items": [
+          {
+            "field": "business_type",
+            "operator": "equal",
+            "value": "teaching_research"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "field": "standard_accommodation_fee",
+          "action": "lookup_standard",
+          "standard_type": "accommodation",
+          "region_field": "destination_region",
+          "city_field": "destination_city",
+          "level_field": "employee_level",
+          "month_field": "trip_month"
+        },
+        {
+          "field": "max_accommodation_fee",
+          "action": "calculate",
+          "value": "1.8 * standard_accommodation_fee",
+          "value_type": "expression"
+        }
+      ],
+      "exception_of": null,
+      "source_text": "因教学科研业务出差需要，住宿费按《北京大学国内差旅住宿费限额标准明细表》上浮80%的范围内凭票据实报销。"
+    }
+  },
+  {
+    "id": 34,
+    "policy": "北京大学国内差旅费管理暂行办法",
+    "nl": "其他业务出差，住宿费严格按照《北京大学国内差旅住宿费限额标准明细表》凭票据实报销。",
+    "ir": {
+      "expense_type": "lodging",
+      "rule_id": "PKU_DOMESTIC_TRAVEL_OTHER_ACCOMMODATION_LIMIT",
+      "rule_type": "default",
+      "priority": 10,
+      "conditions": {
+        "logic": "AND",
+        "items": [
+          {
+            "field": "business_type",
+            "operator": "equal",
+            "value": "other"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "field": "standard_accommodation_fee",
+          "action": "lookup_standard",
+          "standard_type": "accommodation",
+          "region_field": "destination_region",
+          "city_field": "destination_city",
+          "level_field": "employee_level",
+          "month_field": "trip_month"
+        },
+        {
+          "field": "max_accommodation_fee",
+          "action": "set",
+          "value": "standard_accommodation_fee",
+          "value_type": "field_ref"
+        }
+      ],
+      "exception_of": null,
+      "source_text": "其他业务出差，住宿费严格按照《北京大学国内差旅住宿费限额标准明细表》凭票据实报销。"
+    }
+  },
+  {
+    "id": 35,
+    "policy": "北京大学国内差旅费管理暂行办法",
+    "nl": "住宿费发票应注明住宿天数、人数（或房间数）、单价等基本信息。",
+    "ir": {
+      "expense_type": "lodging",
+      "rule_id": "PKU_DOMESTIC_TRAVEL_ACCOMMODATION_INVOICE_CHECK",
+      "rule_type": "validation",
+      "priority": 10,
+      "conditions": {
+        "logic": "AND",
+        "items": [
+          {
+            "field": "expense_type",
+            "operator": "equal",
+            "value": "lodging"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "field": "invoice_fields",
+          "action": "require",
+          "value": [
+            "stay_days",
+            "person_count_or_room_count",
+            "unit_price"
+          ],
+          "value_type": "list"
+        }
+      ],
+      "exception_of": null,
+      "source_text": "住宿费发票应注明住宿天数、人数（或房间数）、单价等基本信息。"
+    }
+  },
+  {
+    "id": 36,
+    "policy": "北京大学国内差旅费管理暂行办法",
+    "nl": "参加会议或培训，如果举办方指定或推荐酒店超过规定标准的，凭会议通知等有效证明，可凭票据实报销。",
+    "ir": {
+      "expense_type": "lodging",
+      "rule_id": "PKU_DOMESTIC_TRAVEL_CONFERENCE_DESIGNATED_HOTEL_EXCEPTION",
+      "rule_type": "exception",
+      "priority": 20,
+      "conditions": {
+        "logic": "AND",
+        "items": [
+          {
+            "field": "trip_purpose",
+            "operator": "in",
+            "value": [
+              "conference",
+              "training"
+            ]
+          },
+          {
+            "field": "hotel_designated_by_organizer",
+            "operator": "equal",
+            "value": true
+          }
+        ]
+      },
+      "effects": [
+        {
+          "field": "max_accommodation_fee",
+          "action": "set",
+          "value": "actual_expense",
+          "value_type": "field_ref"
+        },
+        {
+          "field": "required_documents",
+          "action": "append",
+          "value": "conference_notice",
+          "value_type": "constant"
+        }
+      ],
+      "exception_of": [
+        "PKU_DOMESTIC_TRAVEL_OTHER_ACCOMMODATION_LIMIT",
+        "PKU_DOMESTIC_TRAVEL_RESEARCH_ACCOMMODATION_LIMIT"
+      ],
+      "source_text": "参加会议或培训，如果举办方指定或推荐酒店超过规定标准的，凭会议通知等有效证明，可凭票据实报销。"
+    }
+  },
+  {
+    "id": 37,
+    "policy": "北京大学国内差旅费管理暂行办法",
+    "nl": "出差人员伙食补助费包干使用，按自然（日历）天数包干发放。除西藏、青海、新疆外，其余地区每人每天100元。",
+    "ir": {
+      "expense_type": "meal_allowance",
+      "rule_id": "PKU_DOMESTIC_TRAVEL_MEAL_ALLOWANCE_STANDARD",
+      "rule_type": "default",
+      "priority": 10,
+      "conditions": {
+        "logic": "AND",
+        "items": [
+          {
+            "field": "destination_province",
+            "operator": "not_in",
+            "value": [
+              "Tibet",
+              "Qinghai",
+              "Xinjiang"
+            ]
+          }
+        ]
+      },
+      "effects": [
+        {
+          "field": "meal_allowance_per_day",
+          "action": "set",
+          "value": 100,
+          "value_type": "constant"
+        },
+        {
+          "field": "meal_allowance_total",
+          "action": "calculate",
+          "value": "meal_allowance_per_day * trip_days",
+          "value_type": "expression"
+        }
+      ],
+      "exception_of": null,
+      "source_text": "出差人员伙食补助费包干使用，按自然（日历）天数包干发放。除西藏、青海、新疆外，其余地区每人每天100元。"
+    }
+  },
+  {
+    "id": 38,
+    "policy": "北京大学国内差旅费管理暂行办法",
+    "nl": "西藏、青海、新疆地区出差伙食补助标准为每人每天150元。",
+    "ir": {
+      "expense_type": "meal_allowance",
+      "rule_id": "PKU_DOMESTIC_TRAVEL_MEAL_ALLOWANCE_HIGH_REGION",
+      "rule_type": "default",
+      "priority": 10,
+      "conditions": {
+        "logic": "AND",
+        "items": [
+          {
+            "field": "destination_province",
+            "operator": "in",
+            "value": [
+              "Tibet",
+              "Qinghai",
+              "Xinjiang"
+            ]
+          }
+        ]
+      },
+      "effects": [
+        {
+          "field": "meal_allowance_per_day",
+          "action": "set",
+          "value": 150,
+          "value_type": "constant"
+        },
+        {
+          "field": "meal_allowance_total",
+          "action": "calculate",
+          "value": "meal_allowance_per_day * trip_days",
+          "value_type": "expression"
+        }
+      ],
+      "exception_of": [
+        "PKU_DOMESTIC_TRAVEL_MEAL_ALLOWANCE_STANDARD"
+      ],
+      "source_text": "发放标准除西藏、青海、新疆为每人每天150元外，其余地区均为每人每天100元。"
+    }
+  },
+  {
+    "id": 39,
+    "policy": "北京大学国内差旅费管理暂行办法",
+    "nl": "已由校外单位负担伙食费用的，不得在学校重复领取伙食补助费。",
+    "ir": {
+      "expense_type": "meal_allowance",
+      "rule_id": "PKU_DOMESTIC_TRAVEL_MEAL_ALLOWANCE_EXTERNAL_FUNDED",
+      "rule_type": "default",
+      "priority": 20,
+      "conditions": {
+        "logic": "AND",
+        "items": [
+          {
+            "field": "meal_provided_by_external_org",
+            "operator": "equal",
+            "value": true
+          }
+        ]
+      },
+      "effects": [
+        {
+          "field": "meal_allowance_eligible",
+          "action": "deny",
+          "value": "已由校外单位负担伙食费用，不得在学校重复领取伙食补助费。",
+          "value_type": "constant"
+        }
+      ],
+      "exception_of": null,
+      "source_text": "已由校外单位负担伙食费用的，不得在学校重复领取伙食补助费。"
+    }
+  }
+]

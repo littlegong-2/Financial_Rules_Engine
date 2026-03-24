@@ -1,0 +1,11 @@
+{
+  "rule_id": "R010",
+  "rule_type": "limit",
+  "priority": 1,
+  "conditions": null,
+  "effects": [
+    {"field": "hotel_limit", "action": "limit_max", "value": "official_standard", "unit": null}
+  ],
+  "exception_of": null,
+  "source_text": "住宿费按照标准明细表报销。"
+}

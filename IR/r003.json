@@ -1,0 +1,16 @@
+{
+  "rule_id": "R003",
+  "rule_type": "mapping",
+  "priority": 5,
+  "conditions": {
+    "logic": "AND",
+    "items": [
+      {"field": "employee_level", "operator": "equal", "value": "class_1"}
+    ]
+  },
+  "effects": [
+    {"field": "transport_class", "action": "set", "value": "first_class", "unit": null}
+  ],
+  "exception_of": null,
+  "source_text": "一类人员乘坐飞机头等舱。"
+}

@@ -1,0 +1,16 @@
+{
+  "rule_id": "R001",
+  "rule_type": "mapping",
+  "priority": 5,
+  "conditions": {
+    "logic": "AND",
+    "items": [
+      {"field": "employee_level", "operator": "equal", "value": "class_3"}
+    ]
+  },
+  "effects": [
+    {"field": "transport_class", "action": "set", "value": "economy", "unit": null}
+  ],
+  "exception_of": null,
+  "source_text": "三类人员乘坐飞机经济舱。"
+}

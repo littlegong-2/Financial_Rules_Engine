@@ -1,0 +1,11 @@
+{
+  "rule_id": "R030",
+  "rule_type": "default",
+  "priority": 1,
+  "conditions": null,
+  "effects": [
+    {"field": "local_transport_per_day", "action": "set", "value": 80, "unit": "CNY"}
+  ],
+  "exception_of": null,
+  "source_text": "市内交通费发放标准为每人每天80元。"
+}

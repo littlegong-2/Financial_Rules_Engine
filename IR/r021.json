@@ -1,0 +1,20 @@
+{
+  "rule_id": "R021",
+  "rule_type": "exception",
+  "priority": 10,
+  "conditions": {
+    "logic": "AND",
+    "items": [
+      {
+        "field": "destination_region",
+        "operator": "in",
+        "value": ["西藏", "青海", "新疆"]
+      }
+    ]
+  },
+  "effects": [
+    {"field": "meal_allowance_per_day", "action": "set", "value": 120, "unit": "CNY"}
+  ],
+  "exception_of": "R020",
+  "source_text": "除西藏、青海、新疆为每人每天120元外..."
+}

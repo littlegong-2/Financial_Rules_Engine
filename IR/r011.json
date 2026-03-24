@@ -1,0 +1,16 @@
+{
+  "rule_id": "R011",
+  "rule_type": "exception",
+  "priority": 10,
+  "conditions": {
+    "logic": "AND",
+    "items": [
+      {"field": "travel_type", "operator": "equal", "value": "teaching_research"}
+    ]
+  },
+  "effects": [
+    {"field": "hotel_limit_multiplier", "action": "multiply", "value": 1.8, "unit": null}
+  ],
+  "exception_of": "R010",
+  "source_text": "教学科研业务出差，住宿费按标准上浮80%。"
+}

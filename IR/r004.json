@@ -1,0 +1,16 @@
+{
+  "rule_id": "R004",
+  "rule_type": "limit",
+  "priority": 5,
+  "conditions": {
+    "logic": "AND",
+    "items": [
+      {"field": "employee_type", "operator": "equal", "value": "student"}
+    ]
+  },
+  "effects": [
+    {"field": "transport_class", "action": "limit_max", "value": "class_3", "unit": null}
+  ],
+  "exception_of": null,
+  "source_text": "学生报销标准不得超过三类人员差旅费标准。"
+}

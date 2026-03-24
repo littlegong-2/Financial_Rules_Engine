@@ -1,0 +1,1537 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>规则库可视化 · PKU 差旅政策</title>
+  <style>
+    /* ===== 全局重置 ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0f1117;
+      --surface: #1a1d27;
+      --surface2: #22263a;
+      --border: #2e3350;
+      --accent: #5b8dee;
+      --accent2: #7c5cbf;
+      --green: #3ecf8e;
+      --orange: #f5a623;
+      --red: #e05c5c;
+      --yellow: #f0c040;
+      --text: #e2e8f0;
+      --text2: #8892a4;
+      --text3: #5a6478;
+      --radius: 10px;
+      --shadow: 0 4px 24px rgba(0,0,0,0.4);
+    }
+    html, body { height: 100%; font-family: 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif; background: var(--bg); color: var(--text); font-size: 14px; }
+
+    /* ===== 顶部导航 ===== */
+    .topbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      height: 56px; background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; padding: 0 24px; gap: 16px;
+    }
+    .topbar-logo { font-size: 18px; font-weight: 700; color: var(--accent); letter-spacing: 0.5px; }
+    .topbar-sub { color: var(--text2); font-size: 13px; }
+    .topbar-spacer { flex: 1; }
+    .topbar-stats { display: flex; gap: 20px; }
+    .stat-chip {
+      display: flex; align-items: center; gap: 6px;
+      background: var(--surface2); border: 1px solid var(--border);
+      border-radius: 20px; padding: 4px 12px; font-size: 12px; color: var(--text2);
+    }
+    .stat-chip b { color: var(--text); font-size: 14px; }
+
+    /* ===== 主布局 ===== */
+    .layout {
+      display: flex; height: 100vh; padding-top: 56px;
+    }
+
+    /* ===== 左侧树面板 ===== */
+    .sidebar {
+      width: 340px; min-width: 280px; max-width: 420px;
+      background: var(--surface); border-right: 1px solid var(--border);
+      display: flex; flex-direction: column; overflow: hidden;
+      resize: horizontal;
+    }
+    .sidebar-header {
+      padding: 16px 16px 12px;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .search-box {
+      display: flex; align-items: center; gap: 8px;
+      background: var(--surface2); border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px 12px;
+    }
+    .search-box input {
+      flex: 1; background: none; border: none; outline: none;
+      color: var(--text); font-size: 13px;
+    }
+    .search-box input::placeholder { color: var(--text3); }
+    .search-icon { color: var(--text3); font-size: 14px; }
+    .filter-row {
+      display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap;
+    }
+    .filter-btn {
+      padding: 4px 10px; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--surface2); color: var(--text2); font-size: 12px;
+      cursor: pointer; transition: all 0.15s;
+    }
+    .filter-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .filter-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    /* ===== 树列表 ===== */
+    .tree-scroll { flex: 1; overflow-y: auto; padding: 8px 0; }
+    .tree-scroll::-webkit-scrollbar { width: 4px; }
+    .tree-scroll::-webkit-scrollbar-track { background: transparent; }
+    .tree-scroll::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+    /* 分组节点 */
+    .group-node { margin-bottom: 2px; }
+    .group-header {
+      display: flex; align-items: center; gap: 8px;
+      padding: 8px 16px; cursor: pointer;
+      border-radius: 6px; margin: 0 8px;
+      transition: background 0.15s;
+      user-select: none;
+    }
+    .group-header:hover { background: var(--surface2); }
+    .group-arrow { font-size: 10px; color: var(--text3); transition: transform 0.2s; width: 12px; }
+    .group-arrow.open { transform: rotate(90deg); }
+    .group-icon { font-size: 16px; }
+    .group-label { flex: 1; font-weight: 600; font-size: 13px; }
+    .group-count {
+      background: var(--surface2); border: 1px solid var(--border);
+      border-radius: 10px; padding: 1px 7px; font-size: 11px; color: var(--text2);
+    }
+
+    /* 子分组 */
+    .subgroup-node { margin-left: 16px; }
+    .subgroup-header {
+      display: flex; align-items: center; gap: 8px;
+      padding: 6px 12px; cursor: pointer;
+      border-radius: 6px; margin: 0 8px;
+      transition: background 0.15s;
+      user-select: none;
+    }
+    .subgroup-header:hover { background: var(--surface2); }
+    .subgroup-label { flex: 1; font-size: 12px; color: var(--text2); }
+    .subgroup-count {
+      font-size: 11px; color: var(--text3);
+    }
+
+    /* 规则叶子节点 */
+    .rule-list { margin-left: 32px; }
+    .rule-item {
+      display: flex; align-items: flex-start; gap: 8px;
+      padding: 7px 12px; cursor: pointer;
+      border-radius: 6px; margin: 1px 8px;
+      transition: background 0.15s;
+      border-left: 2px solid transparent;
+    }
+    .rule-item:hover { background: var(--surface2); }
+    .rule-item.active {
+      background: rgba(91,141,238,0.12);
+      border-left-color: var(--accent);
+    }
+    .rule-dot { width: 6px; height: 6px; border-radius: 50%; margin-top: 5px; flex-shrink: 0; }
+    .rule-dot.default { background: var(--green); }
+    .rule-dot.exception { background: var(--orange); }
+    .rule-dot.validation { background: var(--yellow); }
+    .rule-text { flex: 1; font-size: 12px; color: var(--text2); line-height: 1.5; }
+    .rule-item.active .rule-text { color: var(--text); }
+    .rule-type-badge {
+      font-size: 10px; padding: 1px 5px; border-radius: 4px;
+      flex-shrink: 0; margin-top: 2px;
+    }
+    .badge-default { background: rgba(62,207,142,0.15); color: var(--green); }
+    .badge-exception { background: rgba(245,166,35,0.15); color: var(--orange); }
+    .badge-validation { background: rgba(240,192,64,0.15); color: var(--yellow); }
+
+    /* ===== 右侧详情面板 ===== */
+    .detail-panel {
+      flex: 1; overflow-y: auto; padding: 24px;
+      background: var(--bg);
+    }
+    .detail-panel::-webkit-scrollbar { width: 6px; }
+    .detail-panel::-webkit-scrollbar-track { background: transparent; }
+    .detail-panel::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+    /* 空状态 */
+    .empty-state {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      height: 100%; gap: 16px; color: var(--text3);
+    }
+    .empty-icon { font-size: 64px; opacity: 0.3; }
+    .empty-text { font-size: 15px; }
+
+    /* 详情卡片 */
+    .detail-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px; margin-bottom: 16px;
+    }
+    .detail-title {
+      font-size: 18px; font-weight: 700; color: var(--text);
+      margin-bottom: 6px; line-height: 1.4;
+    }
+    .detail-meta {
+      display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px;
+    }
+    .meta-tag {
+      display: flex; align-items: center; gap: 4px;
+      padding: 3px 10px; border-radius: 6px; font-size: 12px;
+      border: 1px solid var(--border);
+    }
+    .meta-tag.type-default { background: rgba(62,207,142,0.1); border-color: rgba(62,207,142,0.3); color: var(--green); }
+    .meta-tag.type-exception { background: rgba(245,166,35,0.1); border-color: rgba(245,166,35,0.3); color: var(--orange); }
+    .meta-tag.type-validation { background: rgba(240,192,64,0.1); border-color: rgba(240,192,64,0.3); color: var(--yellow); }
+    .meta-tag.expense-transport { background: rgba(91,141,238,0.1); border-color: rgba(91,141,238,0.3); color: var(--accent); }
+    .meta-tag.expense-lodging { background: rgba(124,92,191,0.1); border-color: rgba(124,92,191,0.3); color: var(--accent2); }
+    .meta-tag.expense-meal { background: rgba(62,207,142,0.1); border-color: rgba(62,207,142,0.3); color: var(--green); }
+    .meta-tag.priority { background: var(--surface2); color: var(--text2); }
+
+    .source-text {
+      background: var(--surface2); border-left: 3px solid var(--accent);
+      border-radius: 0 6px 6px 0; padding: 10px 14px;
+      font-size: 13px; color: var(--text2); line-height: 1.6;
+      font-style: italic;
+    }
+
+    /* 条件/效果区块 */
+    .section-title {
+      font-size: 13px; font-weight: 600; color: var(--text2);
+      text-transform: uppercase; letter-spacing: 0.8px;
+      margin-bottom: 12px; display: flex; align-items: center; gap: 8px;
+    }
+    .section-title::after {
+      content: ''; flex: 1; height: 1px; background: var(--border);
+    }
+
+    /* 条件树可视化 */
+    .condition-tree { font-size: 13px; }
+    .logic-node {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 40px; height: 22px; border-radius: 4px; font-size: 11px; font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .logic-and { background: rgba(91,141,238,0.2); color: var(--accent); border: 1px solid rgba(91,141,238,0.4); }
+    .logic-or { background: rgba(245,166,35,0.2); color: var(--orange); border: 1px solid rgba(245,166,35,0.4); }
+    .condition-items { padding-left: 20px; border-left: 2px solid var(--border); margin-left: 8px; }
+    .condition-item {
+      display: flex; align-items: center; gap: 8px;
+      padding: 6px 10px; margin: 4px 0;
+      background: var(--surface2); border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+    .cond-field { color: var(--accent); font-family: monospace; font-size: 12px; }
+    .cond-op {
+      padding: 1px 6px; border-radius: 4px; font-size: 11px;
+      background: var(--surface); border: 1px solid var(--border); color: var(--text2);
+    }
+    .cond-val { color: var(--green); font-family: monospace; font-size: 12px; }
+    .cond-val.list { color: var(--orange); }
+
+    /* Effect 卡片 */
+    .effect-list { display: flex; flex-direction: column; gap: 10px; }
+    .effect-card {
+      background: var(--surface2); border: 1px solid var(--border);
+      border-radius: 8px; padding: 14px 16px;
+      border-left: 3px solid var(--border);
+    }
+    .effect-card.action-max_allowed { border-left-color: var(--accent); }
+    .effect-card.action-calculate { border-left-color: var(--accent2); }
+    .effect-card.action-set { border-left-color: var(--green); }
+    .effect-card.action-require { border-left-color: var(--yellow); }
+    .effect-card.action-deny { border-left-color: var(--red); }
+    .effect-card.action-same_as { border-left-color: var(--orange); }
+    .effect-card.action-append { border-left-color: #5cc8f5; }
+    .effect-card.action-lookup_standard { border-left-color: #c084fc; }
+
+    .effect-header { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .action-badge {
+      padding: 2px 8px; border-radius: 5px; font-size: 11px; font-weight: 600;
+      font-family: monospace;
+    }
+    .ab-max_allowed { background: rgba(91,141,238,0.2); color: var(--accent); }
+    .ab-calculate { background: rgba(124,92,191,0.2); color: var(--accent2); }
+    .ab-set { background: rgba(62,207,142,0.2); color: var(--green); }
+    .ab-require { background: rgba(240,192,64,0.2); color: var(--yellow); }
+    .ab-deny { background: rgba(224,92,92,0.2); color: var(--red); }
+    .ab-same_as { background: rgba(245,166,35,0.2); color: var(--orange); }
+    .ab-append { background: rgba(92,200,245,0.2); color: #5cc8f5; }
+    .ab-lookup_standard { background: rgba(192,132,252,0.2); color: #c084fc; }
+
+    .effect-field { font-family: monospace; font-size: 12px; color: var(--text2); }
+    .effect-field b { color: var(--text); }
+    .effect-body { font-size: 12px; color: var(--text2); line-height: 1.6; }
+    .effect-body code {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 4px; padding: 1px 5px; font-family: monospace;
+      color: var(--green); font-size: 12px;
+    }
+    .violation-msg {
+      margin-top: 6px; padding: 6px 10px;
+      background: rgba(224,92,92,0.08); border: 1px solid rgba(224,92,92,0.2);
+      border-radius: 5px; font-size: 11px; color: #e07070;
+    }
+
+    /* exception_of 区块 */
+    .exception-list { display: flex; flex-wrap: wrap; gap: 6px; }
+    .exception-chip {
+      padding: 3px 10px; border-radius: 5px; font-size: 11px;
+      background: rgba(245,166,35,0.1); border: 1px solid rgba(245,166,35,0.3);
+      color: var(--orange); font-family: monospace; cursor: pointer;
+      transition: background 0.15s;
+    }
+    .exception-chip:hover { background: rgba(245,166,35,0.2); }
+
+    /* rule_id 展示 */
+    .rule-id-box {
+      font-family: monospace; font-size: 12px; color: var(--text3);
+      background: var(--surface2); border: 1px solid var(--border);
+      border-radius: 5px; padding: 4px 10px; display: inline-block;
+    }
+
+    /* ===== 概览面板（统计图） ===== */
+    .overview-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 12px; margin-bottom: 20px;
+    }
+    .ov-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px 20px;
+    }
+    .ov-num { font-size: 32px; font-weight: 700; line-height: 1; }
+    .ov-label { font-size: 12px; color: var(--text2); margin-top: 4px; }
+    .ov-bar { height: 3px; border-radius: 2px; margin-top: 10px; }
+
+    /* 迷你条形图 */
+    .mini-chart { margin-top: 8px; }
+    .mini-bar-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .mini-bar-label { font-size: 11px; color: var(--text2); width: 80px; flex-shrink: 0; text-align: right; }
+    .mini-bar-track { flex: 1; height: 8px; background: var(--surface2); border-radius: 4px; overflow: hidden; }
+    .mini-bar-fill { height: 100%; border-radius: 4px; transition: width 0.6s ease; }
+    .mini-bar-val { font-size: 11px; color: var(--text3); width: 24px; text-align: right; }
+
+    /* ===== 加载状态 ===== */
+    .loading {
+      display: flex; align-items: center; justify-content: center;
+      height: 100%; flex-direction: column; gap: 12px; color: var(--text2);
+    }
+    .spinner {
+      width: 32px; height: 32px; border: 3px solid var(--border);
+      border-top-color: var(--accent); border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ===== 响应式 ===== */
+    @media (max-width: 768px) {
+      .sidebar { width: 100%; max-width: 100%; border-right: none; border-bottom: 1px solid var(--border); }
+      .layout { flex-direction: column; }
+    }
+
+    /* ===== 工具提示 ===== */
+    [title] { cursor: help; }
+
+    /* ===== 高亮搜索 ===== */
+    mark { background: rgba(91,141,238,0.3); color: var(--accent); border-radius: 2px; }
+
+    /* 折叠动画 */
+    .collapsible { overflow: hidden; transition: max-height 0.25s ease; }
+    .collapsible.collapsed { max-height: 0 !important; }
+
+    /* ===== 更新规则抽屉 ===== */
+    .drawer-overlay {
+      position: fixed; inset: 0; z-index: 200;
+      background: rgba(0,0,0,0.6); backdrop-filter: blur(2px);
+      opacity: 0; pointer-events: none; transition: opacity 0.25s;
+    }
+    .drawer-overlay.open { opacity: 1; pointer-events: all; }
+
+    .drawer {
+      position: fixed; top: 0; right: 0; bottom: 0; z-index: 201;
+      width: 560px; max-width: 95vw;
+      background: var(--surface); border-left: 1px solid var(--border);
+      display: flex; flex-direction: column;
+      transform: translateX(100%); transition: transform 0.3s cubic-bezier(0.4,0,0.2,1);
+      box-shadow: -8px 0 40px rgba(0,0,0,0.5);
+    }
+    .drawer.open { transform: translateX(0); }
+
+    .drawer-header {
+      display: flex; align-items: center; gap: 12px;
+      padding: 20px 24px; border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .drawer-title { flex: 1; font-size: 16px; font-weight: 700; }
+    .drawer-close {
+      width: 32px; height: 32px; border-radius: 8px;
+      background: var(--surface2); border: 1px solid var(--border);
+      color: var(--text2); cursor: pointer; font-size: 16px;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.15s;
+    }
+    .drawer-close:hover { background: var(--border); color: var(--text); }
+
+    .drawer-body { flex: 1; overflow-y: auto; padding: 24px; display: flex; flex-direction: column; gap: 20px; }
+    .drawer-body::-webkit-scrollbar { width: 4px; }
+    .drawer-body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+    /* 步骤指示器 */
+    .steps {
+      display: flex; align-items: center; gap: 0;
+      margin-bottom: 4px;
+    }
+    .step {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 12px; color: var(--text3);
+    }
+    .step.active { color: var(--accent); }
+    .step.done { color: var(--green); }
+    .step-num {
+      width: 22px; height: 22px; border-radius: 50%;
+      border: 1.5px solid currentColor;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 700; flex-shrink: 0;
+    }
+    .step.done .step-num { background: var(--green); border-color: var(--green); color: #fff; }
+    .step.active .step-num { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .step-line { flex: 1; height: 1px; background: var(--border); margin: 0 8px; min-width: 20px; }
+
+    /* 输入区 */
+    .field-label {
+      font-size: 12px; font-weight: 600; color: var(--text2);
+      margin-bottom: 8px; display: flex; align-items: center; gap: 6px;
+    }
+    .field-label .optional { color: var(--text3); font-weight: 400; }
+    .rule-id-select {
+      width: 100%; background: var(--surface2); border: 1px solid var(--border);
+      border-radius: 8px; padding: 10px 12px; color: var(--text);
+      font-size: 13px; outline: none; transition: border-color 0.15s;
+      appearance: none;
+    }
+    .rule-id-select:focus { border-color: var(--accent); }
+    .nl-textarea {
+      width: 100%; background: var(--surface2); border: 1px solid var(--border);
+      border-radius: 8px; padding: 12px 14px; color: var(--text);
+      font-size: 13px; line-height: 1.6; resize: vertical; min-height: 100px;
+      outline: none; transition: border-color 0.15s; font-family: inherit;
+    }
+    .nl-textarea:focus { border-color: var(--accent); }
+    .nl-textarea::placeholder { color: var(--text3); }
+
+    /* 主按钮 */
+    .btn-primary {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 20px; border-radius: 8px;
+      background: var(--accent); border: none; color: #fff;
+      font-size: 13px; font-weight: 600; cursor: pointer;
+      transition: all 0.15s; width: 100%;
+    }
+    .btn-primary:hover { background: #4a7de0; }
+    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-secondary {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 20px; border-radius: 8px;
+      background: var(--surface2); border: 1px solid var(--border); color: var(--text2);
+      font-size: 13px; font-weight: 600; cursor: pointer;
+      transition: all 0.15s; flex: 1;
+    }
+    .btn-secondary:hover { border-color: var(--text2); color: var(--text); }
+    .btn-approve {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 20px; border-radius: 8px;
+      background: rgba(62,207,142,0.15); border: 1px solid rgba(62,207,142,0.4); color: var(--green);
+      font-size: 13px; font-weight: 600; cursor: pointer;
+      transition: all 0.15s; flex: 1;
+    }
+    .btn-approve:hover { background: rgba(62,207,142,0.25); }
+    .btn-approve:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-reject {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 20px; border-radius: 8px;
+      background: rgba(224,92,92,0.1); border: 1px solid rgba(224,92,92,0.3); color: var(--red);
+      font-size: 13px; font-weight: 600; cursor: pointer;
+      transition: all 0.15s; flex: 1;
+    }
+    .btn-reject:hover { background: rgba(224,92,92,0.2); }
+
+    /* 预览区 */
+    .preview-card {
+      background: var(--surface2); border: 1px solid var(--border);
+      border-radius: 8px; overflow: hidden;
+    }
+    .preview-card-header {
+      display: flex; align-items: center; gap: 8px;
+      padding: 10px 14px; border-bottom: 1px solid var(--border);
+      font-size: 12px; font-weight: 600; color: var(--text2);
+    }
+    .preview-card-body {
+      padding: 14px; font-size: 13px; line-height: 1.7; color: var(--text2);
+      white-space: pre-wrap; word-break: break-word;
+    }
+    .preview-card-body.nl { color: var(--text); }
+    .preview-card-body code {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 4px; padding: 1px 5px; font-family: monospace;
+      color: var(--green); font-size: 12px;
+    }
+
+    /* diff 对比 */
+    .diff-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .diff-before { border-left: 3px solid var(--red) !important; }
+    .diff-after { border-left: 3px solid var(--green) !important; }
+
+    /* GitHub 风格行级 diff */
+    .json-diff-view {
+      background: #0d1117; border-radius: 8px; overflow: hidden;
+      border: 1px solid var(--border); font-size: 11.5px;
+      font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+      line-height: 1.6;
+    }
+    .diff-line {
+      display: flex; align-items: flex-start;
+      padding: 0 12px; min-height: 22px; white-space: pre;
+    }
+    .diff-line:hover { filter: brightness(1.15); }
+    .diff-line.added   { background: rgba(62,207,142,0.12); color: #3ecf8e; }
+    .diff-line.removed { background: rgba(224,92,92,0.12);  color: #e05c5c; }
+    .diff-line.context { color: var(--text2); }
+    .diff-line .diff-gutter {
+      width: 18px; flex-shrink: 0; text-align: center;
+      font-size: 12px; font-weight: 700; margin-right: 10px;
+      opacity: 0.85; user-select: none;
+    }
+    .diff-line.added   .diff-gutter { color: #3ecf8e; }
+    .diff-line.removed .diff-gutter { color: #e05c5c; }
+    .diff-line.context .diff-gutter { color: var(--text3); }
+    .diff-line .diff-content { flex: 1; overflow-x: auto; }
+    .diff-hunk-header {
+      background: rgba(91,141,238,0.1); color: var(--accent);
+      padding: 3px 12px; font-size: 11px; font-family: monospace;
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      user-select: none;
+    }
+    .diff-stats {
+      display: flex; gap: 14px; padding: 6px 12px 8px;
+      font-size: 12px; border-bottom: 1px solid var(--border);
+      background: #161b22;
+    }
+    .diff-stat-add { color: #3ecf8e; font-weight: 600; }
+    .diff-stat-del { color: #e05c5c; font-weight: 600; }
+    .diff-stat-unch { color: var(--text3); }
+
+    /* 加载中按钮动画 */
+    .btn-loading::after {
+      content: ''; display: inline-block;
+      width: 14px; height: 14px; border: 2px solid rgba(255,255,255,0.4);
+      border-top-color: #fff; border-radius: 50%;
+      animation: spin 0.7s linear infinite; margin-left: 6px;
+    }
+
+    /* 结果状态 */
+    .result-banner {
+      display: flex; align-items: center; gap: 10px;
+      padding: 12px 16px; border-radius: 8px; font-size: 13px; font-weight: 600;
+    }
+    .result-banner.success { background: rgba(62,207,142,0.1); border: 1px solid rgba(62,207,142,0.3); color: var(--green); }
+    .result-banner.error { background: rgba(224,92,92,0.1); border: 1px solid rgba(224,92,92,0.3); color: var(--red); }
+    .result-banner.rejected { background: rgba(245,166,35,0.1); border: 1px solid rgba(245,166,35,0.3); color: var(--orange); }
+
+    /* 顶部更新按钮 */
+    .topbar-update-btn {
+      display: flex; align-items: center; gap: 6px;
+      padding: 6px 14px; border-radius: 8px;
+      background: rgba(91,141,238,0.15); border: 1px solid rgba(91,141,238,0.4);
+      color: var(--accent); font-size: 13px; font-weight: 600;
+      cursor: pointer; transition: all 0.15s;
+    }
+    .topbar-update-btn:hover { background: rgba(91,141,238,0.25); }
+  </style>
+</head>
+<body>
+
+<!-- 顶部导航 -->
+<div class="topbar">
+  <div class="topbar-logo">📋 规则库可视化</div>
+  <div class="topbar-sub">北京大学国内差旅费管理暂行办法</div>
+  <div class="topbar-spacer"></div>
+  <div class="topbar-stats" id="topStats">
+    <div class="stat-chip"><b id="statTotal">—</b> 条规则</div>
+    <div class="stat-chip"><b id="statDefault">—</b> 通用</div>
+    <div class="stat-chip"><b id="statException">—</b> 特例</div>
+    <div class="stat-chip"><b id="statValidation">—</b> 校验</div>
+  </div>
+  <button class="topbar-update-btn" onclick="openUpdateDrawer()">✏️ 更新规则</button>
+</div>
+
+<!-- 更新规则抽屉 -->
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeUpdateDrawer()"></div>
+<div class="drawer" id="updateDrawer">
+  <div class="drawer-header">
+    <span style="font-size:20px">✏️</span>
+    <div class="drawer-title">更新规则</div>
+    <button class="drawer-close" onclick="closeUpdateDrawer()">✕</button>
+  </div>
+  <div class="drawer-body" id="drawerBody">
+    <!-- 步骤指示器 -->
+    <div class="steps" id="drawerSteps">
+      <div class="step active" id="step1">
+        <div class="step-num">1</div>
+        <span>输入修改指令</span>
+      </div>
+      <div class="step-line"></div>
+      <div class="step" id="step2">
+        <div class="step-num">2</div>
+        <span>审核修改内容</span>
+      </div>
+      <div class="step-line"></div>
+      <div class="step" id="step3">
+        <div class="step-num">3</div>
+        <span>完成</span>
+      </div>
+    </div>
+
+    <!-- 阶段1：输入指令 -->
+    <div id="phaseInput">
+      <div>
+        <div class="field-label">指定规则 <span class="optional">（可选，不选则修改整个规则库）</span></div>
+        <select class="rule-id-select" id="targetRuleId">
+          <option value="">— 不指定，根据指令自动匹配 —</option>
+        </select>
+      </div>
+      <div>
+        <div class="field-label">修改指令 <span style="color:var(--red)">*</span></div>
+        <textarea class="nl-textarea" id="nlInstruction"
+          placeholder="用自然语言描述你想做的修改，例如：&#10;• 将一类人员乘坐飞机的最高等级改为公务舱&#10;• 增加一条规则：参加国际会议时可乘坐商务舱&#10;• 将住宿费标准上调 20%"
+          rows="5"></textarea>
+      </div>
+      <button class="btn-primary" id="btnGenerate" onclick="generateUpdate()">
+        <span>🤖 生成修改方案</span>
+      </button>
+    </div>
+
+    <!-- 阶段2：审核 -->
+    <div id="phaseReview" style="display:none">
+      <!-- 修改摘要 -->
+      <div class="preview-card">
+        <div class="preview-card-header">📝 修改摘要</div>
+        <div class="preview-card-body" id="diffSummary"></div>
+      </div>
+
+      <!-- 大模型自然语言解释（供审核人员阅读） -->
+      <div class="preview-card">
+        <div class="preview-card-header" style="color:var(--accent)">🔍 修改后规则的自然语言解释（请仔细阅读，判断是否符合预期）</div>
+        <div class="preview-card-body nl" id="nlExplanation"></div>
+      </div>
+
+      <!-- JSON 对比（可折叠） -->
+      <div>
+        <div class="field-label" style="cursor:pointer;user-select:none" onclick="toggleJsonDiff()">
+          <span id="jsonDiffToggleIcon">▶</span> 查看 JSON 变更详情
+        </div>
+        <div id="jsonDiffArea" style="display:none">
+          <div id="jsonDiffView" class="json-diff-view"></div>
+        </div>
+      </div>
+
+      <!-- 审核按钮 -->
+      <div style="display:flex;gap:10px">
+        <button class="btn-reject" id="btnReject" onclick="submitReview(false)">✕ 不通过，放弃修改</button>
+        <button class="btn-approve" id="btnApprove" onclick="submitReview(true)">✓ 通过，保存并生效</button>
+      </div>
+      <button class="btn-secondary" onclick="backToInput()" style="width:100%">← 返回重新输入</button>
+    </div>
+
+    <!-- 阶段3：结果 -->
+    <div id="phaseResult" style="display:none">
+      <div class="result-banner" id="resultBanner"></div>
+      <button class="btn-primary" onclick="resetDrawer()" style="margin-top:8px">继续修改其他规则</button>
+      <button class="btn-secondary" onclick="closeUpdateDrawer()" style="margin-top:8px;width:100%">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- 主布局 -->
+<div class="layout">
+
+  <!-- 左侧树面板 -->
+  <div class="sidebar">
+    <div class="sidebar-header">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="搜索规则 ID、条款文本…" />
+      </div>
+      <div class="filter-row">
+        <button class="filter-btn active" data-filter="all">全部</button>
+        <button class="filter-btn" data-filter="transport_intercity">🚄 交通费</button>
+        <button class="filter-btn" data-filter="lodging">🏨 住宿费</button>
+        <button class="filter-btn" data-filter="meal_allowance">🍱 伙食补助</button>
+      </div>
+    </div>
+    <div class="tree-scroll" id="treeContainer">
+      <div class="loading"><div class="spinner"></div><span>加载规则库…</span></div>
+    </div>
+  </div>
+
+  <!-- 右侧详情面板 -->
+  <div class="detail-panel" id="detailPanel">
+    <div class="empty-state" id="emptyState">
+      <div class="empty-icon">📂</div>
+      <div class="empty-text">点击左侧规则查看详情</div>
+    </div>
+    <div id="overviewPanel" style="display:none"></div>
+    <div id="ruleDetail" style="display:none"></div>
+  </div>
+
+</div>
+
+<script>
+// ===== 数据加载 =====
+let allRules = [];
+let currentFilter = 'all';
+let currentSearch = '';
+let selectedRuleId = null;
+
+// 枚举中文映射
+const ENUM_LABELS = {
+  // expense_type
+  transport_intercity: '城际交通费',
+  lodging: '住宿费',
+  meal_allowance: '伙食补助费',
+  // rule_type
+  default: '通用规则',
+  exception: '特例规则',
+  validation: '校验规则',
+  // business_type
+  teaching_research: '教学科研',
+  other: '其他业务',
+  // employee_level
+  class_1: '一类人员',
+  class_2: '二类人员',
+  class_3: '三类人员',
+  // transport_type
+  airplane: '飞机',
+  train: '普通火车',
+  high_speed_train: '高铁/动车',
+  soft_train: '全列软席列车',
+  ship: '轮船',
+  bus: '汽车',
+  // airplane class
+  economy_class: '经济舱',
+  business_class: '公务舱',
+  first_class: '头等舱',
+  // train class
+  hard_seat: '硬座',
+  soft_seat: '软座',
+  hard_sleeper: '硬卧',
+  soft_sleeper: '软卧',
+  // high speed train
+  second_class_seat: '二等座',
+  first_class_seat: '一等座',
+  business_seat: '商务座',
+  // soft train
+  second_class_soft_seat: '二等软座',
+  first_class_soft_seat: '一等软座',
+  // ship
+  third_class_cabin: '三等舱',
+  second_class_cabin: '二等舱',
+  first_class_cabin: '一等舱',
+  // overnight
+  overnight: '夕发朝至',
+  // trip_purpose
+  conference: '参加会议',
+  training: '参加培训',
+  // province
+  Tibet: '西藏',
+  Qinghai: '青海',
+  Xinjiang: '新疆',
+};
+
+function label(val) {
+  if (Array.isArray(val)) return val.map(v => ENUM_LABELS[v] || v).join('、');
+  return ENUM_LABELS[val] !== undefined ? ENUM_LABELS[val] : String(val);
+}
+
+const EXPENSE_ICONS = {
+  transport_intercity: '🚄',
+  lodging: '🏨',
+  meal_allowance: '🍱',
+};
+const EXPENSE_COLORS = {
+  transport_intercity: 'var(--accent)',
+  lodging: 'var(--accent2)',
+  meal_allowance: 'var(--green)',
+};
+
+// ===== 加载数据 =====
+async function loadRules() {
+  try {
+    const resp = await fetch('../dataset/raw/pku_domestic_travel_policy.json');
+    if (!resp.ok) throw new Error('HTTP ' + resp.status);
+    allRules = await resp.json();
+    init();
+  } catch (e) {
+    // 尝试通过 API 加载
+    try {
+      const resp2 = await fetch('/api/rules');
+      if (!resp2.ok) throw new Error('API failed');
+      allRules = await resp2.json();
+      init();
+    } catch (e2) {
+      document.getElementById('treeContainer').innerHTML =
+        `<div class="loading" style="color:var(--red)">⚠️ 无法加载规则数据<br><small style="color:var(--text3);margin-top:8px">请通过 Flask 服务访问此页面</small></div>`;
+    }
+  }
+}
+
+function init() {
+  updateStats();
+  renderTree();
+  showOverview();
+  bindEvents();
+}
+
+// ===== 统计 =====
+function updateStats() {
+  const rules = allRules.map(r => r.ir);
+  document.getElementById('statTotal').textContent = rules.length;
+  document.getElementById('statDefault').textContent = rules.filter(r => r.rule_type === 'default').length;
+  document.getElementById('statException').textContent = rules.filter(r => r.rule_type === 'exception').length;
+  document.getElementById('statValidation').textContent = rules.filter(r => r.rule_type === 'validation').length;
+}
+
+// ===== 过滤规则 =====
+function getFilteredRules() {
+  return allRules.filter(item => {
+    const ir = item.ir;
+    if (currentFilter !== 'all' && ir.expense_type !== currentFilter) return false;
+    if (currentSearch) {
+      const q = currentSearch.toLowerCase();
+      return (
+        ir.rule_id.toLowerCase().includes(q) ||
+        item.nl.toLowerCase().includes(q) ||
+        (ir.source_text || '').toLowerCase().includes(q)
+      );
+    }
+    return true;
+  });
+}
+
+// ===== 渲染树 =====
+function renderTree() {
+  const filtered = getFilteredRules();
+  const container = document.getElementById('treeContainer');
+
+  if (filtered.length === 0) {
+    container.innerHTML = `<div class="loading" style="color:var(--text3)">🔍 没有匹配的规则</div>`;
+    return;
+  }
+
+  // 按 expense_type → rule_type 分组
+  const groups = {};
+  filtered.forEach(item => {
+    const et = item.ir.expense_type;
+    const rt = item.ir.rule_type;
+    if (!groups[et]) groups[et] = {};
+    if (!groups[et][rt]) groups[et][rt] = [];
+    groups[et][rt].push(item);
+  });
+
+  const expenseOrder = ['transport_intercity', 'lodging', 'meal_allowance'];
+  const typeOrder = ['default', 'exception', 'validation'];
+  const typeLabels = { default: '通用规则', exception: '特例规则', validation: '校验规则' };
+
+  let html = '';
+  expenseOrder.forEach(et => {
+    if (!groups[et]) return;
+    const etItems = Object.values(groups[et]).flat();
+    const etLabel = label(et);
+    const etIcon = EXPENSE_ICONS[et] || '📄';
+    const groupId = 'g_' + et;
+
+    html += `
+      <div class="group-node">
+        <div class="group-header" onclick="toggleGroup('${groupId}')">
+          <span class="group-arrow open" id="arr_${groupId}">▶</span>
+          <span class="group-icon">${etIcon}</span>
+          <span class="group-label">${etLabel}</span>
+          <span class="group-count">${etItems.length}</span>
+        </div>
+        <div class="collapsible" id="${groupId}" style="max-height:9999px">
+    `;
+
+    typeOrder.forEach(rt => {
+      if (!groups[et][rt]) return;
+      const rtItems = groups[et][rt];
+      const subId = 'sg_' + et + '_' + rt;
+
+      html += `
+        <div class="subgroup-node">
+          <div class="subgroup-header" onclick="toggleGroup('${subId}')">
+            <span class="group-arrow open" id="arr_${subId}" style="font-size:9px">▶</span>
+            <span class="rule-dot ${rt}" style="margin-top:0"></span>
+            <span class="subgroup-label">${typeLabels[rt]}</span>
+            <span class="subgroup-count">${rtItems.length} 条</span>
+          </div>
+          <div class="collapsible rule-list" id="${subId}" style="max-height:9999px">
+      `;
+
+      rtItems.forEach(item => {
+        const ir = item.ir;
+        const isActive = ir.rule_id === selectedRuleId ? ' active' : '';
+        const nlText = currentSearch
+          ? highlightText(item.nl, currentSearch)
+          : escHtml(item.nl);
+        html += `
+          <div class="rule-item${isActive}" onclick="selectRule('${ir.rule_id}')" id="ri_${ir.rule_id}">
+            <span class="rule-dot ${ir.rule_type}"></span>
+            <span class="rule-text">${nlText}</span>
+          </div>
+        `;
+      });
+
+      html += `</div></div>`;
+    });
+
+    html += `</div></div>`;
+  });
+
+  container.innerHTML = html;
+}
+
+function highlightText(text, query) {
+  const escaped = escHtml(text);
+  const q = escHtml(query);
+  return escaped.replace(new RegExp(q, 'gi'), m => `<mark>${m}</mark>`);
+}
+
+function escHtml(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function toggleGroup(id) {
+  const el = document.getElementById(id);
+  const arr = document.getElementById('arr_' + id);
+  if (!el) return;
+  el.classList.toggle('collapsed');
+  if (arr) arr.classList.toggle('open');
+}
+
+// ===== 选中规则 =====
+function selectRule(ruleId) {
+  selectedRuleId = ruleId;
+  // 更新高亮
+  document.querySelectorAll('.rule-item').forEach(el => el.classList.remove('active'));
+  const el = document.getElementById('ri_' + ruleId);
+  if (el) el.classList.add('active');
+
+  const item = allRules.find(r => r.ir.rule_id === ruleId);
+  if (!item) return;
+
+  document.getElementById('emptyState').style.display = 'none';
+  document.getElementById('overviewPanel').style.display = 'none';
+  document.getElementById('ruleDetail').style.display = 'block';
+  renderDetail(item);
+}
+
+// ===== 渲染详情 =====
+function renderDetail(item) {
+  const ir = item.ir;
+  const panel = document.getElementById('ruleDetail');
+
+  const expenseClass = {
+    transport_intercity: 'expense-transport',
+    lodging: 'expense-lodging',
+    meal_allowance: 'expense-meal',
+  }[ir.expense_type] || '';
+
+  const typeClass = 'type-' + ir.rule_type;
+
+  // 条件树
+  const condHtml = renderConditionTree(ir.conditions);
+
+  // Effects
+  const effectsHtml = (ir.effects || []).map(e => renderEffect(e)).join('');
+
+  // exception_of
+  let exceptionHtml = '';
+  if (ir.exception_of && ir.exception_of.length > 0) {
+    const chips = ir.exception_of.map(rid =>
+      `<span class="exception-chip" onclick="selectRule('${rid}')" title="点击跳转">${rid}</span>`
+    ).join('');
+    exceptionHtml = `
+      <div class="detail-card">
+        <div class="section-title">⚡ 覆盖的通用规则</div>
+        <div class="exception-list">${chips}</div>
+      </div>
+    `;
+  }
+
+  panel.innerHTML = `
+    <!-- 基本信息 -->
+    <div class="detail-card">
+      <div class="detail-title">${escHtml(item.nl)}</div>
+      <div class="detail-meta">
+        <span class="meta-tag ${typeClass}">${label(ir.rule_type)}</span>
+        <span class="meta-tag ${expenseClass}">${EXPENSE_ICONS[ir.expense_type] || ''} ${label(ir.expense_type)}</span>
+        <span class="meta-tag priority" title="优先级数值越高越先执行">优先级 ${ir.priority}</span>
+        <span class="meta-tag priority">ID: ${ir.id || item.id}</span>
+      </div>
+      <div class="rule-id-box">${ir.rule_id}</div>
+      ${ir.source_text ? `<div class="source-text" style="margin-top:14px">"${escHtml(ir.source_text)}"</div>` : ''}
+    </div>
+
+    <!-- 触发条件 -->
+    <div class="detail-card">
+      <div class="section-title">🔍 触发条件</div>
+      <div class="condition-tree">${condHtml}</div>
+    </div>
+
+    <!-- 执行动作 -->
+    <div class="detail-card">
+      <div class="section-title">⚙️ 执行动作（Effects）</div>
+      <div class="effect-list">${effectsHtml}</div>
+    </div>
+
+    ${exceptionHtml}
+  `;
+}
+
+// ===== 渲染条件树 =====
+function renderConditionTree(cond) {
+  if (!cond) return '<span style="color:var(--text3)">无条件（始终触发）</span>';
+
+  const logicClass = cond.logic === 'AND' ? 'logic-and' : 'logic-or';
+  const items = (cond.items || []).map(item => {
+    if (item.logic) {
+      // 嵌套逻辑节点
+      return `<div style="margin:4px 0">${renderConditionTree(item)}</div>`;
+    }
+    // 叶子条件
+    const valDisplay = Array.isArray(item.value)
+      ? `[${item.value.map(v => label(v)).join(', ')}]`
+      : (typeof item.value === 'boolean' ? (item.value ? 'true' : 'false') : label(item.value));
+    const valClass = Array.isArray(item.value) ? 'list' : '';
+    const opDisplay = {
+      equal: '=', not_equal: '≠', in: 'in', not_in: 'not in',
+      greater: '>', less: '<', greater_equal: '≥', less_equal: '≤',
+      exists: 'exists', not_exists: 'not exists',
+    }[item.operator] || item.operator;
+
+    return `
+      <div class="condition-item">
+        <span class="cond-field">${item.field}</span>
+        <span class="cond-op">${opDisplay}</span>
+        <span class="cond-val ${valClass}">${escHtml(valDisplay)}</span>
+      </div>
+    `;
+  }).join('');
+
+  return `
+    <div>
+      <span class="logic-node ${logicClass}">${cond.logic}</span>
+      <div class="condition-items">${items}</div>
+    </div>
+  `;
+}
+
+// ===== 渲染 Effect =====
+function renderEffect(e) {
+  const action = e.action || 'unknown';
+  const abClass = 'ab-' + action;
+  const cardClass = 'action-' + action;
+
+  let bodyHtml = '';
+
+  switch (action) {
+    case 'max_allowed':
+      bodyHtml = `
+        字段 <code>${e.field}</code> 的最高允许等级为 <code>${label(e.value)}</code>
+        ${e.enum_ref ? `（枚举：<code>${e.enum_ref}</code>）` : ''}
+        ${e.violation_message ? `<div class="violation-msg">⚠️ 违规提示：${escHtml(e.violation_message)}</div>` : ''}
+      `;
+      break;
+    case 'calculate':
+      bodyHtml = `将 <code>${e.field}</code> 计算为表达式：<code>${escHtml(e.value)}</code>`;
+      break;
+    case 'set':
+      if (e.value_type === 'field_ref') {
+        bodyHtml = `将 <code>${e.field}</code> 设置为字段引用 <code>${e.value}</code> 的值`;
+      } else if (e.value_type === 'constant') {
+        bodyHtml = `将 <code>${e.field}</code> 设置为常量 <code>${escHtml(String(e.value))}</code>`;
+      } else {
+        bodyHtml = `将 <code>${e.field}</code> 设置为 <code>${escHtml(String(e.value))}</code>`;
+      }
+      break;
+    case 'require':
+      const fields = Array.isArray(e.value) ? e.value : [e.value];
+      bodyHtml = `发票必须包含字段：${fields.map(f => `<code>${f}</code>`).join('、')}`;
+      break;
+    case 'deny':
+      bodyHtml = `<span style="color:var(--red)">直接拒绝：</span>${escHtml(String(e.value))}`;
+      break;
+    case 'same_as':
+      bodyHtml = `将 <code>${e.field}</code> 设置为与字段 <code>${e.value}</code> 相同的值`;
+      break;
+    case 'append':
+      bodyHtml = `向 <code>${e.field}</code> 列表追加值 <code>${escHtml(String(e.value))}</code>`;
+      break;
+    case 'lookup_standard':
+      bodyHtml = `
+        查询住宿费标准表，结果写入 <code>${e.field}</code><br>
+        地区字段：<code>${e.region_field}</code>，城市字段：<code>${e.city_field}</code>，
+        级别字段：<code>${e.level_field}</code>，月份字段：<code>${e.month_field}</code>
+      `;
+      break;
+    default:
+      bodyHtml = `<code>${JSON.stringify(e)}</code>`;
+  }
+
+  return `
+    <div class="effect-card ${cardClass}">
+      <div class="effect-header">
+        <span class="action-badge ${abClass}">${action}</span>
+        <span class="effect-field">→ <b>${e.field}</b></span>
+      </div>
+      <div class="effect-body">${bodyHtml}</div>
+    </div>
+  `;
+}
+
+// ===== 概览面板 =====
+function showOverview() {
+  document.getElementById('emptyState').style.display = 'none';
+  document.getElementById('ruleDetail').style.display = 'none';
+  document.getElementById('overviewPanel').style.display = 'block';
+
+  const rules = allRules.map(r => r.ir);
+  const total = rules.length;
+
+  // 按 expense_type 统计
+  const byType = {};
+  rules.forEach(r => { byType[r.expense_type] = (byType[r.expense_type] || 0) + 1; });
+
+  // 按 rule_type 统计
+  const byRuleType = {};
+  rules.forEach(r => { byRuleType[r.rule_type] = (byRuleType[r.rule_type] || 0) + 1; });
+
+  // 按 action 统计
+  const byAction = {};
+  rules.forEach(r => {
+    (r.effects || []).forEach(e => {
+      byAction[e.action] = (byAction[e.action] || 0) + 1;
+    });
+  });
+
+  const actionColors = {
+    max_allowed: 'var(--accent)',
+    calculate: 'var(--accent2)',
+    set: 'var(--green)',
+    require: 'var(--yellow)',
+    deny: 'var(--red)',
+    same_as: 'var(--orange)',
+    append: '#5cc8f5',
+    lookup_standard: '#c084fc',
+  };
+
+  const maxAction = Math.max(...Object.values(byAction));
+
+  const actionBars = Object.entries(byAction)
+    .sort((a, b) => b[1] - a[1])
+    .map(([act, cnt]) => `
+      <div class="mini-bar-row">
+        <div class="mini-bar-label">${act}</div>
+        <div class="mini-bar-track">
+          <div class="mini-bar-fill" style="width:${(cnt/maxAction*100).toFixed(0)}%;background:${actionColors[act]||'var(--text3)'}"></div>
+        </div>
+        <div class="mini-bar-val">${cnt}</div>
+      </div>
+    `).join('');
+
+  const expenseBars = Object.entries(byType).map(([et, cnt]) => `
+    <div class="mini-bar-row">
+      <div class="mini-bar-label">${EXPENSE_ICONS[et]||''} ${label(et)}</div>
+      <div class="mini-bar-track">
+        <div class="mini-bar-fill" style="width:${(cnt/total*100).toFixed(0)}%;background:${EXPENSE_COLORS[et]||'var(--text3)'}"></div>
+      </div>
+      <div class="mini-bar-val">${cnt}</div>
+    </div>
+  `).join('');
+
+  document.getElementById('overviewPanel').innerHTML = `
+    <div style="margin-bottom:20px">
+      <div style="font-size:20px;font-weight:700;margin-bottom:4px">📊 规则库概览</div>
+      <div style="color:var(--text2);font-size:13px">北京大学国内差旅费管理暂行办法 · 共 ${total} 条规则</div>
+    </div>
+
+    <div class="overview-grid">
+      <div class="ov-card">
+        <div class="ov-num" style="color:var(--accent)">${total}</div>
+        <div class="ov-label">规则总数</div>
+        <div class="ov-bar" style="background:var(--accent)"></div>
+      </div>
+      <div class="ov-card">
+        <div class="ov-num" style="color:var(--green)">${byRuleType.default||0}</div>
+        <div class="ov-label">通用规则（default）</div>
+        <div class="ov-bar" style="background:var(--green)"></div>
+      </div>
+      <div class="ov-card">
+        <div class="ov-num" style="color:var(--orange)">${byRuleType.exception||0}</div>
+        <div class="ov-label">特例规则（exception）</div>
+        <div class="ov-bar" style="background:var(--orange)"></div>
+      </div>
+      <div class="ov-card">
+        <div class="ov-num" style="color:var(--yellow)">${byRuleType.validation||0}</div>
+        <div class="ov-label">校验规则（validation）</div>
+        <div class="ov-bar" style="background:var(--yellow)"></div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+      <div class="detail-card">
+        <div class="section-title">费用类型分布</div>
+        <div class="mini-chart">${expenseBars}</div>
+      </div>
+      <div class="detail-card">
+        <div class="section-title">Action 类型分布</div>
+        <div class="mini-chart">${actionBars}</div>
+      </div>
+    </div>
+
+    <div class="detail-card" style="margin-top:16px">
+      <div class="section-title">规则类型图例</div>
+      <div style="display:flex;gap:20px;flex-wrap:wrap;font-size:13px">
+        <div style="display:flex;align-items:center;gap:8px">
+          <span class="rule-dot default" style="width:10px;height:10px;display:inline-block;border-radius:50%;background:var(--green)"></span>
+          <b style="color:var(--green)">通用规则</b>：适用于大多数情况的基础规则
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="width:10px;height:10px;display:inline-block;border-radius:50%;background:var(--orange)"></span>
+          <b style="color:var(--orange)">特例规则</b>：覆盖通用规则的特殊情况（优先级更高）
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="width:10px;height:10px;display:inline-block;border-radius:50%;background:var(--yellow)"></span>
+          <b style="color:var(--yellow)">校验规则</b>：对发票字段完整性的强制要求
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// ===== 事件绑定 =====
+function bindEvents() {
+  // 搜索
+  document.getElementById('searchInput').addEventListener('input', e => {
+    currentSearch = e.target.value.trim();
+    renderTree();
+  });
+
+  // 过滤按钮
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentFilter = btn.dataset.filter;
+      renderTree();
+    });
+  });
+}
+
+// ===== 启动 =====
+loadRules();
+
+// ===== 更新规则功能 =====
+let _sessionId = null;
+let _pendingProposed = null;
+let _pendingOriginal = null;
+
+// 打开抽屉
+function openUpdateDrawer() {
+  // 填充规则 ID 下拉列表
+  const sel = document.getElementById('targetRuleId');
+  sel.innerHTML = '<option value="">— 不指定，根据指令自动匹配 —</option>';
+  allRules.forEach(item => {
+    const ir = item.ir;
+    const opt = document.createElement('option');
+    opt.value = ir.rule_id;
+    opt.textContent = `${ir.rule_id}  —  ${item.nl.slice(0, 40)}${item.nl.length > 40 ? '…' : ''}`;
+    sel.appendChild(opt);
+  });
+  // 如果当前有选中的规则，预填
+  if (selectedRuleId) sel.value = selectedRuleId;
+
+  document.getElementById('drawerOverlay').classList.add('open');
+  document.getElementById('updateDrawer').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+// 关闭抽屉
+function closeUpdateDrawer() {
+  document.getElementById('drawerOverlay').classList.remove('open');
+  document.getElementById('updateDrawer').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// 重置到第一步
+function resetDrawer() {
+  _sessionId = null;
+  _pendingProposed = null;
+  _pendingOriginal = null;
+  document.getElementById('nlInstruction').value = '';
+  setStep(1);
+  document.getElementById('phaseInput').style.display = 'block';
+  document.getElementById('phaseReview').style.display = 'none';
+  document.getElementById('phaseResult').style.display = 'none';
+  document.getElementById('btnGenerate').disabled = false;
+  document.getElementById('btnGenerate').classList.remove('btn-loading');
+  document.getElementById('btnGenerate').innerHTML = '<span>🤖 生成修改方案</span>';
+}
+
+function backToInput() {
+  setStep(1);
+  document.getElementById('phaseInput').style.display = 'block';
+  document.getElementById('phaseReview').style.display = 'none';
+}
+
+function setStep(n) {
+  [1, 2, 3].forEach(i => {
+    const el = document.getElementById('step' + i);
+    el.classList.remove('active', 'done');
+    if (i < n) el.classList.add('done');
+    else if (i === n) el.classList.add('active');
+  });
+}
+
+// ===== GitHub 风格 JSON Diff 渲染 =====
+function buildDiffHtml(oldObj, newObj) {
+  const oldLines = JSON.stringify(oldObj, null, 2).split('\n');
+  const newLines = JSON.stringify(newObj, null, 2).split('\n');
+
+  // Myers diff 算法（简化版 LCS）
+  function lcs(a, b) {
+    const m = a.length, n = b.length;
+    const dp = Array.from({length: m + 1}, () => new Array(n + 1).fill(0));
+    for (let i = 1; i <= m; i++)
+      for (let j = 1; j <= n; j++)
+        dp[i][j] = a[i-1] === b[j-1] ? dp[i-1][j-1] + 1 : Math.max(dp[i-1][j], dp[i][j-1]);
+    // 回溯
+    const result = [];
+    let i = m, j = n;
+    while (i > 0 || j > 0) {
+      if (i > 0 && j > 0 && a[i-1] === b[j-1]) {
+        result.unshift({type: 'context', text: a[i-1]});
+        i--; j--;
+      } else if (j > 0 && (i === 0 || dp[i][j-1] >= dp[i-1][j])) {
+        result.unshift({type: 'added', text: b[j-1]});
+        j--;
+      } else {
+        result.unshift({type: 'removed', text: a[i-1]});
+        i--;
+      }
+    }
+    return result;
+  }
+
+  const diff = lcs(oldLines, newLines);
+
+  // 统计
+  let addCount = 0, delCount = 0, unchCount = 0;
+  diff.forEach(d => {
+    if (d.type === 'added') addCount++;
+    else if (d.type === 'removed') delCount++;
+    else unchCount++;
+  });
+
+  function esc(s) {
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  // 折叠连续 context 行（超过 4 行则折叠中间部分，保留首尾各 2 行）
+  const CONTEXT_KEEP = 2;
+  const rendered = [];
+  let i = 0;
+  while (i < diff.length) {
+    const d = diff[i];
+    if (d.type === 'context') {
+      // 收集连续 context
+      let j = i;
+      while (j < diff.length && diff[j].type === 'context') j++;
+      const block = diff.slice(i, j);
+      if (block.length > CONTEXT_KEEP * 2 + 1) {
+        // 显示前 CONTEXT_KEEP 行
+        block.slice(0, CONTEXT_KEEP).forEach(l => rendered.push(l));
+        rendered.push({type: 'hunk', text: `@@ -${i+1} +${i+1} @@ … ${block.length - CONTEXT_KEEP*2} 行未变更 …`});
+        // 显示后 CONTEXT_KEEP 行
+        block.slice(block.length - CONTEXT_KEEP).forEach(l => rendered.push(l));
+      } else {
+        block.forEach(l => rendered.push(l));
+      }
+      i = j;
+    } else {
+      rendered.push(d);
+      i++;
+    }
+  }
+
+  let html = `<div class="diff-stats">`
+    + `<span class="diff-stat-add">+${addCount} 新增</span>`
+    + `<span class="diff-stat-del">-${delCount} 删除</span>`
+    + `<span class="diff-stat-unch">${unchCount} 未变更</span>`
+    + `</div>`;
+
+  rendered.forEach(d => {
+    if (d.type === 'hunk') {
+      html += `<div class="diff-hunk-header">${esc(d.text)}</div>`;
+    } else {
+      const gutter = d.type === 'added' ? '+' : d.type === 'removed' ? '-' : ' ';
+      html += `<div class="diff-line ${d.type}">`
+        + `<span class="diff-gutter">${gutter}</span>`
+        + `<span class="diff-content">${esc(d.text)}</span>`
+        + `</div>`;
+    }
+  });
+
+  return html;
+}
+
+function toggleJsonDiff() {
+  const area = document.getElementById('jsonDiffArea');
+  const icon = document.getElementById('jsonDiffToggleIcon');
+  const visible = area.style.display !== 'none';
+  area.style.display = visible ? 'none' : 'block';
+  icon.textContent = visible ? '▶' : '▼';
+}
+
+// 第一步：调用后端生成修改方案
+async function generateUpdate() {
+  const instruction = document.getElementById('nlInstruction').value.trim();
+  const ruleId = document.getElementById('targetRuleId').value.trim();
+
+  if (!instruction) {
+    alert('请输入修改指令');
+    return;
+  }
+
+  const btn = document.getElementById('btnGenerate');
+  btn.disabled = true;
+  btn.classList.add('btn-loading');
+  btn.innerHTML = '<span>正在生成修改方案…</span>';
+
+  try {
+    const resp = await fetch('/api/rules/nl2ir-update', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ instruction, rule_id: ruleId }),
+    });
+    const data = await resp.json();
+
+    if (!resp.ok || data.error) {
+      throw new Error(data.error || '请求失败');
+    }
+
+    _sessionId = data.session_id;
+    _pendingOriginal = data.original_rule;
+    _pendingProposed = data.proposed_rule;
+
+    // 填充审核内容
+    document.getElementById('diffSummary').textContent = data.diff_summary || '（无摘要）';
+    document.getElementById('nlExplanation').textContent = data.nl_explanation || '（无解释）';
+
+    // JSON 对比（GitHub 风格行级 diff）
+    const diffView = document.getElementById('jsonDiffView');
+    if (data.original_rule && data.proposed_rule) {
+      diffView.innerHTML = buildDiffHtml(data.original_rule, data.proposed_rule);
+      diffView.style.display = 'block';
+    } else {
+      diffView.style.display = 'none';
+    }
+
+    // 切换到审核阶段
+    setStep(2);
+    document.getElementById('phaseInput').style.display = 'none';
+    document.getElementById('phaseReview').style.display = 'block';
+    document.getElementById('jsonDiffArea').style.display = 'none';
+    document.getElementById('jsonDiffToggleIcon').textContent = '▶';
+
+  } catch (err) {
+    alert('生成失败：' + err.message);
+    btn.disabled = false;
+    btn.classList.remove('btn-loading');
+    btn.innerHTML = '<span>🤖 生成修改方案</span>';
+  }
+}
+
+// 第二步：审核人员确认或拒绝
+async function submitReview(approved) {
+  if (!_sessionId) { alert('会话已失效，请重新生成'); return; }
+
+  const btnApprove = document.getElementById('btnApprove');
+  const btnReject = document.getElementById('btnReject');
+  btnApprove.disabled = true;
+  btnReject.disabled = true;
+
+  if (approved) {
+    btnApprove.classList.add('btn-loading');
+    btnApprove.innerHTML = '<span>保存中…</span>';
+  }
+
+  try {
+    const resp = await fetch('/api/rules/confirm-update', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ session_id: _sessionId, approved }),
+    });
+    const data = await resp.json();
+
+    if (!resp.ok || data.error) throw new Error(data.error || '请求失败');
+
+    setStep(3);
+    document.getElementById('phaseReview').style.display = 'none';
+    document.getElementById('phaseResult').style.display = 'block';
+
+    const banner = document.getElementById('resultBanner');
+    if (approved) {
+      banner.className = 'result-banner success';
+      banner.innerHTML = `✅ ${data.message}`;
+      // 重新加载规则库数据并刷新界面
+      await reloadRulesFromServer();
+    } else {
+      banner.className = 'result-banner rejected';
+      banner.innerHTML = `⚠️ ${data.message}`;
+    }
+
+  } catch (err) {
+    alert('操作失败：' + err.message);
+    btnApprove.disabled = false;
+    btnReject.disabled = false;
+    btnApprove.classList.remove('btn-loading');
+    btnApprove.innerHTML = '✓ 通过，保存并生效';
+  }
+}
+
+// 重新从服务器加载规则库并刷新界面
+async function reloadRulesFromServer() {
+  try {
+    const resp = await fetch('/api/rules');
+    if (!resp.ok) throw new Error('HTTP ' + resp.status);
+    allRules = await resp.json();
+    updateStats();
+    renderTree();
+    // 如果当前有选中的规则，刷新详情
+    if (selectedRuleId) {
+      const item = allRules.find(r => r.ir.rule_id === selectedRuleId);
+      if (item) renderDetail(item);
+      else showOverview();
+    }
+  } catch (e) {
+    console.warn('规则库刷新失败：', e);
+  }
+}
+</script>
+</body>
+</html>

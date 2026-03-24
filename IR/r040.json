@@ -1,0 +1,17 @@
+{
+  "rule_id": "R040",
+  "rule_type": "limit",
+  "priority": 5,
+  "conditions": {
+    "logic": "AND",
+    "items": [
+      {"field": "private_travel_during_trip", "operator": "equal", "value": true}
+    ]
+  },
+  "effects": [
+    {"field": "meal_allowance_per_day", "action": "subtract", "value": "private_days", "unit": null},
+    {"field": "local_transport_per_day", "action": "subtract", "value": "private_days", "unit": null}
+  ],
+  "exception_of": null,
+  "source_text": "因私前往其他城市期间的补助扣除。"
+}

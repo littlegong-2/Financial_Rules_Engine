@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+
+# 虚拟环境
+.venv/
+venv/
+env/
+
+# 环境变量（含API Key，不要上传！）
+.env
+.env.*
+
+# macOS
+.DS_Store
+
+# IDE
+.idea/
+.vscode/
+
+# 数据库文件
+*.accdb
+*.db
+*.sqlite3
+
+# 测试发票（如含隐私信息）
+# 测试发票/
+
+# 日志
+*.log

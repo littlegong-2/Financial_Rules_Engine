@@ -1,0 +1,11 @@
+{
+  "rule_id": "R020",
+  "rule_type": "default",
+  "priority": 1,
+  "conditions": null,
+  "effects": [
+    {"field": "meal_allowance_per_day", "action": "set", "value": 100, "unit": "CNY"}
+  ],
+  "exception_of": null,
+  "source_text": "其余地区为每人每天100元。"
+}

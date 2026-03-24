@@ -1,0 +1,827 @@
+# 北京大学国内差旅住宿费限额标准
+# 单位：元/人·天
+
+version: "1.0"
+last_updated: "2024"
+description: "北京大学国内差旅住宿费限额标准明细表"
+
+accommodation_standards:
+  # 直辖市
+  - region: "北京"
+    city: "全市"
+    standard:
+      class_1: 1100
+      class_2: 650
+      class_3: 500
+    peak_season: null
+
+  - region: "天津"
+    city: "6个中心城区、滨海新区、东丽区、西青区、津南区、北辰区、武清区、宝坻区、静海区、蓟县"
+    standard:
+      class_1: 800
+      class_2: 480
+      class_3: 380
+    peak_season: null
+
+  - region: "天津"
+    city: "宁河区"
+    standard:
+      class_1: 600
+      class_2: 350
+      class_3: 320
+    peak_season: null
+
+  - region: "上海"
+    city: "全市"
+    standard:
+      class_1: 1100
+      class_2: 600
+      class_3: 500
+    peak_season: null
+
+  - region: "重庆"
+    city: "9个中心城区、北部新区"
+    standard:
+      class_1: 800
+      class_2: 480
+      class_3: 370
+    peak_season: null
+
+  - region: "重庆"
+    city: "其他地区"
+    standard:
+      class_1: 770
+      class_2: 450
+      class_3: 300
+    peak_season: null
+
+  # 河北省
+  - region: "河北"
+    city: "石家庄、张家口、秦皇岛、廊坊、承德、保定"
+    standard:
+      class_1: 800
+      class_2: 450
+      class_3: 350
+    peak_season:
+      - area: "张家口"
+        period: "7-9月, 11-3月"
+        price:
+          class_1: 1200
+          class_2: 675
+          class_3: 525
+      - area: "秦皇岛"
+        period: "7-8月"
+        price:
+          class_1: 1200
+          class_2: 680
+          class_3: 500
+      - area: "承德"
+        period: "7-9月"
+        price:
+          class_1: 1000
+          class_2: 580
+          class_3: 580
+
+  - region: "河北"
+    city: "其他地区"
+    standard:
+      class_1: 800
+      class_2: 450
+      class_3: 310
+    peak_season: null
+
+  # 山西省
+  - region: "山西"
+    city: "太原、大同、晋城"
+    standard:
+      class_1: 800
+      class_2: 480
+      class_3: 350
+    peak_season: null
+
+  - region: "山西"
+    city: "临汾"
+    standard:
+      class_1: 800
+      class_2: 480
+      class_3: 330
+    peak_season: null
+
+  - region: "山西"
+    city: "阳泉、长治、晋中"
+    standard:
+      class_1: 800
+      class_2: 480
+      class_3: 310
+    peak_season: null
+
+  - region: "山西"
+    city: "其他地区"
+    standard:
+      class_1: 800
+      class_2: 400
+      class_3: 240
+    peak_season: null
+
+  # 内蒙古
+  - region: "内蒙古"
+    city: "呼和浩特"
+    standard:
+      class_1: 800
+      class_2: 460
+      class_3: 350
+    peak_season: null
+
+  - region: "内蒙古"
+    city: "其他地区"
+    standard:
+      class_1: 800
+      class_2: 460
+      class_3: 320
+    peak_season:
+      - area: "海拉尔、满洲里、阿尔山"
+        period: "7-9月"
+        price:
+          class_1: 1200
+          class_2: 690
+          class_3: 480
+      - area: "二连浩特"
+        period: "7-9月"
+        price:
+          class_1: 1000
+          class_2: 580
+          class_3: 400
+      - area: "额济纳旗"
+        period: "9-10月"
+        price:
+          class_1: 1200
+          class_2: 690
+          class_3: 480
+
+  # 辽宁省
+  - region: "辽宁"
+    city: "沈阳"
+    standard:
+      class_1: 800
+      class_2: 480
+      class_3: 350
+    peak_season: null
+
+  - region: "辽宁"
+    city: "其他地区"
+    standard:
+      class_1: 800
+      class_2: 480
+      class_3: 330
+    peak_season: null
+
+  - region: "大连"
+    city: "全市"
+    standard:
+      class_1: 800
+      class_2: 490
+      class_3: 350
+    peak_season:
+      - area: "全市"
+        period: "7-9月"
+        price:
+          class_1: 960
+          class_2: 590
+          class_3: 420
+
+  # 吉林省
+  - region: "吉林"
+    city: "长春、吉林、延边州、长白山管理区"
+    standard:
+      class_1: 800
+      class_2: 450
+      class_3: 350
+    peak_season:
+      - area: "吉林、延边州、长白山管理区"
+        period: "7-9月"
+        price:
+          class_1: 960
+          class_2: 540
+          class_3: 420
+
+  - region: "吉林"
+    city: "其他地区"
+    standard:
+      class_1: 750
+      class_2: 400
+      class_3: 300
+    peak_season: null
+
+  # 黑龙江省
+  - region: "黑龙江"
+    city: "哈尔滨"
+    standard:
+      class_1: 800
+      class_2: 450
+      class_3: 350
+    peak_season:
+      - area: "哈尔滨"
+        period: "7-9月"
+        price:
+          class_1: 960
+          class_2: 540
+          class_3: 420
+
+  - region: "黑龙江"
+    city: "其他地区"
+    standard:
+      class_1: 750
+      class_2: 450
+      class_3: 300
+    peak_season:
+      - area: "牡丹江、伊春、大兴安岭地区、黑河、佳木斯"
+        period: "6-8月"
+        price:
+          class_1: 900
+          class_2: 540
+          class_3: 360
+
+  # 江苏省
+  - region: "江苏"
+    city: "南京、苏州、无锡、常州、镇江"
+    standard:
+      class_1: 900
+      class_2: 490
+      class_3: 380
+    peak_season: null
+
+  - region: "江苏"
+    city: "其他地区"
+    standard:
+      class_1: 900
+      class_2: 490
+      class_3: 360
+    peak_season: null
+
+  # 浙江省
+  - region: "浙江"
+    city: "杭州"
+    standard:
+      class_1: 900
+      class_2: 500
+      class_3: 400
+    peak_season: null
+
+  - region: "浙江"
+    city: "其他地区"
+    standard:
+      class_1: 800
+      class_2: 490
+      class_3: 340
+    peak_season: null
+
+  - region: "宁波"
+    city: "全市"
+    standard:
+      class_1: 800
+      class_2: 450
+      class_3: 350
+    peak_season: null
+
+  # 安徽省
+  - region: "安徽"
+    city: "全省"
+    standard:
+      class_1: 800
+      class_2: 460
+      class_3: 350
+    peak_season: null
+
+  # 福建省
+  - region: "福建"
+    city: "福州、泉州、平潭综合实验区"
+    standard:
+      class_1: 900
+      class_2: 480
+      class_3: 380
+    peak_season: null
+
+  - region: "福建"
+    city: "其他地区"
+    standard:
+      class_1: 900
+      class_2: 480
+      class_3: 350
+    peak_season: null
+
+  - region: "厦门"
+    city: "全市"
+    standard:
+      class_1: 900
+      class_2: 500
+      class_3: 400
+    peak_season: null
+
+  # 江西省
+  - region: "江西"
+    city: "全省"
+    standard:
+      class_1: 800
+      class_2: 470
+      class_3: 350
+    peak_season: null
+
+  # 山东省
+  - region: "山东"
+    city: "济南、淄博、枣庄、东营、烟台、潍坊、济宁、泰安、威海、日照"
+    standard:
+      class_1: 800
+      class_2: 480
+      class_3: 380
+    peak_season:
+      - area: "烟台、威海、日照"
+        period: "7-9月"
+        price:
+          class_1: 960
+          class_2: 570
+          class_3: 450
+
+  - region: "山东"
+    city: "其他地区"
+    standard:
+      class_1: 800
+      class_2: 460
+      class_3: 360
+    peak_season: null
+
+  - region: "青岛"
+    city: "全市"
+    standard:
+      class_1: 800
+      class_2: 490
+      class_3: 380
+    peak_season:
+      - area: "全市"
+        period: "7-9月"
+        price:
+          class_1: 960
+          class_2: 590
+          class_3: 450
+
+  # 河南省
+  - region: "河南"
+    city: "郑州"
+    standard:
+      class_1: 900
+      class_2: 480
+      class_3: 380
+    peak_season: null
+
+  - region: "河南"
+    city: "其他地区"
+    standard:
+      class_1: 800
+      class_2: 480
+      class_3: 330
+    peak_season:
+      - area: "洛阳"
+        period: "4-5月上旬"
+        price:
+          class_1: 1200
+          class_2: 720
+          class_3: 500
+
+  # 湖北省
+  - region: "湖北"
+    city: "武汉"
+    standard:
+      class_1: 800
+      class_2: 480
+      class_3: 350
+    peak_season: null
+
+  - region: "湖北"
+    city: "其他地区"
+    standard:
+      class_1: 800
+      class_2: 480
+      class_3: 320
+    peak_season: null
+
+  # 湖南省
+  - region: "湖南"
+    city: "长沙"
+    standard:
+      class_1: 800
+      class_2: 450
+      class_3: 350
+    peak_season: null
+
+  - region: "湖南"
+    city: "其他地区"
+    standard:
+      class_1: 800
+      class_2: 450
+      class_3: 330
+    peak_season: null
+
+  # 广东省
+  - region: "广东"
+    city: "广州、珠海、佛山、东莞、中山、江门"
+    standard:
+      class_1: 900
+      class_2: 550
+      class_3: 450
+    peak_season: null
+
+  - region: "广东"
+    city: "其他地区"
+    standard:
+      class_1: 850
+      class_2: 530
+      class_3: 420
+    peak_season: null
+
+  - region: "深圳"
+    city: "全市"
+    standard:
+      class_1: 900
+      class_2: 550
+      class_3: 450
+    peak_season: null
+
+  # 广西壮族自治区
+  - region: "广西"
+    city: "南宁市"
+    standard:
+      class_1: 800
+      class_2: 470
+      class_3: 350
+    peak_season: null
+
+  - region: "广西"
+    city: "其他地区"
+    standard:
+      class_1: 800
+      class_2: 470
+      class_3: 330
+    peak_season:
+      - area: "桂林、北海"
+        period: "1-2月, 7-9月"
+        price:
+          class_1: 1040
+          class_2: 610
+          class_3: 430
+
+  # 海南省
+  - region: "海南"
+    city: "海口、三沙、儋州、五指山、文昌、琼海、万宁、东方、定安县、屯昌县、澄迈县、临高县、白沙县、昌江县、乐东县、陵水县、保亭县、琼中县、洋浦开发区"
+    standard:
+      class_1: 800
+      class_2: 500
+      class_3: 350
+    peak_season:
+      - area: "海口、文昌、澄迈县"
+        period: "11-2月"
+        price:
+          class_1: 1040
+          class_2: 650
+          class_3: 450
+      - area: "琼海、万宁、陵水县、保亭县"
+        period: "11-3月"
+        price:
+          class_1: 1040
+          class_2: 650
+          class_3: 450
+
+  - region: "海南"
+    city: "三亚"
+    standard:
+      class_1: 1000
+      class_2: 600
+      class_3: 400
+    peak_season:
+      - area: "三亚"
+        period: "10-4月"
+        price:
+          class_1: 1200
+          class_2: 720
+          class_3: 480
+
+  # 四川省
+  - region: "四川"
+    city: "成都"
+    standard:
+      class_1: 900
+      class_2: 470
+      class_3: 370
+    peak_season: null
+
+  - region: "四川"
+    city: "阿坝州、甘孜州"
+    standard:
+      class_1: 800
+      class_2: 430
+      class_3: 330
+    peak_season: null
+
+  - region: "四川"
+    city: "绵阳、乐山、雅安"
+    standard:
+      class_1: 800
+      class_2: 430
+      class_3: 320
+    peak_season: null
+
+  - region: "四川"
+    city: "宜宾"
+    standard:
+      class_1: 800
+      class_2: 430
+      class_3: 300
+    peak_season: null
+
+  - region: "四川"
+    city: "凉山州"
+    standard:
+      class_1: 750
+      class_2: 430
+      class_3: 330
+    peak_season: null
+
+  - region: "四川"
+    city: "德阳、遂宁、巴中"
+    standard:
+      class_1: 750
+      class_2: 430
+      class_3: 310
+    peak_season: null
+
+  - region: "四川"
+    city: "其他地区"
+    standard:
+      class_1: 750
+      class_2: 430
+      class_3: 300
+    peak_season: null
+
+  # 贵州省
+  - region: "贵州"
+    city: "贵阳"
+    standard:
+      class_1: 800
+      class_2: 470
+      class_3: 370
+    peak_season: null
+
+  - region: "贵州"
+    city: "其他地区"
+    standard:
+      class_1: 750
+      class_2: 450
+      class_3: 300
+    peak_season: null
+
+  # 云南省
+  - region: "云南"
+    city: "昆明、大理州、丽江、迪庆州、西双版纳州"
+    standard:
+      class_1: 900
+      class_2: 480
+      class_3: 380
+    peak_season: null
+
+  - region: "云南"
+    city: "其他地区"
+    standard:
+      class_1: 900
+      class_2: 480
+      class_3: 330
+    peak_season: null
+
+  # 西藏自治区
+  - region: "西藏"
+    city: "拉萨"
+    standard:
+      class_1: 800
+      class_2: 500
+      class_3: 350
+    peak_season:
+      - area: "拉萨"
+        period: "6-9月"
+        price:
+          class_1: 1200
+          class_2: 750
+          class_3: 530
+
+  - region: "西藏"
+    city: "其他地区"
+    standard:
+      class_1: 500
+      class_2: 400
+      class_3: 300
+    peak_season:
+      - area: "其他地区"
+        period: "6-9月"
+        price:
+          class_1: 800
+          class_2: 500
+          class_3: 350
+
+  # 陕西省
+  - region: "陕西"
+    city: "西安"
+    standard:
+      class_1: 800
+      class_2: 460
+      class_3: 350
+    peak_season: null
+
+  - region: "陕西"
+    city: "榆林、延安"
+    standard:
+      class_1: 680
+      class_2: 350
+      class_3: 300
+    peak_season: null
+
+  - region: "陕西"
+    city: "杨凌区"
+    standard:
+      class_1: 680
+      class_2: 320
+      class_3: 260
+    peak_season: null
+
+  - region: "陕西"
+    city: "咸阳、宝鸡"
+    standard:
+      class_1: 600
+      class_2: 320
+      class_3: 260
+    peak_season: null
+
+  - region: "陕西"
+    city: "渭南、韩城"
+    standard:
+      class_1: 600
+      class_2: 300
+      class_3: 260
+    peak_season: null
+
+  - region: "陕西"
+    city: "其他地区"
+    standard:
+      class_1: 600
+      class_2: 300
+      class_3: 230
+    peak_season: null
+
+  # 甘肃省
+  - region: "甘肃"
+    city: "兰州"
+    standard:
+      class_1: 800
+      class_2: 470
+      class_3: 350
+    peak_season: null
+
+  - region: "甘肃"
+    city: "其他地区"
+    standard:
+      class_1: 700
+      class_2: 450
+      class_3: 310
+    peak_season: null
+
+  # 青海省
+  - region: "青海"
+    city: "西宁"
+    standard:
+      class_1: 800
+      class_2: 500
+      class_3: 350
+    peak_season:
+      - area: "西宁"
+        period: "6-9月"
+        price:
+          class_1: 1200
+          class_2: 750
+          class_3: 530
+
+  - region: "青海"
+    city: "玉树州、果洛州"
+    standard:
+      class_1: 600
+      class_2: 350
+      class_3: 300
+    peak_season:
+      - area: "玉树州"
+        period: "5-9月"
+        price:
+          class_1: 900
+          class_2: 525
+          class_3: 450
+
+  - region: "青海"
+    city: "海北州、黄南州"
+    standard:
+      class_1: 600
+      class_2: 350
+      class_3: 250
+    peak_season:
+      - area: "海北州、黄南州"
+        period: "5-9月"
+        price:
+          class_1: 900
+          class_2: 525
+          class_3: 375
+
+  - region: "青海"
+    city: "海东、海南州"
+    standard:
+      class_1: 600
+      class_2: 300
+      class_3: 250
+    peak_season:
+      - area: "海东、海南州"
+        period: "5-9月"
+        price:
+          class_1: 900
+          class_2: 450
+          class_3: 375
+
+  - region: "青海"
+    city: "海西州"
+    standard:
+      class_1: 600
+      class_2: 300
+      class_3: 200
+    peak_season:
+      - area: "海西州"
+        period: "5-9月"
+        price:
+          class_1: 900
+          class_2: 450
+          class_3: 300
+
+  # 宁夏回族自治区
+  - region: "宁夏"
+    city: "银川"
+    standard:
+      class_1: 800
+      class_2: 470
+      class_3: 350
+    peak_season: null
+
+  - region: "宁夏"
+    city: "其他地区"
+    standard:
+      class_1: 800
+      class_2: 430
+      class_3: 330
+    peak_season: null
+
+  # 新疆维吾尔自治区
+  - region: "新疆"
+    city: "乌鲁木齐"
+    standard:
+      class_1: 800
+      class_2: 480
+      class_3: 350
+    peak_season: null
+
+  - region: "新疆"
+    city: "石河子、克拉玛依、昌吉州、伊犁州、阿勒泰地区、博州、吐鲁番、哈密地区、巴州、和田地区"
+    standard:
+      class_1: 800
+      class_2: 480
+      class_3: 340
+    peak_season: null
+
+  - region: "新疆"
+    city: "克州"
+    standard:
+      class_1: 800
+      class_2: 480
+      class_3: 320
+    peak_season: null
+
+  - region: "新疆"
+    city: "喀什地区"
+    standard:
+      class_1: 780
+      class_2: 480
+      class_3: 300
+    peak_season: null
+
+  - region: "新疆"
+    city: "阿克苏地区"
+    standard:
+      class_1: 700
+      class_2: 450
+      class_3: 300
+    peak_season: null
+
+  - region: "新疆"
+    city: "塔城地区"
+    standard:
+      class_1: 700
+      class_2: 400
+      class_3: 300
+    peak_season: null

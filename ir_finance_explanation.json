@@ -1,0 +1,1262 @@
+{
+  "transport_intercity": {
+    "ir_rule_count": 32,
+    "ir_rules": [
+      {
+        "rule_id": "PKU_DOMESTIC_TRAVEL_RESEARCH_TRAIN_CLASS1",
+        "rule_type": "default",
+        "priority": 10,
+        "conditions": {
+          "logic": "AND",
+          "items": [
+            {
+              "field": "business_type",
+              "operator": "equal",
+              "value": "teaching_research"
+            },
+            {
+              "field": "employee_level",
+              "operator": "equal",
+              "value": "class_1"
+            },
+            {
+              "field": "transport_type",
+              "operator": "equal",
+              "value": "train"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "field": "transport_class_train",
+            "action": "max_allowed",
+            "value": "soft_seat"
+          }
+        ],
+        "source_text": "因教学科研业务出差，一类人员可乘坐火车软席。"
+      },
+      {
+        "rule_id": "PKU_DOMESTIC_TRAVEL_RESEARCH_HIGHSPEEDTRAIN_CLASS1",
+        "rule_type": "default",
+        "priority": 10,
+        "conditions": {
+          "logic": "AND",
+          "items": [
+            {
+              "field": "business_type",
+              "operator": "equal",
+              "value": "teaching_research"
+            },
+            {
+              "field": "employee_level",
+              "operator": "equal",
+              "value": "class_1"
+            },
+            {
+              "field": "transport_type",
+              "operator": "equal",
+              "value": "high_speed_train"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "field": "transport_class_high_speed_train",
+            "action": "max_allowed",
+            "value": "business_seat"
+          }
+        ],
+        "source_text": "因教学科研业务出差，一类人员可乘坐高铁/动车商务座。"
+      },
+      {
+        "rule_id": "PKU_DOMESTIC_TRAVEL_RESEARCH_SOFTTRAIN_CLASS1",
+        "rule_type": "default",
+        "priority": 10,
+        "conditions": {
+          "logic": "AND",
+          "items": [
+            {
+              "field": "business_type",
+              "operator": "equal",
+              "value": "teaching_research"
+            },
+            {
+              "field": "employee_level",
+              "operator": "equal",
+              "value": "class_1"
+            },
+            {
+              "field": "transport_type",
+              "operator": "equal",
+              "value": "soft_train"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "field": "transport_class_soft_train",
+            "action": "max_allowed",
+            "value": "first_class_soft_seat"
+          }
+        ],
+        "source_text": "因教学科研业务出差，一类人员可乘坐全列软席列车一等软座。"
+      },
+      {
+        "rule_id": "PKU_DOMESTIC_TRAVEL_RESEARCH_SHIP_CLASS1",
+        "rule_type": "default",
+        "priority": 10,
+        "conditions": {
+          "logic": "AND",
+          "items": [
+            {
+              "field": "business_type",
+              "operator": "equal",
+              "value": "teaching_research"
+            },
+            {
+              "field": "employee_level",
+              "operator": "equal",
+              "value": "class_1"
+            },
+            {
+              "field": "transport_type",
+              "operator": "equal",
+              "value": "ship"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "field": "transport_class_ship",
+            "action": "max_allowed",
+            "value": "first_class_cabin"
+          }
+        ],
+        "source_text": "因教学科研业务出差，一类人员可乘坐轮船一等舱。"
+      },
+      {
+        "rule_id": "PKU_DOMESTIC_TRAVEL_RESEARCH_AIRPLANE_CLASS1",
+        "rule_type": "default",
+        "priority": 10,
+        "conditions": {
+          "logic": "AND",
+          "items": [
+            {
+              "field": "business_type",
+              "operator": "equal",
+              "value": "teaching_research"
+            },
+            {
+              "field": "employee_level",
+              "operator": "equal",
+              "value": "class_1"
+            },
+            {
+              "field": "transport_type",
+              "operator": "equal",
+              "value": "airplane"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "field": "transport_class_airplane",
+            "action": "max_allowed",
+            "value": "first_class"
+          }
+        ],
+        "source_text": "因教学科研业务出差，一类人员可乘坐飞机头等舱。"
+      },
+      {
+        "rule_id": "PKU_DOMESTIC_TRAVEL_RESEARCH_TRAIN_CLASS2",
+        "rule_type": "default",
+        "priority": 10,
+        "conditions": {
+          "logic": "AND",
+          "items": [
+            {
+              "field": "business_type",
+              "operator": "equal",
+              "value": "teaching_research"
+            },
+            {
+              "field": "employee_level",
+              "operator": "equal",
+              "value": "class_2"
+            },
+            {
+              "field": "transport_type",
+              "operator": "equal",
+              "value": "train"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "field": "transport_class_train",
+            "action": "max_allowed",
+            "value": "soft_seat"
+          }
+        ],
+        "source_text": "因教学科研业务出差，二类人员可乘坐火车软席。"
+      },
+      {
+        "rule_id": "PKU_DOMESTIC_TRAVEL_RESEARCH_HIGHSPEEDTRAIN_CLASS2",
+        "rule_type": "default",
+        "priority": 10,
+        "conditions": {
+          "logic": "AND",
+          "items": [
+            {
+              "field": "business_type",
+              "operator": "equal",
+              "value": "teaching_research"
+            },
+            {
+              "field": "employee_level",
+              "operator": "equal",
+              "value": "class_2"
+            },
+            {
+              "field": "transport_type",
+              "operator": "equal",
+              "value": "high_speed_train"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "field": "transport_class_high_speed_train",
+            "action": "max_allowed",
+            "value": "first_class_seat"
+          }
+        ],
+        "source_text": "因教学科研业务出差，二类人员可乘坐高铁/动车一等座。"
+      },
+      {
+        "rule_id": "PKU_DOMESTIC_TRAVEL_RESEARCH_SOFTTRAIN_CLASS2",
+        "rule_type": "default",
+        "priority": 10,
+        "conditions": {
+          "logic": "AND",
+          "items": [
+            {
+              "field": "business_type",
+              "operator": "equal",
+              "value": "teaching_research"
+            },
+            {
+              "field": "employee_level",
+              "operator": "equal",
+              "value": "class_2"
+            },
+            {
+              "field": "transport_type",
+              "operator": "equal",
+              "value": "soft_train"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "field": "transport_class_soft_train",
+            "action": "max_allowed",
+            "value": "first_class_soft_seat"
+          }
+        ],
+        "source_text": "因教学科研业务出差，二类人员可乘坐全列软席列车一等软座。"
+      },
+      {
+        "rule_id": "PKU_DOMESTIC_TRAVEL_RESEARCH_SHIP_CLASS2",
+        "rule_type": "default",
+        "priority": 10,
+        "conditions": {
+          "logic": "AND",
+          "items": [
+            {
+              "field": "business_type",
+              "operator": "equal",
+              "value": "teaching_research"
+            },
+            {
+              "field": "employee_level",
+              "operator": "equal",
+              "value": "class_2"
+            },
+            {
+              "field": "transport_type",
+              "operator": "equal",
+              "value": "ship"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "field": "transport_class_ship",
+            "action": "max_allowed",
+            "value": "second_class_cabin"
+          }
+        ],
+        "source_text": "因教学科研业务出差，二类人员可乘坐轮船二等舱。"
+      },
+      {
+        "rule_id": "PKU_DOMESTIC_TRAVEL_RESEARCH_AIRPLANE_CLASS2",
+        "rule_type": "default",
+        "priority": 10,
+        "conditions": {
+          "logic": "AND",
+          "items": [
+            {
+              "field": "business_type",
+              "operator": "equal",
+              "value": "teaching_research"
+            },
+            {
+              "field": "employee_level",
+              "operator": "equal",
+              "value": "class_2"
+            },
+            {
+              "field": "transport_type",
+              "operator": "equal",
+              "value": "airplane"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "field": "transport_class_airplane",
+            "action": "max_allowed",
+            "value": "business_class"
+          }
+        ],
+        "source_text": "因教学科研业务出差，二类人员可乘坐飞机公务舱。"
+      },
+      {
+        "rule_id": "PKU_DOMESTIC_TRAVEL_RESEARCH_TRAIN_CLASS3",
+        "rule_type": "default",
+        "priority": 10,
+        "conditions": {
+          "logic": "AND",
+          "items": [
+            {
+              "field": "business_type",
+              "operator": "equal",
+              "value": "teaching_research"
+            },
+            {
+              "field": "employee_level",
+              "operator": "equal",
+              "value": "class_3"
+            },
+            {
+              "field": "transport_type",
+              "operator": "equal",
+              "value": "train"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "field": "transport_class_train",
+            "action": "max_allowed",
+            "value": "hard_seat"
+          }
+        ],
+        "source_text": "因教学科研业务出差，三类人员可乘坐火车硬席。"
+      },
+      {
+        "rule_id": "PKU_DOMESTIC_TRAVEL_RESEARCH_HIGHSPEEDTRAIN_CLASS3",
+        "rule_type": "default",
+        "priority": 10,
+        "conditions": {
+          "logic": "AND",
+          "items": [
+            {
+              "field": "business_type",
+              "operator": "equal",
+              "value": "teaching_research"
+            },
+            {
+              "field": "employee_level",
+              "operator": "equal",
+              "value": "class_3"
+            },
+            {
+              "field": "transport_type",
+              "operator": "equal",
+              "value": "high_speed_train"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "field": "transport_class_high_speed_train",
+            "action": "max_allowed",
+            "value": "second_class_seat"
+          }
+        ],
+        "source_text": "因教学科研业务出差，三类人员可乘坐高铁/动车二等座。"
+      },
+      {
+        "rule_id": "PKU_DOMESTIC_TRAVEL_RESEARCH_SOFTTRAIN_CLASS3",
+        "rule_type": "default",
+        "priority": 10,
+        "conditions": {
+          "logic": "AND",
+          "items": [
+            {
+              "field": "business_type",
+              "operator": "equal",
+              "value": "teaching_research"
+            },
+            {
+              "field": "employee_level",
+              "operator": "equal",
+              "value": "class_3"
+            },
+            {
+              "field": "transport_type",
+              "operator": "equal",
+              "value": "soft_train"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "field": "transport_class_soft_train",
+            "action": "max_allowed",
+            "value": "second_class_soft_seat"
+          }
+        ],
+        "source_text": "因教学科研业务出差，三类人员可乘坐全列软席列车二等软座。"
+      },
+      {
+        "rule_id": "PKU_DOMESTIC_TRAVEL_RESEARCH_SHIP_CLASS3",
+        "rule_type": "default",
+        "priority": 10,
+        "conditions": {
+          "logic": "AND",
+          "items": [
+            {
+              "field": "business_type",
+              "operator": "equal",
+              "value": "teaching_research"
+            },
+            {
+              "field": "employee_level",
+              "operator": "equal",
+              "value": "class_3"
+            },
+            {
+              "field": "transport_type",
+              "operator": "equal",
+              "value": "ship"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "field": "transport_class_ship",
+            "action": "max_allowed",
+            "value": "third_class_cabin"
+          }
+        ],
+        "source_text": "因教学科研业务出差，三类人员可乘坐轮船三等舱。"
+      },
+      {
+        "rule_id": "PKU_DOMESTIC_TRAVEL_RESEARCH_AIRPLANE_CLASS3",
+        "rule_type": "default",
+        "priority": 10,
+        "conditions": {
+          "logic": "AND",
+          "items": [
+            {
+              "field": "business_type",
+              "operator": "equal",
+              "value": "teaching_research"
+            },
+            {
+              "field": "employee_level",
+              "operator": "equal",
+              "value": "class_3"
+            },
+            {
+              "field": "transport_type",
+              "operator": "equal",
+              "value": "airplane"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "field": "transport_class_airplane",
+            "action": "max_allowed",
+            "value": "economy_class"
+          }
+        ],
+        "source_text": "因教学科研业务出差，三类人员可乘坐飞机经济舱。"
+      },
+      {
+        "rule_id": "PKU_DOMESTIC_TRAVEL_OTHER_TRAIN_CLASS1",
+        "rule_type": "default",
+        "priority": 10,
+        "conditions": {
+          "logic": "AND",
+          "items": [
+            {
+              "field": "business_type",
+              "operator": "equal",
+              "value": "other"
+            },
+            {
+              "field": "employee_level",
+              "operator": "equal",
+              "value": "class_1"
+            },
+            {
+              "field": "transport_type",
+              "operator": "equal",
+              "value": "train"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "field": "transport_class_train",
+            "action": "max_allowed",
+            "value": "soft_seat"
+          }
+        ],
+        "source_text": "其他业务出差，一类人员可乘坐火车软席。"
+      },
+      {
+        "rule_id": "PKU_DOMESTIC_TRAVEL_OTHER_HIGHSPEEDTRAIN_CLASS1",
+        "rule_type": "default",
+        "priority": 10,
+        "conditions": {
+          "logic": "AND",
+          "items": [
+            {
+              "field": "business_type",
+              "operator": "equal",
+              "value": "other"
+            },
+            {
+              "field": "employee_level",
+              "operator": "equal",
+              "value": "class_1"
+            },
+            {
+              "field": "transport_type",
+              "operator": "equal",
+              "value": "high_speed_train"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "field": "transport_class_high_speed_train",
+            "action": "max_allowed",
+            "value": "business_seat"
+          }
+        ],
+        "source_text": "其他业务出差，一类人员可乘坐高铁/动车商务座。"
+      },
+      {
+        "rule_id": "PKU_DOMESTIC_TRAVEL_OTHER_SOFTTRAIN_CLASS1",
+        "rule_type": "default",
+        "priority": 10,
+        "conditions": {
+          "logic": "AND",
+          "items": [
+            {
+              "field": "business_type",
+              "operator": "equal",
+              "value": "other"
+            },
+            {
+              "field": "employee_level",
+              "operator": "equal",
+              "value": "class_1"
+            },
+            {
+              "field": "transport_type",
+              "operator": "equal",
+              "value": "soft_train"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "field": "transport_class_soft_train",
+            "action": "max_allowed",
+            "value": "first_class_soft_seat"
+          }
+        ],
+        "source_text": "其他业务出差，一类人员可乘坐全列软席列车一等软座。"
+      },
+      {
+        "rule_id": "PKU_DOMESTIC_TRAVEL_OTHER_SHIP_CLASS1",
+        "rule_type": "default",
+        "priority": 10,
+        "conditions": {
+          "logic": "AND",
+          "items": [
+            {
+              "field": "business_type",
+              "operator": "equal",
+              "value": "other"
+            },
+            {
+              "field": "employee_level",
+              "operator": "equal",
+              "value": "class_1"
+            },
+            {
+              "field": "transport_type",
+              "operator": "equal",
+              "value": "ship"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "field": "transport_class_ship",
+            "action": "max_allowed",
+            "value": "first_class_cabin"
+          }
+        ],
+        "source_text": "其他业务出差，一类人员可乘坐轮船一等舱。"
+      },
+      {
+        "rule_id": "PKU_DOMESTIC_TRAVEL_OTHER_AIRPLANE_CLASS1",
+        "rule_type": "default",
+        "priority": 10,
+        "conditions": {
+          "logic": "AND",
+          "items": [
+            {
+              "field": "business_type",
+              "operator": "equal",
+              "value": "other"
+            },
+            {
+              "field": "employee_level",
+              "operator": "equal",
+              "value": "class_1"
+            },
+            {
+              "field": "transport_type",
+              "operator": "equal",
+              "value": "airplane"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "field": "transport_class_airplane",
+            "action": "max_allowed",
+            "value": "first_class"
+          }
+        ],
+        "source_text": "其他业务出差，一类人员可乘坐飞机头等舱。"
+      },
+      {
+        "rule_id": "PKU_DOMESTIC_TRAVEL_OTHER_TRAIN_CLASS2",
+        "rule_type": "default",
+        "priority": 10,
+        "conditions": {
+          "logic": "AND",
+          "items": [
+            {
+              "field": "business_type",
+              "operator": "equal",
+              "value": "other"
+            },
+            {
+              "field": "employee_level",
+              "operator": "equal",
+              "value": "class_2"
+            },
+            {
+              "field": "transport_type",
+              "operator": "equal",
+              "value": "train"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "field": "transport_class_train",
+            "action": "max_allowed",
+            "value": "soft_seat"
+          }
+        ],
+        "source_text": "其他业务出差，二类人员可乘坐火车软席。"
+      },
+      {
+        "rule_id": "PKU_DOMESTIC_TRAVEL_OTHER_HIGHSPEEDTRAIN_CLASS2",
+        "rule_type": "default",
+        "priority": 10,
+        "conditions": {
+          "logic": "AND",
+          "items": [
+            {
+              "field": "business_type",
+              "operator": "equal",
+              "value": "other"
+            },
+            {
+              "field": "employee_level",
+              "operator": "equal",
+              "value": "class_2"
+            },
+            {
+              "field": "transport_type",
+              "operator": "equal",
+              "value": "high_speed_train"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "field": "transport_class_high_speed_train",
+            "action": "max_allowed",
+            "value": "first_class_seat"
+          }
+        ],
+        "source_text": "其他业务出差，二类人员可乘坐高铁/动车一等座。"
+      },
+      {
+        "rule_id": "PKU_DOMESTIC_TRAVEL_OTHER_SOFTTRAIN_CLASS2",
+        "rule_type": "default",
+        "priority": 10,
+        "conditions": {
+          "logic": "AND",
+          "items": [
+            {
+              "field": "business_type",
+              "operator": "equal",
+              "value": "other"
+            },
+            {
+              "field": "employee_level",
+              "operator": "equal",
+              "value": "class_2"
+            },
+            {
+              "field": "transport_type",
+              "operator": "equal",
+              "value": "soft_train"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "field": "transport_class_soft_train",
+            "action": "max_allowed",
+            "value": "first_class_soft_seat"
+          }
+        ],
+        "source_text": "其他业务出差，二类人员可乘坐全列软席列车一等软座。"
+      },
+      {
+        "rule_id": "PKU_DOMESTIC_TRAVEL_OTHER_SHIP_CLASS2",
+        "rule_type": "default",
+        "priority": 10,
+        "conditions": {
+          "logic": "AND",
+          "items": [
+            {
+              "field": "business_type",
+              "operator": "equal",
+              "value": "other"
+            },
+            {
+              "field": "employee_level",
+              "operator": "equal",
+              "value": "class_2"
+            },
+            {
+              "field": "transport_type",
+              "operator": "equal",
+              "value": "ship"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "field": "transport_class_ship",
+            "action": "max_allowed",
+            "value": "second_class_cabin"
+          }
+        ],
+        "source_text": "其他业务出差，二类人员可乘坐轮船二等舱。"
+      },
+      {
+        "rule_id": "PKU_DOMESTIC_TRAVEL_OTHER_AIRPLANE_CLASS2",
+        "rule_type": "default",
+        "priority": 10,
+        "conditions": {
+          "logic": "AND",
+          "items": [
+            {
+              "field": "business_type",
+              "operator": "equal",
+              "value": "other"
+            },
+            {
+              "field": "employee_level",
+              "operator": "equal",
+              "value": "class_2"
+            },
+            {
+              "field": "transport_type",
+              "operator": "equal",
+              "value": "airplane"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "field": "transport_class_airplane",
+            "action": "max_allowed",
+            "value": "economy_class"
+          }
+        ],
+        "source_text": "其他业务出差，二类人员可乘坐飞机经济舱。"
+      },
+      {
+        "rule_id": "PKU_DOMESTIC_TRAVEL_OTHER_TRAIN_CLASS3",
+        "rule_type": "default",
+        "priority": 10,
+        "conditions": {
+          "logic": "AND",
+          "items": [
+            {
+              "field": "business_type",
+              "operator": "equal",
+              "value": "other"
+            },
+            {
+              "field": "employee_level",
+              "operator": "equal",
+              "value": "class_3"
+            },
+            {
+              "field": "transport_type",
+              "operator": "equal",
+              "value": "train"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "field": "transport_class_train",
+            "action": "max_allowed",
+            "value": "hard_seat"
+          }
+        ],
+        "source_text": "其他业务出差，三类人员可乘坐火车硬席。"
+      },
+      {
+        "rule_id": "PKU_DOMESTIC_TRAVEL_OTHER_HIGHSPEEDTRAIN_CLASS3",
+        "rule_type": "default",
+        "priority": 10,
+        "conditions": {
+          "logic": "AND",
+          "items": [
+            {
+              "field": "business_type",
+              "operator": "equal",
+              "value": "other"
+            },
+            {
+              "field": "employee_level",
+              "operator": "equal",
+              "value": "class_3"
+            },
+            {
+              "field": "transport_type",
+              "operator": "equal",
+              "value": "high_speed_train"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "field": "transport_class_high_speed_train",
+            "action": "max_allowed",
+            "value": "second_class_seat"
+          }
+        ],
+        "source_text": "其他业务出差，三类人员可乘坐高铁/动车二等座。"
+      },
+      {
+        "rule_id": "PKU_DOMESTIC_TRAVEL_OTHER_SOFTTRAIN_CLASS3",
+        "rule_type": "default",
+        "priority": 10,
+        "conditions": {
+          "logic": "AND",
+          "items": [
+            {
+              "field": "business_type",
+              "operator": "equal",
+              "value": "other"
+            },
+            {
+              "field": "employee_level",
+              "operator": "equal",
+              "value": "class_3"
+            },
+            {
+              "field": "transport_type",
+              "operator": "equal",
+              "value": "soft_train"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "field": "transport_class_soft_train",
+            "action": "max_allowed",
+            "value": "second_class_soft_seat"
+          }
+        ],
+        "source_text": "其他业务出差，三类人员可乘坐全列软席列车二等软座。"
+      },
+      {
+        "rule_id": "PKU_DOMESTIC_TRAVEL_OTHER_SHIP_CLASS3",
+        "rule_type": "default",
+        "priority": 10,
+        "conditions": {
+          "logic": "AND",
+          "items": [
+            {
+              "field": "business_type",
+              "operator": "equal",
+              "value": "other"
+            },
+            {
+              "field": "employee_level",
+              "operator": "equal",
+              "value": "class_3"
+            },
+            {
+              "field": "transport_type",
+              "operator": "equal",
+              "value": "ship"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "field": "transport_class_ship",
+            "action": "max_allowed",
+            "value": "third_class_cabin"
+          }
+        ],
+        "source_text": "其他业务出差，三类人员可乘坐轮船三等舱。"
+      },
+      {
+        "rule_id": "PKU_DOMESTIC_TRAVEL_OTHER_AIRPLANE_CLASS3",
+        "rule_type": "default",
+        "priority": 10,
+        "conditions": {
+          "logic": "AND",
+          "items": [
+            {
+              "field": "business_type",
+              "operator": "equal",
+              "value": "other"
+            },
+            {
+              "field": "employee_level",
+              "operator": "equal",
+              "value": "class_3"
+            },
+            {
+              "field": "transport_type",
+              "operator": "equal",
+              "value": "airplane"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "field": "transport_class_airplane",
+            "action": "max_allowed",
+            "value": "economy_class"
+          }
+        ],
+        "source_text": "其他业务出差，三类人员可乘坐飞机经济舱。"
+      },
+      {
+        "rule_id": "PKU_DOMESTIC_TRAVEL_COMPANION_CLASS1",
+        "rule_type": "exception",
+        "priority": 20,
+        "conditions": {
+          "logic": "AND",
+          "items": [
+            {
+              "field": "employee_level",
+              "operator": "equal",
+              "value": "class_1"
+            },
+            {
+              "field": "companion_count",
+              "operator": "less_equal",
+              "value": 1
+            }
+          ]
+        },
+        "effects": [
+          {
+            "field": "companion_transport_class",
+            "action": "same_as",
+            "value": "employee_transport_class"
+          }
+        ],
+        "source_text": "一类人员出差，因工作需要，随行一人可乘坐同等级交通工具。"
+      },
+      {
+        "rule_id": "PKU_DOMESTIC_TRAVEL_TRAIN_OVERNIGHT",
+        "rule_type": "exception",
+        "priority": 20,
+        "conditions": {
+          "logic": "AND",
+          "items": [
+            {
+              "field": "transport_type",
+              "operator": "equal",
+              "value": "train"
+            },
+            {
+              "field": "train_schedule_type",
+              "operator": "equal",
+              "value": "overnight"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "field": "transport_class_train",
+            "action": "max_allowed",
+            "value": "soft_seat"
+          }
+        ],
+        "source_text": "乘坐夕发朝至列车的，出差人员可据实报销软卧车票。"
+      }
+    ],
+    "finance_explanation": "对于差旅费报销中的“transport_intercity”（市内交通费用）类型，以下是详细的报销规则说明：\n\n1. **教学科研业务出差**，一类人员可乘坐火车软席。  \n   - 适用场景：因教学科研业务出差  \n   - 人员等级：一类人员  \n   - 可报销的最高类型：火车软席  \n\n2. **教学科研业务出差**，一类人员可乘坐高铁/动车商务座。  \n   - 适用场景：因教学科研业务出差  \n   - 人员等级：一类人员  \n   - 可报销的最高类型：高铁/动车商务座  \n\n3. **教学科研业务出差**，一类人员可乘坐全列软席列车一等软座。  \n   - 适用场景：因教学科研业务出差  \n   - 人员等级：一类人员  \n   - 可报销的最高类型：全列软席列车一等软座  \n\n4. **教学科研业务出差**，一类人员可乘坐轮船一等舱。  \n   - 适用场景：因教学科研业务出差  \n   - 人员等级：一类人员  \n   - 可报销的最高类型：轮船一等舱  \n\n5. **教学科研业务出差**，一类人员可乘坐飞机头等舱。  \n   - 适用场景：因教学科研业务出差  \n   - 人员等级：一类人员  \n   - 可报销的最高类型：飞机头等舱  \n\n6. **教学科研业务出差**，二类人员可乘坐火车软席。  \n   - 适用场景：因教学科研业务出差  \n   - 人员等级：二类人员  \n   - 可报销的最高类型：火车软席  \n\n7. **教学科研业务出差**，二类人员可乘坐高铁/动车一等座。  \n   - 适用场景：因教学科研业务出差  \n   - 人员等级：二类人员  \n   - 可报销的最高类型：高铁/动车一等座  \n\n8. **教学科研业务出差**，二类人员可乘坐全列软席列车一等软座。  \n   - 适用场景：因教学科研业务出差  \n   - 人员等级：二类人员  \n   - 可报销的最高类型：全列软席列车一等软座  \n\n9. **教学科研业务出差**，二类人员可乘坐轮船二等舱。  \n   - 适用场景：因教学科研业务出差  \n   - 人员等级：二类人员  \n   - 可报销的最高类型：轮船二等舱  \n\n10. **教学科研业务出差**，二类人员可乘坐飞机公务舱。  \n    - 适用场景：因教学科研业务出差  \n    - 人员等级：二类人员  \n    - 可报销的最高类型：飞机公务舱  \n\n11. **教学科研业务出差**，三类人员可乘坐火车硬席。  \n    - 适用场景：因教学科研业务出差  \n    - 人员等级：三类人员  \n    - 可报销的最高类型：火车硬席  \n\n12. **教学科研业务出差**，三类人员可乘坐高铁/动车二等座。  \n    - 适用场景：因教学科研业务出差  \n    - 人员等级：三类人员  \n    - 可报销的最高类型：高铁/动车二等座  \n\n13. **教学科研业务出差**，三类人员可乘坐全列软席列车二等软座。  \n    - 适用场景：因教学科研业务出差  \n    - 人员等级：三类人员  \n    - 可报销的最高类型：全列软席列车二等软座  \n\n14. **教学科研业务出差**，三类人员可乘坐轮船三等舱。  \n    - 适用场景：因教学科研业务出差  \n    - 人员等级：三类人员  \n    - 可报销的最高类型：轮船三等舱  \n\n15. **教学科研业务出差**，三类人员可乘坐飞机经济舱。  \n    - 适用场景：因教学科研业务出差  \n    - 人员等级：三类人员  \n    - 可报销的最高类型：飞机经济舱  \n\n16. **其他业务出差**，一类人员可乘坐火车软席。  \n    - 适用场景：其他业务出差  \n    - 人员等级：一类人员  \n    - 可报销的最高类型：火车软席  \n\n17. **其他业务出差**，一类人员可乘坐高铁/动车商务座。  \n    - 适用场景：其他业务出差  \n    - 人员等级：一类人员  \n    - 可报销的最高类型：高铁/动车商务座  \n\n18. **其他业务出差**，一类人员可乘坐全列软席列车一等软座。  \n    - 适用场景：其他业务出差  \n    - 人员等级：一类人员  \n    - 可报销的最高类型：全列软席列车一等软座  \n\n19. **其他业务出差**，一类人员可乘坐轮船一等舱。  \n    - 适用场景：其他业务出差  \n    - 人员等级：一类人员  \n    - 可报销的最高类型：轮船一等舱  \n\n20. **其他业务出差**，一类人员可乘坐飞机头等舱。  \n    - 适用场景：其他业务出差  \n    - 人员等级：一类人员  \n    - 可报销的最高类型：飞机头等舱  \n\n21. **其他业务出差**，二类人员可乘坐火车软席。  \n    - 适用场景：其他业务出差  \n    - 人员等级：二类人员  \n    - 可报销的最高类型：火车软席  \n\n22. **其他业务出差**，二类人员可乘坐高铁/动车一等座。  \n    - 适用场景：其他业务出差  \n    - 人员等级：二类人员  \n    - 可报销的最高类型：高铁/动车一等座  \n\n23. **其他业务出差**，二类人员可乘坐全列软席列车一等软座。  \n    - 适用场景：其他业务出差  \n    - 人员等级：二类人员  \n    - 可报销的最高类型：全列软席列车一等软座  \n\n24. **其他业务出差**，二类人员可乘坐轮船二等舱。  \n    - 适用场景：其他业务出差  \n    - 人员等级：二类人员  \n    - 可报销的最高类型：轮船二等舱  \n\n25. **其他业务出差**，二类人员可乘坐飞机经济舱。  \n    - 适用场景：其他业务出差  \n    - 人员等级：二类人员  \n    - 可报销的最高类型：飞机经济舱  \n\n26. **其他业务出差**，三类人员可乘坐火车硬席。  \n    - 适用场景：其他业务出差  \n    - 人员等级：三类人员  \n    - 可报销的最高类型：火车硬席  \n\n27. **其他业务出差**，三类人员可乘坐高铁/动车二等座。  \n    - 适用场景：其他业务出差  \n    - 人员等级：三类人员  \n    - 可报销的最高类型：高铁/动车二等座  \n\n28. **其他业务出差**，三类人员可乘坐全列软席列车二等软座。  \n    - 适用场景：其他业务出差  \n    - 人员等级：三类人员  \n    - 可报销的最高类型：全列软席列车二等软座  \n\n29. **其他业务出差**，三类人员可乘坐轮船三等舱。  \n    - 适用场景：其他业务出差  \n    - 人员等级：三类人员  \n    - 可报销的最高类型：轮船三等舱  \n\n30. **其他业务出差**，三类人员可乘坐飞机经济舱。  \n    - 适用场景：其他业务出差  \n    - 人员等级：三类人员  \n    - 可报销的最高类型：飞机经济舱  \n\n**特别说明：**  \n- **一类人员出差，随行一人可乘坐同等级交通工具**（规则ID：PKU_DOMESTIC_TRAVEL_COMPANION_CLASS1）  \n  该规则为例外规则，审核时需特别注意，确保随行人员确实为工作需要，并且其乘坐的交通工具等级与出差人员一致，方可据实报销。  \n\n- **乘坐夕发朝至列车的，出差人员可据实报销软卧车票**（规则ID：PKU_DOMESTIC_TRAVEL_TRAIN_OVERNIGHT）  \n  该规则为例外规则，适用于所有人员等级，但仅限于乘坐夕发朝至列车的情况，审核时需确认是否符合该条件，方可报销软卧。"
+  },
+  "lodging": {
+    "ir_rule_count": 4,
+    "ir_rules": [
+      {
+        "rule_id": "PKU_DOMESTIC_TRAVEL_RESEARCH_ACCOMMODATION_LIMIT",
+        "rule_type": "default",
+        "priority": 10,
+        "conditions": {
+          "logic": "AND",
+          "items": [
+            {
+              "field": "business_type",
+              "operator": "equal",
+              "value": "teaching_research"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "field": "max_accommodation_fee",
+            "action": "set",
+            "value": "1.8 * standard_accommodation_fee"
+          }
+        ],
+        "source_text": "因教学科研业务出差需要，住宿费按《北京大学国内差旅住宿费限额标准明细表》上浮80%的范围内凭票据实报销。"
+      },
+      {
+        "rule_id": "PKU_DOMESTIC_TRAVEL_OTHER_ACCOMMODATION_LIMIT",
+        "rule_type": "default",
+        "priority": 10,
+        "conditions": {
+          "logic": "AND",
+          "items": [
+            {
+              "field": "business_type",
+              "operator": "equal",
+              "value": "other"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "field": "max_accommodation_fee",
+            "action": "set",
+            "value": "standard_accommodation_fee"
+          }
+        ],
+        "source_text": "其他业务出差，住宿费严格按照《北京大学国内差旅住宿费限额标准明细表》凭票据实报销。"
+      },
+      {
+        "rule_id": "PKU_DOMESTIC_TRAVEL_ACCOMMODATION_INVOICE_CHECK",
+        "rule_type": "validation",
+        "priority": 10,
+        "conditions": {
+          "logic": "AND",
+          "items": [
+            {
+              "field": "expense_type",
+              "operator": "equal",
+              "value": "accommodation"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "field": "invoice_fields",
+            "action": "require",
+            "value": [
+              "stay_days",
+              "person_count_or_room_count",
+              "unit_price"
+            ]
+          }
+        ],
+        "source_text": "住宿费发票应注明住宿天数、人数（或房间数）、单价等基本信息。"
+      },
+      {
+        "rule_id": "PKU_DOMESTIC_TRAVEL_CONFERENCE_DESIGNATED_HOTEL_EXCEPTION",
+        "rule_type": "exception",
+        "priority": 20,
+        "conditions": {
+          "logic": "AND",
+          "items": [
+            {
+              "field": "trip_purpose",
+              "operator": "in",
+              "value": [
+                "conference",
+                "training"
+              ]
+            },
+            {
+              "field": "hotel_designated_by_organizer",
+              "operator": "equal",
+              "value": true
+            }
+          ]
+        },
+        "effects": [
+          {
+            "field": "max_accommodation_fee",
+            "action": "set",
+            "value": "actual_expense"
+          },
+          {
+            "field": "required_documents",
+            "action": "append",
+            "value": "conference_notice"
+          }
+        ],
+        "source_text": "参加会议或培训，如果举办方指定或推荐酒店超过规定标准的，凭会议通知等有效证明，可凭票据实报销。"
+      }
+    ],
+    "finance_explanation": "对于差旅费中的住宿费报销，具体规则如下：\n\n1. **教学科研业务出差的住宿费报销规则**：  \n   若差旅业务类型为教学科研业务（teaching_research），则住宿费可按照《北京大学国内差旅住宿费限额标准明细表》所列标准的1.8倍进行实报实销，即最多允许报销的金额为标准住宿费的1.8倍。审核时需确认该差旅是否属于教学科研业务类型，并核实住宿费用是否在允许的范围内。\n\n2. **其他业务出差的住宿费报销规则**：  \n   若差旅业务类型为其他业务（other），则住宿费应严格按照《北京大学国内差旅住宿费限额标准明细表》所列标准进行实报实销，即最多允许报销的金额为标准住宿费本身。审核时需确认该差旅是否属于其他业务类型，并确保住宿费用未超出标准。\n\n3. **住宿费发票的基本信息要求**：  \n   所有住宿费报销必须提供注明住宿天数、人数（或房间数）以及单价的发票。审核人员需检查发票是否包含这些必要信息，若缺少则视为不符合报销条件。\n\n4. **参加会议或培训且由主办方指定酒店的特殊报销规则**：  \n   若差旅目的是参加会议或培训（trip_purpose 为 conference 或 training），并且酒店是由主办方指定或推荐的，且该酒店费用超过一般规定标准，审核人员需特别注意。此类情况可凭会议通知等有效证明文件，按照实际发生的住宿费用进行报销，即最多允许报销的金额为实际支出。请务必核实相关证明材料是否齐全，确保符合例外报销条件。"
+  },
+  "meal_allowance": {
+    "ir_rule_count": 3,
+    "ir_rules": [
+      {
+        "rule_id": "PKU_DOMESTIC_TRAVEL_MEAL_ALLOWANCE_STANDARD",
+        "rule_type": "default",
+        "priority": 10,
+        "conditions": {
+          "logic": "AND",
+          "items": [
+            {
+              "field": "destination_province",
+              "operator": "not_in",
+              "value": [
+                "Tibet",
+                "Qinghai",
+                "Xinjiang"
+              ]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "field": "meal_allowance_per_day",
+            "action": "set",
+            "value": 100
+          },
+          {
+            "field": "meal_allowance_total",
+            "action": "calculate",
+            "value": "meal_allowance_per_day * trip_days"
+          }
+        ],
+        "source_text": "出差人员伙食补助费包干使用，按自然（日历）天数包干发放。除西藏、青海、新疆外，其余地区每人每天100元。"
+      },
+      {
+        "rule_id": "PKU_DOMESTIC_TRAVEL_MEAL_ALLOWANCE_HIGH_REGION",
+        "rule_type": "default",
+        "priority": 10,
+        "conditions": {
+          "logic": "AND",
+          "items": [
+            {
+              "field": "destination_province",
+              "operator": "in",
+              "value": [
+                "Tibet",
+                "Qinghai",
+                "Xinjiang"
+              ]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "field": "meal_allowance_per_day",
+            "action": "set",
+            "value": 120
+          },
+          {
+            "field": "meal_allowance_total",
+            "action": "calculate",
+            "value": "meal_allowance_per_day * trip_days"
+          }
+        ],
+        "source_text": "发放标准除西藏、青海、新疆为每人每天120元外，其余地区均为每人每天100元。"
+      },
+      {
+        "rule_id": "PKU_DOMESTIC_TRAVEL_MEAL_ALLOWANCE_EXTERNAL_FUNDED",
+        "rule_type": "default",
+        "priority": 20,
+        "conditions": {
+          "logic": "AND",
+          "items": [
+            {
+              "field": "meal_provided_by_external_org",
+              "operator": "equal",
+              "value": true
+            }
+          ]
+        },
+        "effects": [
+          {
+            "field": "meal_allowance_eligible",
+            "action": "set",
+            "value": false
+          }
+        ],
+        "source_text": "已由校外单位负担伙食费用的，不得在学校重复领取伙食补助费。"
+      }
+    ],
+    "finance_explanation": "对于差旅费中的伙食补助费报销规则，具体解释如下：\n\n1. **一般地区伙食补助标准**：  \n   若出差目的地不属于西藏、青海、新疆，那么伙食补助费按自然天数计算，每人每天可报销100元。总报销金额为每天100元乘以出差天数。\n\n2. **高海拔或特殊地区伙食补助标准**：  \n   若出差目的地为西藏、青海、新疆，则伙食补助费按自然天数计算，每人每天可报销120元。总报销金额为每天120元乘以出差天数。\n\n3. **校外单位已提供伙食补助的情况**：  \n   如果出差期间的伙食费用已由校外单位承担，那么财务人员不得在学校重复发放伙食补助费，该费用将不再予以报销。此规则为例外情况，需特别注意审核。"
+  }
+}

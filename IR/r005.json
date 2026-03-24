@@ -1,0 +1,11 @@
+{
+  "rule_id": "R005",
+  "rule_type": "limit",
+  "priority": 5,
+  "conditions": null,
+  "effects": [
+    {"field": "reimbursement_policy", "action": "limit_max", "value": "own_level_ticket_price", "unit": null}
+  ],
+  "exception_of": null,
+  "source_text": "未按规定等级乘坐交通工具的，超支部分由个人自理。"
+}

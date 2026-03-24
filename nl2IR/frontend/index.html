@@ -1,0 +1,1930 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>财务审核规则引擎</title>
+  <style>
+    /* ── 全局重置 ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: #f0f2f5;
+      color: #1a1a2e;
+      min-height: 100vh;
+    }
+
+    /* ── 顶部导航 ── */
+    .navbar {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      padding: 0 32px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .navbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+    .navbar-brand .icon { font-size: 22px; }
+    .navbar-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: rgba(255,255,255,0.7);
+    }
+    .status-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #6c757d;
+      transition: background 0.3s;
+    }
+    .status-dot.online { background: #52c41a; box-shadow: 0 0 6px #52c41a; }
+    .status-dot.offline { background: #ff4d4f; }
+
+    /* ── 主布局 ── */
+    .main-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 28px 24px;
+      display: grid;
+      grid-template-columns: 420px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* ── 卡片 ── */
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      overflow: hidden;
+    }
+    .card-header {
+      padding: 18px 24px 14px;
+      border-bottom: 1px solid #f0f0f0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .card-header .card-icon {
+      width: 32px; height: 32px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+    .card-header h2 {
+      font-size: 15px;
+      font-weight: 600;
+      color: #1a1a2e;
+    }
+    .card-header p {
+      font-size: 12px;
+      color: #8c8c8c;
+      margin-top: 2px;
+    }
+    .card-body { padding: 20px 24px; }
+
+    /* ── 表单 ── */
+    .form-section {
+      margin-bottom: 20px;
+    }
+    .form-section-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: #8c8c8c;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #f5f5f5;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .form-row.full { grid-template-columns: 1fr; }
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    .form-group label {
+      font-size: 12px;
+      font-weight: 500;
+      color: #595959;
+    }
+    .form-group label .required { color: #ff4d4f; margin-left: 2px; }
+    .form-control {
+      height: 36px;
+      padding: 0 12px;
+      border: 1px solid #d9d9d9;
+      border-radius: 6px;
+      font-size: 13px;
+      color: #1a1a2e;
+      background: #fff;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+      width: 100%;
+    }
+    .form-control:focus {
+      border-color: #0f3460;
+      box-shadow: 0 0 0 2px rgba(15,52,96,0.1);
+    }
+    .form-control:disabled {
+      background: #f5f5f5;
+      color: #bfbfbf;
+      cursor: not-allowed;
+    }
+    select.form-control { cursor: pointer; }
+
+    /* ── 动态字段区域 ── */
+    .dynamic-fields {
+      background: #fafafa;
+      border: 1px solid #f0f0f0;
+      border-radius: 8px;
+      padding: 14px;
+      margin-top: 4px;
+    }
+    .dynamic-fields .form-section-title {
+      color: #0f3460;
+      border-bottom-color: #e6f0ff;
+    }
+
+    /* ── 提交按钮 ── */
+    .btn-submit {
+      width: 100%;
+      height: 42px;
+      background: linear-gradient(135deg, #0f3460, #16213e);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .btn-submit:hover { opacity: 0.9; }
+    .btn-submit:active { transform: scale(0.99); }
+    .btn-submit:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-submit .spinner {
+      width: 16px; height: 16px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: none;
+    }
+    .btn-submit.loading .spinner { display: block; }
+    .btn-submit.loading .btn-text { display: none; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── 结果面板 ── */
+    .result-panel { position: sticky; top: 84px; }
+
+    /* ── 结果状态横幅 ── */
+    .result-banner {
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+    .result-banner.pass { background: linear-gradient(135deg, #f6ffed, #d9f7be); }
+    .result-banner.fail { background: linear-gradient(135deg, #fff2f0, #ffccc7); }
+    .result-banner.idle { background: #fafafa; }
+    .result-icon { font-size: 36px; line-height: 1; }
+    .result-title { font-size: 18px; font-weight: 700; }
+    .result-banner.pass .result-title { color: #389e0d; }
+    .result-banner.fail .result-title { color: #cf1322; }
+    .result-banner.idle .result-title { color: #8c8c8c; }
+    .result-summary { font-size: 13px; color: #595959; margin-top: 4px; line-height: 1.5; }
+
+    /* ── 结果详情 ── */
+    .result-body { padding: 20px 24px; }
+    .result-section { margin-bottom: 20px; }
+    .result-section:last-child { margin-bottom: 0; }
+    .result-section-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: #8c8c8c;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ── 违规列表 ── */
+    .violation-list { display: flex; flex-direction: column; gap: 8px; }
+    .violation-item {
+      padding: 10px 14px;
+      border-radius: 8px;
+      border-left: 3px solid;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .violation-item.reject {
+      background: #fff2f0;
+      border-color: #ff4d4f;
+      color: #a8071a;
+    }
+    .violation-item.warn {
+      background: #fffbe6;
+      border-color: #faad14;
+      color: #874d00;
+    }
+    .violation-item .v-rule {
+      font-size: 11px;
+      color: #8c8c8c;
+      margin-top: 3px;
+    }
+
+    /* ── 计算结果 ── */
+    .computed-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .computed-item {
+      background: #f0f5ff;
+      border-radius: 8px;
+      padding: 10px 14px;
+    }
+    .computed-item .c-label {
+      font-size: 11px;
+      color: #8c8c8c;
+      margin-bottom: 4px;
+    }
+    .computed-item .c-value {
+      font-size: 18px;
+      font-weight: 700;
+      color: #0f3460;
+    }
+    .computed-item .c-unit { font-size: 12px; font-weight: 400; color: #595959; }
+
+    /* ── 命中规则列表 ── */
+    .rule-list { display: flex; flex-direction: column; gap: 6px; }
+    .rule-item {
+      padding: 8px 12px;
+      background: #f5f5f5;
+      border-radius: 6px;
+      font-size: 12px;
+      color: #595959;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .rule-item .r-id {
+      font-family: monospace;
+      background: #e6f0ff;
+      color: #0f3460;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 11px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .rule-item.failed { background: #fff2f0; }
+    .rule-item.failed .r-id { background: #ffccc7; color: #a8071a; }
+
+    /* ── 执行日志 ── */
+    .log-box {
+      background: #1a1a2e;
+      border-radius: 8px;
+      padding: 12px 14px;
+      max-height: 180px;
+      overflow-y: auto;
+      font-family: "SF Mono", "Fira Code", monospace;
+      font-size: 11px;
+      line-height: 1.7;
+      color: #a8b2d8;
+    }
+    .log-box .log-line { display: block; }
+    .log-box .log-line.warn { color: #faad14; }
+    .log-box .log-line.pass { color: #52c41a; }
+    .log-box .log-line.fail { color: #ff4d4f; }
+
+    /* ── 历史记录 ── */
+    .history-list { display: flex; flex-direction: column; gap: 6px; max-height: 200px; overflow-y: auto; }
+    .history-item {
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 1px solid #f0f0f0;
+      cursor: pointer;
+      transition: background 0.15s;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+    }
+    .history-item:hover { background: #f5f5f5; }
+    .history-item .h-badge {
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      flex-shrink: 0;
+    }
+    .history-item .h-badge.pass { background: #d9f7be; color: #389e0d; }
+    .history-item .h-badge.fail { background: #ffccc7; color: #cf1322; }
+    .history-item .h-info { flex: 1; min-width: 0; }
+    .history-item .h-type { font-weight: 500; color: #1a1a2e; }
+    .history-item .h-time { color: #8c8c8c; font-size: 11px; }
+
+    /* ── 空状态 ── */
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: #bfbfbf;
+    }
+    .empty-state .empty-icon { font-size: 48px; margin-bottom: 12px; }
+    .empty-state p { font-size: 13px; }
+
+    /* ── 标签页 ── */
+    .tabs {
+      display: flex;
+      border-bottom: 1px solid #f0f0f0;
+      padding: 0 24px;
+      gap: 0;
+    }
+    .tab-btn {
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #8c8c8c;
+      border: none;
+      background: none;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .tab-btn.active { color: #0f3460; border-bottom-color: #0f3460; }
+    .tab-btn:hover:not(.active) { color: #595959; }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    /* ── 响应式 ── */
+    @media (max-width: 900px) {
+      .main-container { grid-template-columns: 1fr; }
+      .result-panel { position: static; }
+    }
+
+    /* ── 页面级标签页 ── */
+    .page-tabs {
+      display: flex;
+      gap: 4px;
+      padding: 0 32px;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    }
+    .page-tab-btn {
+      padding: 8px 20px;
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.6);
+      border: none;
+      background: none;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .page-tab-btn.active {
+      color: #fff;
+      border-bottom-color: #e6a817;
+    }
+    .page-tab-btn:hover:not(.active) { color: rgba(255,255,255,0.85); }
+    .page-view { display: none; }
+    .page-view.active { display: block; }
+
+    /* ── 行程段卡片 ── */
+    .segment-list { display: flex; flex-direction: column; gap: 12px; }
+    .segment-card {
+      background: #fafafa;
+      border: 1px solid #e8e8e8;
+      border-radius: 10px;
+      padding: 14px 16px;
+      position: relative;
+    }
+    .segment-card .seg-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .segment-card .seg-num {
+      font-size: 12px;
+      font-weight: 600;
+      color: #0f3460;
+      background: #e6f0ff;
+      padding: 2px 10px;
+      border-radius: 20px;
+    }
+    .btn-remove-seg {
+      background: none;
+      border: none;
+      color: #ff4d4f;
+      cursor: pointer;
+      font-size: 16px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      transition: background 0.15s;
+    }
+    .btn-remove-seg:hover { background: #fff2f0; }
+    .btn-add-seg {
+      width: 100%;
+      height: 38px;
+      border: 1.5px dashed #d9d9d9;
+      border-radius: 8px;
+      background: none;
+      color: #8c8c8c;
+      font-size: 13px;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+      margin-top: 4px;
+    }
+    .btn-add-seg:hover { border-color: #0f3460; color: #0f3460; }
+
+    /* ── 行程分析结果 ── */
+    .trip-result-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .trip-stat {
+      background: #f0f5ff;
+      border-radius: 8px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+    .trip-stat .ts-label { font-size: 11px; color: #8c8c8c; margin-bottom: 4px; }
+    .trip-stat .ts-value { font-size: 22px; font-weight: 700; color: #0f3460; }
+    .trip-stat .ts-unit { font-size: 12px; color: #595959; }
+    .trip-stat.highlight { background: linear-gradient(135deg, #fff7e6, #ffe7ba); }
+    .trip-stat.highlight .ts-value { color: #d46b08; }
+
+    /* ── 时间线 ── */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      position: relative;
+      padding-left: 20px;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 7px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: #e8e8e8;
+    }
+    .tl-item {
+      position: relative;
+      padding: 6px 0 6px 16px;
+      font-size: 12px;
+      color: #595959;
+    }
+    .tl-item::before {
+      content: '';
+      position: absolute;
+      left: -13px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #0f3460;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 1px #0f3460;
+    }
+    .tl-item .tl-route { font-weight: 600; color: #1a1a2e; }
+    .tl-item .tl-date { color: #8c8c8c; font-size: 11px; }
+
+    /* ── 费用估算表格 ── */
+    .estimate-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    .estimate-table th {
+      background: #f5f5f5;
+      padding: 7px 10px;
+      text-align: left;
+      font-weight: 600;
+      color: #595959;
+      border-bottom: 1px solid #e8e8e8;
+    }
+    .estimate-table td {
+      padding: 7px 10px;
+      border-bottom: 1px solid #f5f5f5;
+      color: #1a1a2e;
+    }
+    .estimate-table tr:last-child td { border-bottom: none; }
+    .estimate-table .total-row td {
+      font-weight: 700;
+      color: #0f3460;
+      background: #f0f5ff;
+      border-top: 1px solid #d6e4ff;
+    }
+
+    /* ── 问题列表 ── */
+    .issue-list { display: flex; flex-direction: column; gap: 6px; }
+    .issue-item {
+      padding: 8px 12px;
+      background: #fff2f0;
+      border-left: 3px solid #ff4d4f;
+      border-radius: 0 6px 6px 0;
+      font-size: 12px;
+      color: #a8071a;
+    }
+    .ok-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      background: #f6ffed;
+      border: 1px solid #b7eb8f;
+      border-radius: 20px;
+      font-size: 12px;
+      color: #389e0d;
+      font-weight: 500;
+    }
+
+    /* ── AI 分析面板 ── */
+    .dim-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .dim-card {
+      background: #fafafa;
+      border: 1px solid #f0f0f0;
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .dim-card .dc-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: #595959;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .dim-card .dc-text { font-size: 12px; color: #1a1a2e; line-height: 1.5; }
+
+    .risk-tag {
+      display: inline-block;
+      padding: 3px 10px;
+      background: #fff2f0;
+      border: 1px solid #ffa39e;
+      border-radius: 12px;
+      font-size: 11px;
+      color: #cf1322;
+      margin: 2px;
+    }
+    .suggestion-item {
+      padding: 7px 12px;
+      background: #f0f5ff;
+      border-left: 3px solid #597ef7;
+      border-radius: 0 6px 6px 0;
+      font-size: 12px;
+      color: #1d39c4;
+      margin-bottom: 6px;
+    }
+
+    .ai-loading {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      gap: 12px;
+      color: #8c8c8c;
+      font-size: 13px;
+    }
+    .ai-loading .spinner {
+      width: 28px;
+      height: 28px;
+      border: 3px solid #f0f0f0;
+      border-top-color: #597ef7;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    .ai-error {
+      padding: 16px;
+      background: #fff2f0;
+      border-radius: 8px;
+      font-size: 12px;
+      color: #a8071a;
+    }
+    /* ── 旺季样式 ── */
+    .peak-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 600;
+      color: #d46b08;
+      background: #fff7e6;
+      border: 1px solid #ffd591;
+      border-radius: 4px;
+      padding: 1px 5px;
+      margin-left: 4px;
+      vertical-align: middle;
+      cursor: default;
+    }
+    .peak-row {
+      background: #fffbe6 !important;
+    }
+    .peak-row:hover {
+      background: #fff3cc !important;
+    }
+    .peak-standard {
+      color: #d46b08;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+
+<!-- 顶部导航 -->
+<nav class="navbar">
+  <div class="navbar-brand">
+    <span class="icon">🏛️</span>
+    财务审核规则引擎
+  </div>
+  <div class="navbar-status">
+    <div class="status-dot" id="statusDot"></div>
+    <span id="statusText">连接中...</span>
+  </div>
+</nav>
+
+<!-- 页面级标签页 -->
+<div class="page-tabs">
+  <button class="page-tab-btn active" data-page="audit">📋 费用审核</button>
+  <button class="page-tab-btn" data-page="trip">🗺️ 行程分析</button>
+</div>
+
+<!-- 费用审核页 -->
+<div class="page-view active" id="page-audit">
+<div class="main-container">
+
+  <!-- 左侧：输入表单 -->
+  <div>
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon" style="background:#e6f0ff;">📋</div>
+        <div>
+          <h2>报销申请信息</h2>
+          <p>填写报销单基本信息，提交后自动审核</p>
+        </div>
+      </div>
+      <div class="card-body">
+        <form id="claimForm">
+
+          <!-- 基本信息 -->
+          <div class="form-section">
+            <div class="form-section-title">基本信息</div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>费用类型 <span class="required">*</span></label>
+                <select class="form-control" id="expense_type" required>
+                  <option value="">请选择</option>
+                  <option value="transport_intercity">城际交通费</option>
+                  <option value="lodging">住宿费</option>
+                  <option value="meal_allowance">伙食补助费</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>人员类别 <span class="required">*</span></label>
+                <select class="form-control" id="employee_level" required>
+                  <option value="">请选择</option>
+                  <option value="class_1">一类人员（教授/研究员）</option>
+                  <option value="class_2">二类人员（副教授/副研究员）</option>
+                  <option value="class_3">三类人员（讲师/助研/学生）</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>出行事由 <span class="required">*</span></label>
+                <select class="form-control" id="business_type" required>
+                  <option value="">请选择</option>
+                  <option value="teaching_research">教学科研业务</option>
+                  <option value="other">其他业务</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>出行月份</label>
+                <select class="form-control" id="trip_month">
+                  <option value="">请选择</option>
+                  <option value="1">1月</option><option value="2">2月</option>
+                  <option value="3">3月</option><option value="4">4月</option>
+                  <option value="5">5月</option><option value="6">6月</option>
+                  <option value="7">7月</option><option value="8">8月</option>
+                  <option value="9">9月</option><option value="10">10月</option>
+                  <option value="11">11月</option><option value="12">12月</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- 动态字段区域（根据费用类型切换） -->
+          <div id="dynamicFields" style="display:none;">
+
+            <!-- 交通费字段 -->
+            <div id="fields_transport" class="dynamic-fields" style="display:none;">
+              <div class="form-section-title">🚄 交通费详情</div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>交通工具</label>
+                  <select class="form-control" id="transport_type">
+                    <option value="">请选择</option>
+                    <option value="airplane">飞机</option>
+                    <option value="high_speed_train">高铁/动车</option>
+                    <option value="train">普通火车</option>
+                    <option value="ship">轮船</option>
+                  </select>
+                </div>
+                <div class="form-group" id="group_class_airplane">
+                  <label>舱位等级</label>
+                  <select class="form-control" id="transport_class_airplane">
+                    <option value="">请选择</option>
+                    <option value="economy_class">经济舱</option>
+                    <option value="business_class">公务舱</option>
+                    <option value="first_class">头等舱</option>
+                  </select>
+                </div>
+                <div class="form-group" id="group_class_hst" style="display:none;">
+                  <label>座位等级</label>
+                  <select class="form-control" id="transport_class_high_speed_train">
+                    <option value="">请选择</option>
+                    <option value="second_class_seat">二等座</option>
+                    <option value="first_class_seat">一等座</option>
+                    <option value="business_seat">商务座</option>
+                  </select>
+                </div>
+                <div class="form-group" id="group_class_train" style="display:none;">
+                  <label>席别</label>
+                  <select class="form-control" id="transport_class_train">
+                    <option value="">请选择</option>
+                    <option value="hard_seat">硬座</option>
+                    <option value="soft_seat">软座</option>
+                    <option value="hard_sleeper">硬卧</option>
+                    <option value="soft_sleeper">软卧</option>
+                  </select>
+                </div>
+                <div class="form-group" id="group_class_ship" style="display:none;">
+                  <label>舱位等级</label>
+                  <select class="form-control" id="transport_class_ship">
+                    <option value="">请选择</option>
+                    <option value="third_class_cabin">三等舱</option>
+                    <option value="second_class_cabin">二等舱</option>
+                    <option value="first_class_cabin">一等舱</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>车次类型</label>
+                  <select class="form-control" id="train_schedule_type">
+                    <option value="">普通</option>
+                    <option value="overnight">夕发朝至</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>随行人员数</label>
+                  <input type="number" class="form-control" id="companion_count" min="0" placeholder="0" />
+                </div>
+              </div>
+            </div>
+
+            <!-- 住宿费字段 -->
+            <div id="fields_lodging" class="dynamic-fields" style="display:none;">
+              <div class="form-section-title">🏨 住宿费详情</div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>目的地省份/直辖市</label>
+                  <input type="text" class="form-control" id="destination_region" placeholder="如：北京、广东" />
+                </div>
+                <div class="form-group">
+                  <label>目的地城市</label>
+                  <input type="text" class="form-control" id="destination_city" placeholder="如：全市、广州" />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>出行目的</label>
+                  <select class="form-control" id="trip_purpose">
+                    <option value="">普通出差</option>
+                    <option value="conference">参加会议</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>主办方指定酒店</label>
+                  <select class="form-control" id="hotel_designated_by_organizer">
+                    <option value="false">否</option>
+                    <option value="true">是（实报实销）</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-section-title" style="margin-top:12px;">发票信息</div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>住宿天数 <span class="required">*</span></label>
+                  <input type="number" class="form-control" id="invoice_stay_days" min="1" placeholder="天" />
+                </div>
+                <div class="form-group">
+                  <label>房间数/人数 <span class="required">*</span></label>
+                  <input type="number" class="form-control" id="invoice_person_count" min="1" placeholder="间/人" />
+                </div>
+                <div class="form-group">
+                  <label>每晚单价（元）<span class="required">*</span></label>
+                  <input type="number" class="form-control" id="invoice_unit_price" min="0" placeholder="元/晚" />
+                </div>
+              </div>
+            </div>
+
+            <!-- 伙食补助费字段 -->
+            <div id="fields_meal" class="dynamic-fields" style="display:none;">
+              <div class="form-section-title">🍱 伙食补助费详情</div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>目的地省份（英文）</label>
+                  <input type="text" class="form-control" id="destination_province" placeholder="如：Beijing、Tibet" />
+                </div>
+                <div class="form-group">
+                  <label>出差天数 <span class="required">*</span></label>
+                  <input type="number" class="form-control" id="trip_days" min="1" placeholder="天" />
+                </div>
+              </div>
+              <div class="form-row full">
+                <div class="form-group">
+                  <label>校外单位已负担伙食费</label>
+                  <select class="form-control" id="meal_provided_by_external_org">
+                    <option value="false">否</option>
+                    <option value="true">是（不可重复领取）</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <button type="submit" class="btn-submit" id="submitBtn">
+            <div class="spinner"></div>
+            <span class="btn-text">🔍 提交审核</span>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- 历史记录 -->
+    <div class="card" style="margin-top:20px;">
+      <div class="card-header">
+        <div class="card-icon" style="background:#fff7e6;">📜</div>
+        <div>
+          <h2>审核历史</h2>
+          <p>最近 10 条记录，点击可查看详情</p>
+        </div>
+      </div>
+      <div class="card-body" style="padding:12px 16px;">
+        <div class="history-list" id="historyList">
+          <div class="empty-state" style="padding:20px;">
+            <div class="empty-icon">📭</div>
+            <p>暂无历史记录</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 右侧：结果面板 -->
+  <div class="result-panel" id="auditResultPanel">
+    <div class="card">
+      <!-- 状态横幅 -->
+      <div class="result-banner idle" id="resultBanner">
+        <div class="result-icon">⏳</div>
+        <div>
+          <div class="result-title">等待提交</div>
+          <div class="result-summary">填写左侧表单并提交，审核结果将在此显示</div>
+        </div>
+      </div>
+
+      <!-- 标签页 -->
+      <div class="tabs" id="resultTabs" style="display:none;">
+        <button class="tab-btn active" data-tab="overview">概览</button>
+        <button class="tab-btn" data-tab="rules">命中规则</button>
+        <button class="tab-btn" data-tab="logs">执行日志</button>
+      </div>
+
+      <!-- 概览 -->
+      <div class="tab-content active card-body" id="tab-overview">
+        <div class="empty-state" id="emptyResult">
+          <div class="empty-icon">🔍</div>
+          <p>提交审核后，详细结果将在此展示</p>
+        </div>
+        <div id="resultDetail" style="display:none;">
+          <!-- 违规信息 -->
+          <div class="result-section" id="sectionViolations" style="display:none;">
+            <div class="result-section-title">⚠️ 违规详情</div>
+            <div class="violation-list" id="violationList"></div>
+          </div>
+          <!-- 计算结果 -->
+          <div class="result-section" id="sectionComputed" style="display:none;">
+            <div class="result-section-title">🧮 计算结果</div>
+            <div class="computed-grid" id="computedGrid"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 命中规则 -->
+      <div class="tab-content card-body" id="tab-rules">
+        <div class="rule-list" id="ruleList">
+          <div class="empty-state"><div class="empty-icon">📋</div><p>暂无数据</p></div>
+        </div>
+      </div>
+
+      <!-- 执行日志 -->
+      <div class="tab-content card-body" id="tab-logs">
+        <div class="log-box" id="logBox">
+          <span class="log-line" style="color:#595959;">// 执行日志将在此显示</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div><!-- /page-audit -->
+
+<!-- 行程分析页 -->
+<div class="page-view" id="page-trip">
+  <div class="main-container">
+
+    <!-- 左侧：行程录入 -->
+    <div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon" style="background:#fff7e6;">🗺️</div>
+          <div>
+            <h2>行程信息录入</h2>
+            <p>按出行顺序填写每段行程，系统自动检测闭环与合理性</p>
+          </div>
+        </div>
+        <div class="card-body">
+          <form id="tripForm">
+            <!-- 人员信息 -->
+            <div class="form-section">
+              <div class="form-section-title">人员信息</div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>人员类别 <span class="required">*</span></label>
+                  <select class="form-control" id="trip_employee_level" required>
+                    <option value="">请选择</option>
+                    <option value="class_1">一类人员（教授/研究员）</option>
+                    <option value="class_2">二类人员（副教授/副研究员）</option>
+                    <option value="class_3">三类人员（讲师/助研/学生）</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>出行事由 <span class="required">*</span></label>
+                  <select class="form-control" id="trip_business_type" required>
+                    <option value="">请选择</option>
+                    <option value="teaching_research">教学科研业务</option>
+                    <option value="other">其他业务</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- 行程段列表 -->
+            <div class="form-section">
+              <div class="form-section-title">行程段</div>
+              <div class="segment-list" id="segmentList"></div>
+              <button type="button" class="btn-add-seg" id="btnAddSeg">＋ 添加行程段</button>
+            </div>
+
+            <button type="submit" class="btn-submit" id="tripSubmitBtn">
+              <div class="spinner"></div>
+              <span class="btn-text">🔍 分析行程</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- 右侧：分析结果 -->
+    <div class="result-panel">
+      <div class="card">
+        <div class="result-banner idle" id="tripResultBanner">
+          <div class="result-icon">⏳</div>
+          <div>
+            <div class="result-title">等待分析</div>
+            <div class="result-summary">填写行程信息并提交，分析结果将在此显示</div>
+          </div>
+        </div>
+
+        <div class="tabs" id="tripResultTabs" style="display:none;">
+          <button class="tab-btn active" data-tab="trip-overview">行程概览</button>
+          <button class="tab-btn" data-tab="trip-meal">伙食补助</button>
+          <button class="tab-btn" data-tab="trip-lodging">住宿费估算</button>
+          <button class="tab-btn" data-tab="trip-ai">🤖 AI 智能分析</button>
+        </div>
+
+        <!-- 行程概览 -->
+        <div class="tab-content active card-body" id="tab-trip-overview">
+          <div class="empty-state" id="tripEmptyResult">
+            <div class="empty-icon">🗺️</div>
+            <p>提交行程后，分析结果将在此展示</p>
+          </div>
+          <div id="tripResultDetail" style="display:none;">
+            <!-- 统计数字 -->
+            <div class="trip-result-grid" id="tripStatGrid"></div>
+            <!-- 问题列表 -->
+            <div class="result-section" id="tripIssueSection" style="display:none;">
+              <div class="result-section-title">⚠️ 行程问题</div>
+              <div class="issue-list" id="tripIssueList"></div>
+            </div>
+            <!-- 时间线 -->
+            <div class="result-section">
+              <div class="result-section-title">📅 行程时间线</div>
+              <div class="timeline" id="tripTimeline"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 伙食补助 -->
+        <div class="tab-content card-body" id="tab-trip-meal">
+          <div class="empty-state" id="mealEmptyResult">
+            <div class="empty-icon">🍱</div><p>暂无数据</p>
+          </div>
+          <div id="mealDetail" style="display:none;">
+            <div class="result-section">
+              <div class="result-section-title">🍱 伙食补助估算</div>
+              <table class="estimate-table" id="mealTable">
+                <thead><tr><th>目的地</th><th>天数</th><th>标准（元/天）</th><th>小计（元）</th></tr></thead>
+                <tbody id="mealTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- 住宿费估算 -->
+        <div class="tab-content card-body" id="tab-trip-lodging">
+          <div class="empty-state" id="lodgingEmptyResult">
+            <div class="empty-icon">🏨</div><p>暂无数据</p>
+          </div>
+          <div id="lodgingDetail" style="display:none;">
+              <div class="result-section">
+              <div class="result-section-title">🏨 住宿费上限估算</div>
+              <table class="estimate-table" id="lodgingTable">
+                <thead><tr><th>目的地</th><th>住宿晚数</th><th>原始标准（元/晚）</th><th>上限（元/晚）</th><th>最高报销（元）</th></tr></thead>
+                <tbody id="lodgingTableBody"></tbody>
+              </table>
+              <div id="lodgingUpliftNote" style="display:none;margin-top:8px;font-size:11px;color:#595959;padding:6px 10px;background:#f6ffed;border-radius:6px;border-left:3px solid #52c41a;">
+                💡 教学科研业务住宿费可在标准基础上上浮 80%，上限列已含上浮后金额（↑80%）
+              </div>
+              <div id="lodgingPeakNote" style="display:none;margin-top:8px;font-size:11px;color:#7c4a00;padding:6px 10px;background:#fff7e6;border-radius:6px;border-left:3px solid #fa8c16;">
+                🔥 <strong>旺季提示：</strong>标有「旺季」的目的地，当前出行月份处于旺季区间，住宿费标准已按旺季价格计算，高于普通标准。
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- AI 智能分析 -->
+        <div class="tab-content card-body" id="tab-trip-ai">
+          <!-- 初始占位状态 -->
+          <div class="empty-state" id="aiEmptyResult">
+            <div class="empty-icon">🤖</div>
+            <p>点击「开始 AI 分析」，LLM 将基于票据行程数据进行闭环合理性审核</p>
+            <button class="btn-submit" style="margin-top:12px;max-width:200px;" id="btnStartAI" onclick="startAIAnalysis()">
+              <span class="btn-text">🤖 开始 AI 分析</span>
+            </button>
+          </div>
+          <!-- 加载中 -->
+          <div class="ai-loading" id="aiLoading" style="display:none;">
+            <div class="spinner"></div>
+            <span>正在调用大语言模型进行闭环审核，请稍候...</span>
+          </div>
+          <!-- 分析结果 -->
+          <div id="aiResult" style="display:none;">
+            <!-- 闭环判断结论横幅 -->
+            <div id="aiConclusionBanner" class="result-banner"></div>
+            <!-- 验证详情 -->
+            <div class="result-section">
+              <div class="result-section-title">🔍 验证详情</div>
+              <div class="dim-grid" id="aiVerifyGrid"></div>
+            </div>
+            <!-- 发现的问题 -->
+            <div class="result-section" id="aiIssueSection" style="display:none;">
+              <div class="result-section-title">⚠️ 发现的问题</div>
+              <div class="issue-list" id="aiIssueList"></div>
+            </div>
+            <!-- 改进建议 -->
+            <div class="result-section" id="aiSuggestionSection" style="display:none;">
+              <div class="result-section-title">💡 改进建议</div>
+              <div id="aiSuggestionList"></div>
+            </div>
+            <!-- 模型信息 + 重新分析 -->
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-top:12px;">
+              <span style="font-size:11px;color:#8c8c8c;" id="aiModelLabel"></span>
+              <button class="btn-submit" style="max-width:130px;" onclick="startAIAnalysis()">
+                <span class="btn-text">🔄 重新分析</span>
+              </button>
+            </div>
+          </div>
+          <!-- 错误提示 -->
+          <div class="ai-error" id="aiError" style="display:none;"></div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div><!-- /page-trip -->
+
+<script>
+// ── 配置 ──────────────────────────────────────────────────────
+const API_BASE = "http://localhost:5001/api";
+
+// ── 状态 ──────────────────────────────────────────────────────
+let history = [];
+let segmentCount = 0;
+
+// ── 工具函数 ──────────────────────────────────────────────────
+const $ = id => document.getElementById(id);
+const show = id => $(id).style.display = "";
+const hide = id => $(id).style.display = "none";
+
+// ── 健康检查 ──────────────────────────────────────────────────
+async function checkHealth() {
+  try {
+    const res = await fetch(`${API_BASE}/health`, { signal: AbortSignal.timeout(3000) });
+    const data = await res.json();
+    $("statusDot").className = "status-dot online";
+    $("statusText").textContent = `已连接 · ${data.rules_count} 条规则`;
+  } catch {
+    $("statusDot").className = "status-dot offline";
+    $("statusText").textContent = "后端未启动";
+  }
+}
+
+// ── 费用类型切换 ──────────────────────────────────────────────
+$("expense_type").addEventListener("change", function () {
+  const type = this.value;
+  hide("fields_transport");
+  hide("fields_lodging");
+  hide("fields_meal");
+
+  if (!type) { hide("dynamicFields"); return; }
+  show("dynamicFields");
+
+  if (type === "transport_intercity") show("fields_transport");
+  else if (type === "lodging") show("fields_lodging");
+  else if (type === "meal_allowance") show("fields_meal");
+});
+
+// ── 交通工具切换 ──────────────────────────────────────────────
+$("transport_type").addEventListener("change", function () {
+  hide("group_class_airplane");
+  hide("group_class_hst");
+  hide("group_class_train");
+  hide("group_class_ship");
+
+  const map = {
+    airplane: "group_class_airplane",
+    high_speed_train: "group_class_hst",
+    train: "group_class_train",
+    ship: "group_class_ship",
+  };
+  if (map[this.value]) show(map[this.value]);
+});
+
+// ── 标签页切换 ────────────────────────────────────────────────
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", function () {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".tab-content").forEach(c => c.classList.remove("active"));
+    this.classList.add("active");
+    $(`tab-${this.dataset.tab}`).classList.add("active");
+  });
+});
+
+// ── 收集表单数据 ──────────────────────────────────────────────
+function collectFormData() {
+  const expenseType = $("expense_type").value;
+  const data = {
+    expense_type: expenseType,
+    employee_level: $("employee_level").value,
+    business_type: $("business_type").value,
+  };
+
+  const tripMonth = $("trip_month").value;
+  if (tripMonth) data.trip_month = parseInt(tripMonth);
+
+  if (expenseType === "transport_intercity") {
+    const tt = $("transport_type").value;
+    if (tt) data.transport_type = tt;
+
+    const classMap = {
+      airplane: "transport_class_airplane",
+      high_speed_train: "transport_class_high_speed_train",
+      train: "transport_class_train",
+      ship: "transport_class_ship",
+    };
+    if (tt && classMap[tt]) {
+      const classVal = $(classMap[tt]).value;
+      if (classVal) data[classMap[tt]] = classVal;
+    }
+
+    const scheduleType = $("train_schedule_type").value;
+    if (scheduleType) data.train_schedule_type = scheduleType;
+
+    const companion = $("companion_count").value;
+    if (companion) data.companion_count = parseInt(companion);
+
+  } else if (expenseType === "lodging") {
+    const region = $("destination_region").value.trim();
+    const city = $("destination_city").value.trim();
+    if (region) data.destination_region = region;
+    if (city) data.destination_city = city;
+
+    const purpose = $("trip_purpose").value;
+    if (purpose) data.trip_purpose = purpose;
+
+    data.hotel_designated_by_organizer = $("hotel_designated_by_organizer").value === "true";
+
+    const stayDays = $("invoice_stay_days").value;
+    const personCount = $("invoice_person_count").value;
+    const unitPrice = $("invoice_unit_price").value;
+    if (stayDays) data.invoice_stay_days = parseFloat(stayDays);
+    if (personCount) data.invoice_person_count = parseFloat(personCount);
+    if (unitPrice) data.invoice_unit_price = parseFloat(unitPrice);
+
+  } else if (expenseType === "meal_allowance") {
+    const province = $("destination_province").value.trim();
+    if (province) data.destination_province = province;
+
+    const tripDays = $("trip_days").value;
+    if (tripDays) data.trip_days = parseInt(tripDays);
+
+    data.meal_provided_by_external_org = $("meal_provided_by_external_org").value === "true";
+  }
+
+  return data;
+}
+
+// ── 渲染结果 ──────────────────────────────────────────────────
+function renderResult(result) {
+  // 横幅
+  const banner = $("resultBanner");
+  banner.className = `result-banner ${result.passed ? "pass" : "fail"}`;
+  banner.innerHTML = `
+    <div class="result-icon">${result.passed ? "✅" : "❌"}</div>
+    <div>
+      <div class="result-title">${result.passed ? "审核通过" : "审核驳回"}</div>
+      <div class="result-summary">${escHtml(result.summary)}</div>
+    </div>
+  `;
+
+  // 显示标签页
+  show("resultTabs");
+  hide("emptyResult");
+  show("resultDetail");
+
+  // 违规列表
+  if (result.violations && result.violations.length > 0) {
+    show("sectionViolations");
+    $("violationList").innerHTML = result.violations.map(v => `
+      <div class="violation-item ${v.severity}">
+        ${escHtml(v.message)}
+        <div class="v-rule">规则 ${escHtml(v.rule_id)} · ${v.severity === "reject" ? "🚫 驳回" : "⚠️ 警告"}</div>
+      </div>
+    `).join("");
+  } else {
+    hide("sectionViolations");
+  }
+
+  // 计算结果
+  const computed = result.computed || {};
+  const cleanComputed = Object.entries(computed).filter(([k]) => !k.startsWith("_"));
+  if (cleanComputed.length > 0) {
+    show("sectionComputed");
+    $("computedGrid").innerHTML = cleanComputed.map(([k, v]) => {
+      const label = computedLabel(k);
+      const isAmount = typeof v === "number";
+      return `
+        <div class="computed-item">
+          <div class="c-label">${label}</div>
+          <div class="c-value">${isAmount ? v.toLocaleString() : v}<span class="c-unit">${isAmount ? " 元" : ""}</span></div>
+        </div>
+      `;
+    }).join("");
+  } else {
+    hide("sectionComputed");
+  }
+
+  // 命中规则
+  const rules = result.applied_rules || [];
+  $("ruleList").innerHTML = rules.length > 0
+    ? rules.map(r => `
+        <div class="rule-item ${r.passed ? "" : "failed"}">
+          <span class="r-id">${escHtml(r.rule_id)}</span>
+          <span>${escHtml(r.source_text || "（无描述）")}</span>
+        </div>
+      `).join("")
+    : `<div class="empty-state"><div class="empty-icon">📋</div><p>无命中规则</p></div>`;
+
+  // 执行日志
+  const logs = result.logs || [];
+  $("logBox").innerHTML = logs.length > 0
+    ? logs.map(line => {
+        let cls = "";
+        if (line.includes("⚠") || line.includes("违规")) cls = "warn";
+        else if (line.includes("通过")) cls = "pass";
+        else if (line.includes("驳回")) cls = "fail";
+        return `<span class="log-line ${cls}">${escHtml(line)}</span>`;
+      }).join("\n")
+    : `<span class="log-line" style="color:#595959;">// 无日志</span>`;
+}
+
+// ── 计算字段中文标签 ──────────────────────────────────────────
+function computedLabel(key) {
+  const map = {
+    max_accommodation_fee: "住宿费上限",
+    standard_accommodation_fee: "住宿标准",
+    total_meal_allowance: "伙食补助总额",
+    meal_allowance_per_day: "每日补助标准",
+    max_transport_fee: "交通费上限",
+  };
+  return map[key] || key;
+}
+
+// ── 历史记录 ──────────────────────────────────────────────────
+function addHistory(claimData, result) {
+  const typeMap = {
+    transport_intercity: "城际交通费",
+    lodging: "住宿费",
+    meal_allowance: "伙食补助费",
+  };
+  const item = {
+    type: typeMap[claimData.expense_type] || claimData.expense_type,
+    passed: result.passed,
+    summary: result.summary,
+    time: new Date().toLocaleTimeString("zh-CN"),
+    claimData,
+    result,
+  };
+  history.unshift(item);
+  if (history.length > 10) history.pop();
+  renderHistory();
+}
+
+function renderHistory() {
+  if (history.length === 0) {
+    $("historyList").innerHTML = `
+      <div class="empty-state" style="padding:20px;">
+        <div class="empty-icon">📭</div><p>暂无历史记录</p>
+      </div>`;
+    return;
+  }
+  $("historyList").innerHTML = history.map((item, idx) => `
+    <div class="history-item" onclick="loadHistory(${idx})">
+      <div class="h-badge ${item.passed ? "pass" : "fail"}">${item.passed ? "✓" : "✗"}</div>
+      <div class="h-info">
+        <div class="h-type">${escHtml(item.type)}</div>
+        <div class="h-time">${item.time}</div>
+      </div>
+    </div>
+  `).join("");
+}
+
+function loadHistory(idx) {
+  renderResult(history[idx].result);
+}
+
+// ── 表单提交 ──────────────────────────────────────────────────
+$("claimForm").addEventListener("submit", async function (e) {
+  e.preventDefault();
+
+  const claimData = collectFormData();
+  if (!claimData.expense_type) {
+    alert("请选择费用类型");
+    return;
+  }
+
+  const btn = $("submitBtn");
+  btn.disabled = true;
+  btn.classList.add("loading");
+
+  try {
+    const res = await fetch(`${API_BASE}/evaluate`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(claimData),
+    });
+
+    if (!res.ok) {
+      const err = await res.json();
+      throw new Error(err.error || `HTTP ${res.status}`);
+    }
+
+    const result = await res.json();
+    renderResult(result);
+    addHistory(claimData, result);
+
+    // 切换到概览标签
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".tab-content").forEach(c => c.classList.remove("active"));
+    document.querySelector('[data-tab="overview"]').classList.add("active");
+    $("tab-overview").classList.add("active");
+
+  } catch (err) {
+    $("resultBanner").className = "result-banner fail";
+    $("resultBanner").innerHTML = `
+      <div class="result-icon">🔌</div>
+      <div>
+        <div class="result-title">请求失败</div>
+        <div class="result-summary">${escHtml(err.message)}<br>请确认后端服务已启动（python3 -m nl2IR.api）</div>
+      </div>
+    `;
+    hide("resultTabs");
+  } finally {
+    btn.disabled = false;
+    btn.classList.remove("loading");
+  }
+});
+
+// ── HTML 转义 ─────────────────────────────────────────────────
+function escHtml(str) {
+  if (str == null) return "";
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+// ── 页面级标签页切换 ─────────────────────────────────────────
+document.querySelectorAll(".page-tab-btn").forEach(btn => {
+  btn.addEventListener("click", function () {
+    document.querySelectorAll(".page-tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".page-view").forEach(v => v.classList.remove("active"));
+    this.classList.add("active");
+    $(`page-${this.dataset.page}`).classList.add("active");
+  });
+});
+
+// ── 行程段管理 ────────────────────────────────────────────────
+function createSegmentCard(idx) {
+  const div = document.createElement("div");
+  div.className = "segment-card";
+  div.dataset.segIdx = idx;
+  div.innerHTML = `
+    <div class="seg-header">
+      <span class="seg-num">第 ${idx} 段</span>
+      <button type="button" class="btn-remove-seg" onclick="removeSegment(this)" title="删除此段">✕</button>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>出发城市 <span class="required">*</span></label>
+        <input type="text" class="form-control seg-from" placeholder="如：北京" required />
+      </div>
+      <div class="form-group">
+        <label>到达城市 <span class="required">*</span></label>
+        <input type="text" class="form-control seg-to" placeholder="如：上海" required />
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>出发日期 <span class="required">*</span></label>
+        <input type="date" class="form-control seg-dep-date" required />
+      </div>
+      <div class="form-group">
+        <label>到达日期 <span class="required">*</span></label>
+        <input type="date" class="form-control seg-arr-date" required />
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>目的地省份/直辖市 <span style="font-size:10px;color:#8c8c8c;">（用于查询住宿标准，填省份名如"河南"）</span></label>
+        <input type="text" class="form-control seg-region" placeholder="如：上海、河南、广东" />
+      </div>
+      <div class="form-group">
+        <label>目的地城市 <span style="font-size:10px;color:#8c8c8c;">（填具体城市或"其他地区"）</span></label>
+        <input type="text" class="form-control seg-city" placeholder="如：全市、广州、洛阳、其他地区" />
+      </div>
+    </div>
+    <div class="form-row full">
+      <div class="form-group">
+        <label>目的地省份（英文，用于伙食补助）</label>
+        <input type="text" class="form-control seg-province-en" placeholder="如：Beijing、Tibet、Xinjiang" />
+      </div>
+    </div>
+  `;
+  return div;
+}
+
+function addSegment() {
+  segmentCount++;
+  const card = createSegmentCard(segmentCount);
+  $("segmentList").appendChild(card);
+  updateSegmentNumbers();
+}
+
+function removeSegment(btn) {
+  const card = btn.closest(".segment-card");
+  card.remove();
+  updateSegmentNumbers();
+}
+
+function updateSegmentNumbers() {
+  const cards = document.querySelectorAll(".segment-card");
+  cards.forEach((card, i) => {
+    card.querySelector(".seg-num").textContent = `第 ${i + 1} 段`;
+  });
+}
+
+$("btnAddSeg").addEventListener("click", addSegment);
+
+// 初始添加两段行程
+addSegment();
+addSegment();
+
+// ── 行程分析标签页切换 ────────────────────────────────────────
+document.querySelectorAll("#tripResultTabs .tab-btn").forEach(btn => {
+  btn.addEventListener("click", function () {
+    document.querySelectorAll("#tripResultTabs .tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll("#page-trip .tab-content").forEach(c => c.classList.remove("active"));
+    this.classList.add("active");
+    $(`tab-${this.dataset.tab}`).classList.add("active");
+  });
+});
+
+// ── 收集行程表单数据 ──────────────────────────────────────────
+function collectTripData() {
+  const cards = document.querySelectorAll(".segment-card");
+  const segments = [];
+  for (const card of cards) {
+    segments.push({
+      from_city: card.querySelector(".seg-from").value.trim(),
+      to_city: card.querySelector(".seg-to").value.trim(),
+      departure_date: card.querySelector(".seg-dep-date").value,
+      arrival_date: card.querySelector(".seg-arr-date").value,
+      destination_region: card.querySelector(".seg-region").value.trim(),
+      destination_city: card.querySelector(".seg-city").value.trim(),
+      destination_province_en: card.querySelector(".seg-province-en").value.trim(),
+    });
+  }
+  return {
+    employee_level: $("trip_employee_level").value,
+    business_type: $("trip_business_type").value,
+    segments,
+  };
+}
+
+// ── 渲染行程分析结果 ──────────────────────────────────────────
+function renderTripResult(r) {
+  // 横幅
+  const banner = $("tripResultBanner");
+  const isOk = r.is_closed_loop && r.is_reasonable;
+  banner.className = `result-banner ${isOk ? "pass" : (r.issues && r.issues.length > 0 ? "fail" : "pass")}`;
+  const loopIcon = r.is_closed_loop ? "✅" : "❌";
+  const reasonIcon = r.is_reasonable ? "✅" : "⚠️";
+  banner.innerHTML = `
+    <div class="result-icon">${r.is_closed_loop ? "🔄" : "⚠️"}</div>
+    <div>
+      <div class="result-title">${r.is_closed_loop ? "行程闭环" : "行程未闭环"}</div>
+      <div class="result-summary">
+        ${loopIcon} 闭环检测 &nbsp;|&nbsp; ${reasonIcon} 合理性检测 &nbsp;|&nbsp;
+        共 <strong>${r.trip_days}</strong> 天 · <strong>${r.total_nights}</strong> 晚
+      </div>
+    </div>
+  `;
+
+  // 显示标签页
+  $("tripResultTabs").style.display = "";
+  $("tripEmptyResult").style.display = "none";
+  $("tripResultDetail").style.display = "";
+
+  // 统计数字
+  $("tripStatGrid").innerHTML = `
+    <div class="trip-stat">
+      <div class="ts-label">出差总天数</div>
+      <div class="ts-value">${r.trip_days}<span class="ts-unit"> 天</span></div>
+    </div>
+    <div class="trip-stat">
+      <div class="ts-label">住宿晚数</div>
+      <div class="ts-value">${r.total_nights}<span class="ts-unit"> 晚</span></div>
+    </div>
+    <div class="trip-stat highlight">
+      <div class="ts-label">伙食补助估算</div>
+      <div class="ts-value">${r.meal_estimate ? r.meal_estimate.total.toLocaleString() : "—"}<span class="ts-unit"> 元</span></div>
+    </div>
+  `;
+
+  // 问题列表
+  if (r.issues && r.issues.length > 0) {
+    $("tripIssueSection").style.display = "";
+    $("tripIssueList").innerHTML = r.issues.map(issue =>
+      `<div class="issue-item">⚠️ ${escHtml(issue)}</div>`
+    ).join("");
+  } else {
+    $("tripIssueSection").style.display = "none";
+  }
+
+  // 时间线
+  $("tripTimeline").innerHTML = r.timeline.map(seg => `
+    <div class="tl-item">
+      <div class="tl-route">${escHtml(seg.from)} → ${escHtml(seg.to)}</div>
+      <div class="tl-date">${seg.departure_date} 出发 · ${seg.arrival_date} 到达${seg.duration_days > 0 ? ` · 途中 ${seg.duration_days} 天` : ""}</div>
+    </div>
+  `).join("");
+
+  // 伙食补助详情
+  const meal = r.meal_estimate;
+  if (meal) {
+    $("mealEmptyResult").style.display = "none";
+    $("mealDetail").style.display = "";
+    let rows = meal.details.map(d => `
+      <tr>
+        <td>${escHtml(d.destination)}</td>
+        <td>${d.nights} 天</td>
+        <td>${d.rate_per_day}</td>
+        <td>${d.subtotal.toLocaleString()}</td>
+      </tr>
+    `).join("");
+    if (meal.transit_days > 0) {
+      rows += `<tr><td>出发/返回途中</td><td>${meal.transit_days} 天</td><td>${meal.transit_rate}</td><td>${(meal.transit_days * meal.transit_rate).toLocaleString()}</td></tr>`;
+    }
+    rows += `<tr class="total-row"><td colspan="3">合计</td><td>${meal.total.toLocaleString()} 元</td></tr>`;
+    $("mealTableBody").innerHTML = rows;
+  }
+
+  // 住宿费估算
+  const lodging = r.lodging_estimate;
+  if (lodging) {
+    $("lodgingEmptyResult").style.display = "none";
+    $("lodgingDetail").style.display = "";
+
+    // 更新表头（增加"原始标准"列）
+    $("lodgingTable").querySelector("thead tr").innerHTML =
+      "<th>目的地</th><th>住宿晚数</th><th>原始标准（元/晚）</th><th>上限（元/晚）</th><th>最高报销（元）</th>";
+
+    let rows = lodging.details.map(d => {
+      // 目的地列（命中旺季时加旺季标签）
+      let destCell = escHtml(d.destination);
+      if (d.is_peak_season) {
+        const peakTip = d.peak_period ? `旺季区间：${d.peak_period}` : "旺季";
+        destCell += ` <span class="peak-badge" title="${escHtml(peakTip)}">🔥 旺季</span>`;
+      }
+
+      // 原始标准列（旺季时显示旺季标准，并附注普通标准）
+      let baseCell;
+      if (d.base_standard != null) {
+        if (d.is_peak_season && d.normal_standard != null && d.normal_standard !== d.base_standard) {
+          baseCell = `<span class="peak-standard" title="旺季标准（普通标准：${d.normal_standard} 元/晚）">${d.base_standard} <span style="font-size:10px;color:#fa8c16;">旺季</span></span>`;
+        } else {
+          baseCell = `${d.base_standard}`;
+        }
+      } else {
+        baseCell = `<span style="color:#ff4d4f;font-size:11px;">未找到标准<br>请检查目的地省份</span>`;
+      }
+
+      // 上限列（含上浮说明）
+      let maxCell;
+      if (d.max_per_night != null) {
+        if (d.uplift_ratio != null) {
+          maxCell = `<span title="${escHtml(d.uplift_note || '')}">${d.max_per_night} <span style="font-size:10px;color:#52c41a;">↑${d.uplift_ratio}%</span></span>`;
+        } else {
+          maxCell = `${d.max_per_night}`;
+        }
+      } else {
+        maxCell = "—";
+      }
+
+      const rowClass = d.is_peak_season ? ' class="peak-row"' : '';
+      return `<tr${rowClass}>
+        <td>${destCell}</td>
+        <td>${d.nights} 晚</td>
+        <td>${baseCell}</td>
+        <td>${maxCell}</td>
+        <td>${d.max_total != null ? d.max_total.toLocaleString() : "—"}</td>
+      </tr>`;
+    }).join("");
+
+    if (lodging.total_max > 0) {
+      rows += `<tr class="total-row"><td colspan="4">合计上限</td><td>${lodging.total_max.toLocaleString()} 元</td></tr>`;
+    }
+    $("lodgingTableBody").innerHTML = rows;
+
+    // 若有上浮，在表格下方补充说明
+    const hasUplift = lodging.details.some(d => d.uplift_ratio != null);
+    const noteEl = $("lodgingUpliftNote");
+    if (noteEl) {
+      noteEl.style.display = hasUplift ? "" : "none";
+    }
+    // 若有旺季，显示旺季提示
+    const hasPeak = lodging.details.some(d => d.is_peak_season);
+    const peakNoteEl = $("lodgingPeakNote");
+    if (peakNoteEl) {
+      if (hasPeak) {
+        // 收集所有旺季目的地及区间
+        const peakItems = lodging.details
+          .filter(d => d.is_peak_season)
+          .map(d => d.peak_period ? `${escHtml(d.destination)}（${escHtml(d.peak_period)}）` : escHtml(d.destination))
+          .join("、");
+        peakNoteEl.innerHTML = `🔥 <strong>旺季提示：</strong>${peakItems} 处于旺季区间，住宿费标准已按旺季价格计算，高于普通标准。`;
+        peakNoteEl.style.display = "";
+      } else {
+        peakNoteEl.style.display = "none";
+      }
+    }
+  }
+}
+
+// ── 行程表单提交 ──────────────────────────────────────────────
+// 全局存储最近一次行程表单数据，供 AI 分析使用
+let _lastTripData = null;
+
+$("tripForm").addEventListener("submit", async function (e) {
+  e.preventDefault();
+
+  const tripData = collectTripData();
+  if (!tripData.employee_level) { alert("请选择人员类别"); return; }
+  if (!tripData.business_type) { alert("请选择出行事由"); return; }
+  if (tripData.segments.length === 0) { alert("请至少添加一段行程"); return; }
+
+  // 保存表单数据供 AI 分析使用
+  _lastTripData = tripData;
+
+  // 重置 AI 分析面板状态
+  $("aiEmptyResult").style.display = "";
+  $("aiLoading").style.display = "none";
+  $("aiResult").style.display = "none";
+  $("aiError").style.display = "none";
+  $("btnStartAI").style.display = "";
+
+  const btn = $("tripSubmitBtn");
+  btn.disabled = true;
+  btn.classList.add("loading");
+
+  try {
+    const res = await fetch(`${API_BASE}/trip/analyze`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(tripData),
+    });
+    if (!res.ok) {
+      const err = await res.json();
+      throw new Error(err.error || `HTTP ${res.status}`);
+    }
+    const result = await res.json();
+    renderTripResult(result);
+
+    // 切换到概览标签
+    document.querySelectorAll("#tripResultTabs .tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll("#page-trip .tab-content").forEach(c => c.classList.remove("active"));
+    document.querySelector('[data-tab="trip-overview"]').classList.add("active");
+    $("tab-trip-overview").classList.add("active");
+
+  } catch (err) {
+    $("tripResultBanner").className = "result-banner fail";
+    $("tripResultBanner").innerHTML = `
+      <div class="result-icon">🔌</div>
+      <div>
+        <div class="result-title">请求失败</div>
+        <div class="result-summary">${escHtml(err.message)}</div>
+      </div>
+    `;
+  } finally {
+    btn.disabled = false;
+    btn.classList.remove("loading");
+  }
+});
+
+// ── AI 智能分析 ────────────────────────────────────────────────
+async function startAIAnalysis() {
+  if (!_lastTripData) {
+    alert("请先提交行程信息，再进行 AI 分析");
+    return;
+  }
+
+  // 切换到 AI 分析标签页
+  document.querySelectorAll("#tripResultTabs .tab-btn").forEach(b => b.classList.remove("active"));
+  document.querySelectorAll("#page-trip .tab-content").forEach(c => c.classList.remove("active"));
+  document.querySelector('[data-tab="trip-ai"]').classList.add("active");
+  $("tab-trip-ai").classList.add("active");
+
+  // 显示加载中
+  $("aiEmptyResult").style.display = "none";
+  $("aiLoading").style.display = "";
+  $("aiResult").style.display = "none";
+  $("aiError").style.display = "none";
+
+  try {
+    const res = await fetch(`${API_BASE}/trip/llm-analyze`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ..._lastTripData, timeout: 60 }),
+    });
+    if (!res.ok) {
+      const err = await res.json();
+      throw new Error(err.error || `HTTP ${res.status}`);
+    }
+    const data = await res.json();
+    renderAIResult(data.llm_result);
+  } catch (err) {
+    $("aiLoading").style.display = "none";
+    $("aiError").style.display = "";
+    $("aiError").innerHTML = `❌ AI 分析失败：${escHtml(err.message)}`;
+  }
+}
+
+function renderAIResult(r) {
+  $("aiLoading").style.display = "none";
+
+  if (r.error) {
+    $("aiError").style.display = "";
+    $("aiError").innerHTML = `❌ ${escHtml(r.error)}`;
+    return;
+  }
+
+  $("aiResult").style.display = "";
+
+  // ── 闭环结论横幅 ──
+  const isClosed = r.is_closed_loop === true;
+  const banner = $("aiConclusionBanner");
+  banner.className = `result-banner ${isClosed ? "pass" : "fail"}`;
+  banner.innerHTML = `
+    <div class="result-icon">${isClosed ? "✅" : "❌"}</div>
+    <div>
+      <div class="result-title">${isClosed ? "行程已闭环" : "行程未闭环"}</div>
+      <div class="result-summary">${escHtml(r.conclusion || "")}</div>
+    </div>
+  `;
+
+  // ── 验证详情（地理逻辑 + 时间顺序）──
+  $("aiVerifyGrid").innerHTML = `
+    <div class="dim-card">
+      <div class="dc-label">🌏 地理逻辑验证</div>
+      <div class="dc-text">${escHtml(r.geo_logic || "暂无分析")}</div>
+    </div>
+    <div class="dim-card">
+      <div class="dc-label">⏰ 时间顺序验证</div>
+      <div class="dc-text">${escHtml(r.time_logic || "暂无分析")}</div>
+    </div>
+  `;
+
+  // ── 发现的问题 ──
+  if (r.issues && r.issues.length > 0) {
+    $("aiIssueSection").style.display = "";
+    $("aiIssueList").innerHTML = r.issues.map(issue =>
+      `<div class="issue-item">⚠️ ${escHtml(issue)}</div>`
+    ).join("");
+  } else {
+    $("aiIssueSection").style.display = "none";
+  }
+
+  // ── 改进建议 ──
+  if (r.suggestions && r.suggestions.length > 0) {
+    $("aiSuggestionSection").style.display = "";
+    $("aiSuggestionList").innerHTML = r.suggestions.map(s =>
+      `<div class="suggestion-item">💡 ${escHtml(s)}</div>`
+    ).join("");
+  } else {
+    $("aiSuggestionSection").style.display = "none";
+  }
+
+  // ── 模型信息 ──
+  $("aiModelLabel").textContent = r.model ? `🤖 ${r.model}` : "";
+}
+
+// ── 初始化 ────────────────────────────────────────────────────
+checkHealth();
+setInterval(checkHealth, 10000);
+</script>
+</body>
+</html>

@@ -1,0 +1,1037 @@
+[
+{
+    "result": "valid",
+    "details": {
+        "raw_data": {
+            "note": "",
+            "cyjgxx": "查验成功发票一致",
+            "all_tax": "76.83",
+            "tax_rate": "9",
+            "check_code": "",
+            "detailList": [
+                {
+                    "xb": "二等座",
+                    "xw": "18F号",
+                    "kttz": "--",
+                    "name": "张治坤",
+                    "note": "",
+                    "type": "",
+                    "rowNo": "",
+                    "ssflbm": "",
+                    "taxRate": "0.09",
+                    "carriage": "07车",
+                    "plate_no": "",
+                    "trainNum": "G75",
+                    "boardDate": "20251002",
+                    "startTime": "07:05",
+                    "endStation": "怀化南",
+                    "ticketType": "",
+                    "documentNum": "432624******028795",
+                    "businessType": "0",
+                    "expense_item": "",
+                    "startStation": "北京西",
+                    "elecTicketNum": "2115273086092393158522025",
+                    "traffic_date_end": "",
+                    "tax_detail_amount": "",
+                    "traffic_date_start": ""
+                }
+            ],
+            "invalid_mark": "N",
+            "invoice_code": "",
+            "invoice_date": "20251119",
+            "invoice_type": "51",
+            "machine_code": "",
+            "invoice_money": "853.67",
+            "invoice_number": "25119121152005319784",
+            "purchaser_name": "北京大学",
+            "all_valorem_tax": "930.5",
+            "inspection_amount": "5",
+            "purchaser_taxpayer_number": "12100000400002259P"
+        },
+        "verify_time": "2025-12-26T06:20:49.813597+00:00",
+        "invalid_mark": "N",
+        "invoice_code": "",
+        "invoice_date": "20251119",
+        "invoice_type": "51",
+        "verify_source": "textin",
+        "invoice_number": "25119121152005319784",
+        "purchaser_taxpayer_number": "12100000400002259P"
+    },
+    "message": "验真成功，更新了5个字段",
+    "success": true,
+    "merge_result": {
+        "changes": {
+            "id_number": {
+                "new": "432624******028795",
+                "old": "4326241973****8795",
+                "reason": "值不同"
+            },
+            "tax_amount": {
+                "new": "76.83",
+                "old": "0.00",
+                "reason": "从验真数据填充"
+            },
+            "seat_number": {
+                "new": "18F号",
+                "old": "07车18F号",
+                "reason": "值不同"
+            },
+            "ticket_price": {
+                "new": "930.5",
+                "old": "930.50",
+                "reason": "值不同"
+            },
+            "departure_time": {
+                "new": "2025-10-02 07:05",
+                "old": "2025-10-01 23:05:00+00:00",
+                "reason": "值不同"
+            }
+        },
+        "updated": true,
+        "updated_fields": [
+            "tax_amount",
+            "ticket_price",
+            "id_number",
+            "seat_number",
+            "departure_time"
+        ]
+    }
+},
+
+{
+    "result": "valid",
+    "details": {
+        "raw_data": {
+            "gpNo": "",
+            "name": "刘宇航",
+            "note": "",
+            "cyjgxx": "查验成功发票一致",
+            "all_tax": "165.14",
+            "tax_rate": "",
+            "check_code": "",
+            "detailList": [
+                {
+                    "leg": "1",
+                    "name": "刘宇航",
+                    "note": "",
+                    "type": "",
+                    "rowNo": "",
+                    "ssflbm": "",
+                    "carrier": "国航",
+                    "plate_no": "",
+                    "seatLevel": "W",
+                    "endStation": "北京-首都 T3",
+                    "flightTime": "10:50",
+                    "carrierDate": "2024-10-13",
+                    "documentNum": "362204******090032",
+                    "tickedLevel": "W/CA4Z242534",
+                    "expense_item": "",
+                    "flightNumber": "CA1296",
+                    "startStation": "乌鲁木齐地窝堡 T2",
+                    "traffic_date_end": "",
+                    "tax_detail_amount": "",
+                    "traffic_date_start": ""
+                }
+            ],
+            "invalid_mark": "N",
+            "invoice_code": "",
+            "invoice_date": "20241014",
+            "invoice_type": "61",
+            "license_code": "362204******090032",
+            "machine_code": "",
+            "elecTicketNum": "9993466105507",
+            "invoice_money": "",
+            "invoice_number": "24118999211004474680",
+            "purchaser_name": "北京大学",
+            "all_valorem_tax": "2050.00",
+            "inspection_amount": "10",
+            "purchaser_taxpayer_number": "12100000400002259P"
+        },
+        "verify_time": "2025-12-26T06:23:38.435426+00:00",
+        "invalid_mark": "N",
+        "invoice_code": "",
+        "invoice_date": "20241014",
+        "invoice_type": "61",
+        "verify_source": "textin",
+        "invoice_number": "24118999211004474680",
+        "purchaser_taxpayer_number": "12100000400002259P"
+    },
+    "message": "验真成功，更新了8个字段",
+    "success": true,
+    "merge_result": {
+        "changes": {
+            "id_number": {
+                "new": "362204******090032",
+                "old": "362204********0032",
+                "reason": "值不同"
+            },
+            "tax_amount": {
+                "new": "165.14",
+                "old": "0.00",
+                "reason": "从验真数据填充"
+            },
+            "cabin_class": {
+                "new": "W",
+                "old": "economy",
+                "reason": "值不同"
+            },
+            "carrier_name": {
+                "new": "国航",
+                "old": null,
+                "reason": "当前字段为空"
+            },
+            "flight_number": {
+                "new": "CA1296",
+                "old": null,
+                "reason": "当前字段为空"
+            },
+            "departure_time": {
+                "new": "2024-10-13 10:50",
+                "old": null,
+                "reason": "从验真数据组合"
+            },
+            "arrival_airport": {
+                "new": "北京-首都 T3",
+                "old": null,
+                "reason": "当前字段为空"
+            },
+            "departure_airport": {
+                "new": "乌鲁木齐地窝堡 T2",
+                "old": null,
+                "reason": "当前字段为空"
+            }
+        },
+        "updated": true,
+        "updated_fields": [
+            "tax_amount",
+            "flight_number",
+            "departure_airport",
+            "arrival_airport",
+            "cabin_class",
+            "carrier_name",
+            "id_number",
+            "departure_time"
+        ]
+    }
+},
+
+{
+    "result": "valid",
+    "details": {
+        "raw_data": {
+            "note": "订单号:315755946711",
+            "cyjgxx": "查验成功发票一致",
+            "all_tax": "12.66",
+            "check_code": "25117000000742225706",
+            "detailList": [
+                {
+                    "num": "1.00000000",
+                    "type": "",
+                    "unit": "箱",
+                    "rowNo": "1",
+                    "ssflbm": "",
+                    "all_tax": "13.35",
+                    "plate_no": "",
+                    "standard": "红牛维生素牛磺酸",
+                    "tax_rate": "13",
+                    "detail_no": "1",
+                    "net_value": "102.65000000",
+                    "goods_name": "*软饮料*红牛（RedBull）维生素牛磺酸饮料 250ml*24罐 功能",
+                    "expense_item": "",
+                    "detail_amount": "102.65",
+                    "tax_unit_price": "",
+                    "taxClassifyCode": "1030307990000000000",
+                    "traffic_date_end": "",
+                    "tax_detail_amount": "",
+                    "traffic_date_start": ""
+                },
+                {
+                    "num": "",
+                    "type": "",
+                    "unit": "",
+                    "rowNo": "2",
+                    "ssflbm": "",
+                    "all_tax": "-0.69",
+                    "plate_no": "",
+                    "standard": "",
+                    "tax_rate": "13",
+                    "detail_no": "2",
+                    "net_value": "",
+                    "goods_name": "*软饮料*红牛（RedBull）维生素牛磺酸饮料 250ml*24罐 功能",
+                    "expense_item": "",
+                    "detail_amount": "-5.34",
+                    "tax_unit_price": "",
+                    "taxClassifyCode": "1030307990000000000",
+                    "traffic_date_end": "",
+                    "tax_detail_amount": "",
+                    "traffic_date_start": ""
+                }
+            ],
+            "saler_name": "北京京东弘健健康有限公司",
+            "invalid_mark": "N",
+            "invoice_code": "",
+            "invoice_date": "20250527",
+            "invoice_type": "32",
+            "machine_code": "",
+            "receive_name": "",
+            "invoice_money": "97.31",
+            "invoice_number": "25117000000742225706",
+            "purchaser_name": "北京大学工会",
+            "all_valorem_tax": "109.97",
+            "inspection_amount": "8",
+            "saler_bank_account": "招商银行股份有限公司北京亚运村支行 110939298810106",
+            "saler_bank_and_number": "招商银行股份有限公司北京亚运村支行 110939298810106",
+            "saler_taxpayer_number": "91110302MA01LR25XA",
+            "saler_address_or_phone": "北京市北京经济技术开发区科创十一街20号院3号楼8层801室 57807000",
+            "purchaser_bank_and_number": "",
+            "purchaser_taxpayer_number": "8111000071782973X6",
+            "seller_unit_or_individual": "北京京东弘健健康有限公司",
+            "purchaser_address_or_phone": ""
+        },
+        "verify_time": "2025-12-26T06:28:06.442784+00:00",
+        "invalid_mark": "N",
+        "invoice_code": "",
+        "invoice_date": "20250527",
+        "invoice_type": "32",
+        "verify_source": "textin",
+        "invoice_number": "25117000000742225706",
+        "purchaser_taxpayer_number": "8111000071782973X6"
+    },
+    "message": "验真成功，更新了7个字段, 导入了2条行项目",
+    "success": true,
+    "merge_result": {
+        "changes": {
+            "check_code": {
+                "new": "25117000000742225706",
+                "old": null,
+                "reason": "当前字段为空"
+            },
+            "issuer_phone": {
+                "new": "57807000",
+                "old": null,
+                "reason": "从验真数据拆分"
+            },
+            "issuer_tax_id": {
+                "new": "91110302MA01LR25XA",
+                "old": null,
+                "reason": "当前字段为空"
+            },
+            "issuer_address": {
+                "new": "北京市北京经济技术开发区科创十一街20号院3号楼8层801室",
+                "old": null,
+                "reason": "从验真数据拆分"
+            },
+            "issuer_bank_name": {
+                "new": "招商银行股份有限公司北京亚运村支行",
+                "old": null,
+                "reason": "从验真数据拆分"
+            },
+            "purchaser_tax_id": {
+                "new": "8111000071782973X6",
+                "old": null,
+                "reason": "当前字段为空"
+            },
+            "issuer_bank_account": {
+                "new": "110939298810106",
+                "old": null,
+                "reason": "从验真数据拆分"
+            }
+        },
+        "updated": true,
+        "updated_fields": [
+            "check_code",
+            "purchaser_tax_id",
+            "issuer_tax_id",
+            "issuer_address",
+            "issuer_phone",
+            "issuer_bank_name",
+            "issuer_bank_account"
+        ],
+        "duplicate_count": 0,
+        "line_items_count": 2,
+        "line_items_imported": true,
+        "total_line_items_count": 2,
+        "existing_line_items_count": 0
+    }
+},
+
+{
+    "result": "valid",
+    "details": {
+        "raw_data": {
+            "note": "2025年1月21日:北京-呼伦贝尔:CA1131;祝永贺:9992381146768 V舱",
+            "cyjgxx": "查验成功发票一致",
+            "all_tax": "79.25",
+            "check_code": "25112000000055933664",
+            "detailList": [
+                {
+                    "num": "1",
+                    "type": "",
+                    "unit": "",
+                    "rowNo": "1",
+                    "ssflbm": "",
+                    "all_tax": "79.25",
+                    "plate_no": "",
+                    "standard": "",
+                    "tax_rate": "6",
+                    "detail_no": "1",
+                    "net_value": "1320.75471698113",
+                    "goods_name": "*现代服务*机票款",
+                    "expense_item": "",
+                    "detail_amount": "1320.75",
+                    "tax_unit_price": "",
+                    "taxClassifyCode": "3049900000000000000",
+                    "traffic_date_end": "",
+                    "tax_detail_amount": "",
+                    "traffic_date_start": ""
+                }
+            ],
+            "saler_name": "北京美程旅行社有限公司",
+            "invalid_mark": "8",
+            "invoice_code": "",
+            "invoice_date": "20250320",
+            "invoice_type": "32",
+            "machine_code": "",
+            "receive_name": "",
+            "invoice_money": "1320.75",
+            "invoice_number": "25112000000055933664",
+            "purchaser_name": "北京大学",
+            "all_valorem_tax": "1400.00",
+            "inspection_amount": "1",
+            "saler_bank_account": "工商银行安华桥西支行 0200213519020031227",
+            "saler_bank_and_number": "工商银行安华桥西支行 0200213519020031227",
+            "saler_taxpayer_number": "91110102634334264D",
+            "saler_address_or_phone": "北京市西城区北三环中路18号1幢8层806室 010-82277730",
+            "purchaser_bank_and_number": "",
+            "purchaser_taxpayer_number": "12100000400002259P",
+            "seller_unit_or_individual": "北京美程旅行社有限公司",
+            "purchaser_address_or_phone": ""
+        },
+        "verify_time": "2025-12-26T06:36:26.247092+00:00",
+        "invalid_mark": "8",
+        "invoice_code": "",
+        "invoice_date": "20250320",
+        "invoice_type": "32",
+        "verify_source": "textin",
+        "invoice_number": "25112000000055933664",
+        "purchaser_taxpayer_number": "12100000400002259P"
+    },
+    "message": "验真成功，更新了7个字段, 导入了1条行项目",
+    "success": true,
+    "merge_result": {
+        "changes": {
+            "check_code": {
+                "new": "25112000000055933664",
+                "old": null,
+                "reason": "当前字段为空"
+            },
+            "issuer_phone": {
+                "new": "010-82277730",
+                "old": null,
+                "reason": "从验真数据拆分"
+            },
+            "issuer_tax_id": {
+                "new": "91110102634334264D",
+                "old": null,
+                "reason": "当前字段为空"
+            },
+            "issuer_address": {
+                "new": "北京市西城区北三环中路18号1幢8层806室",
+                "old": null,
+                "reason": "从验真数据拆分"
+            },
+            "issuer_bank_name": {
+                "new": "工商银行安华桥西支行",
+                "old": null,
+                "reason": "从验真数据拆分"
+            },
+            "purchaser_tax_id": {
+                "new": "12100000400002259P",
+                "old": null,
+                "reason": "当前字段为空"
+            },
+            "issuer_bank_account": {
+                "new": "0200213519020031227",
+                "old": null,
+                "reason": "从验真数据拆分"
+            }
+        },
+        "updated": true,
+        "updated_fields": [
+            "check_code",
+            "purchaser_tax_id",
+            "issuer_tax_id",
+            "issuer_address",
+            "issuer_phone",
+            "issuer_bank_name",
+            "issuer_bank_account"
+        ],
+        "duplicate_count": 0,
+        "line_items_count": 1,
+        "line_items_imported": true,
+        "total_line_items_count": 1,
+        "existing_line_items_count": 0
+    }
+},
+
+{
+    "result": "valid",
+    "details": {
+        "raw_data": {
+            "note": "订单号:315755946711",
+            "cyjgxx": "查验成功发票一致",
+            "all_tax": "12.66",
+            "check_code": "25117000000742225706",
+            "detailList": [
+                {
+                    "num": "1.00000000",
+                    "type": "",
+                    "unit": "箱",
+                    "rowNo": "1",
+                    "ssflbm": "",
+                    "all_tax": "13.35",
+                    "plate_no": "",
+                    "standard": "红牛维生素牛磺酸",
+                    "tax_rate": "13",
+                    "detail_no": "1",
+                    "net_value": "102.65000000",
+                    "goods_name": "*软饮料*红牛（RedBull）维生素牛磺酸饮料 250ml*24罐 功能",
+                    "expense_item": "",
+                    "detail_amount": "102.65",
+                    "tax_unit_price": "",
+                    "taxClassifyCode": "1030307990000000000",
+                    "traffic_date_end": "",
+                    "tax_detail_amount": "",
+                    "traffic_date_start": ""
+                },
+                {
+                    "num": "",
+                    "type": "",
+                    "unit": "",
+                    "rowNo": "2",
+                    "ssflbm": "",
+                    "all_tax": "-0.69",
+                    "plate_no": "",
+                    "standard": "",
+                    "tax_rate": "13",
+                    "detail_no": "2",
+                    "net_value": "",
+                    "goods_name": "*软饮料*红牛（RedBull）维生素牛磺酸饮料 250ml*24罐 功能",
+                    "expense_item": "",
+                    "detail_amount": "-5.34",
+                    "tax_unit_price": "",
+                    "taxClassifyCode": "1030307990000000000",
+                    "traffic_date_end": "",
+                    "tax_detail_amount": "",
+                    "traffic_date_start": ""
+                }
+            ],
+            "saler_name": "北京京东弘健健康有限公司",
+            "invalid_mark": "N",
+            "invoice_code": "",
+            "invoice_date": "20250527",
+            "invoice_type": "32",
+            "machine_code": "",
+            "receive_name": "",
+            "invoice_money": "97.31",
+            "invoice_number": "25117000000742225706",
+            "purchaser_name": "北京大学工会",
+            "all_valorem_tax": "109.97",
+            "inspection_amount": "9",
+            "saler_bank_account": "招商银行股份有限公司北京亚运村支行 110939298810106",
+            "saler_bank_and_number": "招商银行股份有限公司北京亚运村支行 110939298810106",
+            "saler_taxpayer_number": "91110302MA01LR25XA",
+            "saler_address_or_phone": "北京市北京经济技术开发区科创十一街20号院3号楼8层801室 57807000",
+            "purchaser_bank_and_number": "",
+            "purchaser_taxpayer_number": "8111000071782973X6",
+            "seller_unit_or_individual": "北京京东弘健健康有限公司",
+            "purchaser_address_or_phone": ""
+        },
+        "verify_time": "2025-12-26T08:34:34.928763+00:00",
+        "invalid_mark": "N",
+        "invoice_code": "",
+        "invoice_date": "20250527",
+        "invoice_type": "32",
+        "verify_source": "textin",
+        "invoice_number": "25117000000742225706",
+        "purchaser_taxpayer_number": "8111000071782973X6"
+    },
+    "message": "验真成功，更新了7个字段, 导入了2条行项目",
+    "success": true,
+    "merge_result": {
+        "changes": {
+            "check_code": {
+                "new": "25117000000742225706",
+                "old": null,
+                "reason": "当前字段为空"
+            },
+            "issuer_phone": {
+                "new": "57807000",
+                "old": null,
+                "reason": "从验真数据拆分"
+            },
+            "issuer_tax_id": {
+                "new": "91110302MA01LR25XA",
+                "old": null,
+                "reason": "当前字段为空"
+            },
+            "issuer_address": {
+                "new": "北京市北京经济技术开发区科创十一街20号院3号楼8层801室",
+                "old": null,
+                "reason": "从验真数据拆分"
+            },
+            "issuer_bank_name": {
+                "new": "招商银行股份有限公司北京亚运村支行",
+                "old": null,
+                "reason": "从验真数据拆分"
+            },
+            "purchaser_tax_id": {
+                "new": "8111000071782973X6",
+                "old": null,
+                "reason": "当前字段为空"
+            },
+            "issuer_bank_account": {
+                "new": "110939298810106",
+                "old": null,
+                "reason": "从验真数据拆分"
+            }
+        },
+        "updated": true,
+        "updated_fields": [
+            "check_code",
+            "purchaser_tax_id",
+            "issuer_tax_id",
+            "issuer_address",
+            "issuer_phone",
+            "issuer_bank_name",
+            "issuer_bank_account"
+        ],
+        "duplicate_count": 0,
+        "line_items_count": 2,
+        "line_items_imported": true,
+        "total_line_items_count": 2,
+        "existing_line_items_count": 0
+    }
+},
+
+{
+    "result": "invalid",
+    "details": {
+        "reason": "发票信息与税务系统记录不一致",
+        "verify_msg": "发票信息不一致，请核对发票信息",
+        "verify_code": "006",
+        "verify_time": "2025-12-26T08:39:20.649012+00:00",
+        "verify_source": "textin"
+    },
+    "message": "发票信息不一致: 发票信息不一致，请核对发票信息",
+    "success": true
+},
+
+{
+    "result": "valid",
+    "details": {
+        "raw_data": {
+            "note": "订单号:315755946711",
+            "cyjgxx": "查验成功发票一致",
+            "all_tax": "12.66",
+            "check_code": "25117000000742225706",
+            "detailList": [
+                {
+                    "num": "1.00000000",
+                    "type": "",
+                    "unit": "箱",
+                    "rowNo": "1",
+                    "ssflbm": "",
+                    "all_tax": "13.35",
+                    "plate_no": "",
+                    "standard": "红牛维生素牛磺酸",
+                    "tax_rate": "13",
+                    "detail_no": "1",
+                    "net_value": "102.65000000",
+                    "goods_name": "*软饮料*红牛（RedBull）维生素牛磺酸饮料 250ml*24罐 功能",
+                    "expense_item": "",
+                    "detail_amount": "102.65",
+                    "tax_unit_price": "",
+                    "taxClassifyCode": "1030307990000000000",
+                    "traffic_date_end": "",
+                    "tax_detail_amount": "",
+                    "traffic_date_start": ""
+                },
+                {
+                    "num": "",
+                    "type": "",
+                    "unit": "",
+                    "rowNo": "2",
+                    "ssflbm": "",
+                    "all_tax": "-0.69",
+                    "plate_no": "",
+                    "standard": "",
+                    "tax_rate": "13",
+                    "detail_no": "2",
+                    "net_value": "",
+                    "goods_name": "*软饮料*红牛（RedBull）维生素牛磺酸饮料 250ml*24罐 功能",
+                    "expense_item": "",
+                    "detail_amount": "-5.34",
+                    "tax_unit_price": "",
+                    "taxClassifyCode": "1030307990000000000",
+                    "traffic_date_end": "",
+                    "tax_detail_amount": "",
+                    "traffic_date_start": ""
+                }
+            ],
+            "saler_name": "北京京东弘健健康有限公司",
+            "invalid_mark": "N",
+            "invoice_code": "",
+            "invoice_date": "20250527",
+            "invoice_type": "32",
+            "machine_code": "",
+            "receive_name": "",
+            "invoice_money": "97.31",
+            "invoice_number": "25117000000742225706",
+            "purchaser_name": "北京大学工会",
+            "all_valorem_tax": "109.97",
+            "inspection_amount": "10",
+            "saler_bank_account": "招商银行股份有限公司北京亚运村支行 110939298810106",
+            "saler_bank_and_number": "招商银行股份有限公司北京亚运村支行 110939298810106",
+            "saler_taxpayer_number": "91110302MA01LR25XA",
+            "saler_address_or_phone": "北京市北京经济技术开发区科创十一街20号院3号楼8层801室 57807000",
+            "purchaser_bank_and_number": "",
+            "purchaser_taxpayer_number": "8111000071782973X6",
+            "seller_unit_or_individual": "北京京东弘健健康有限公司",
+            "purchaser_address_or_phone": ""
+        },
+        "verify_time": "2025-12-26T08:55:56.501092+00:00",
+        "invalid_mark": "N",
+        "invoice_code": "",
+        "invoice_date": "20250527",
+        "invoice_type": "32",
+        "verify_source": "textin",
+        "invoice_number": "25117000000742225706",
+        "purchaser_taxpayer_number": "8111000071782973X6"
+    },
+    "message": "验真成功，更新了6个字段, 导入了2条行项目",
+    "success": true,
+    "merge_result": {
+        "changes": {
+            "issuer_phone": {
+                "new": "57807000",
+                "old": null,
+                "reason": "从验真数据拆分"
+            },
+            "issuer_tax_id": {
+                "new": "91110302MA01LR25XA",
+                "old": null,
+                "reason": "当前字段为空"
+            },
+            "issuer_address": {
+                "new": "北京市北京经济技术开发区科创十一街20号院3号楼8层801室",
+                "old": null,
+                "reason": "从验真数据拆分"
+            },
+            "issuer_bank_name": {
+                "new": "招商银行股份有限公司北京亚运村支行",
+                "old": null,
+                "reason": "从验真数据拆分"
+            },
+            "purchaser_tax_id": {
+                "new": "8111000071782973X6",
+                "old": null,
+                "reason": "当前字段为空"
+            },
+            "issuer_bank_account": {
+                "new": "110939298810106",
+                "old": null,
+                "reason": "从验真数据拆分"
+            }
+        },
+        "updated": true,
+        "updated_fields": [
+            "purchaser_tax_id",
+            "issuer_tax_id",
+            "issuer_address",
+            "issuer_phone",
+            "issuer_bank_name",
+            "issuer_bank_account"
+        ],
+        "duplicate_count": 0,
+        "line_items_count": 2,
+        "line_items_imported": true,
+        "total_line_items_count": 2,
+        "existing_line_items_count": 0
+    }
+},
+
+{
+    "result": "valid",
+    "details": {
+        "raw_data": {
+            "note": "订单号:315755946711",
+            "cyjgxx": "查验成功发票一致",
+            "all_tax": "12.66",
+            "check_code": "25117000000742225706",
+            "detailList": [
+                {
+                    "num": "1.00000000",
+                    "type": "",
+                    "unit": "箱",
+                    "rowNo": "1",
+                    "ssflbm": "",
+                    "all_tax": "13.35",
+                    "plate_no": "",
+                    "standard": "红牛维生素牛磺酸",
+                    "tax_rate": "13",
+                    "detail_no": "1",
+                    "net_value": "102.65000000",
+                    "goods_name": "*软饮料*红牛（RedBull）维生素牛磺酸饮料 250ml*24罐 功能",
+                    "expense_item": "",
+                    "detail_amount": "102.65",
+                    "tax_unit_price": "",
+                    "taxClassifyCode": "1030307990000000000",
+                    "traffic_date_end": "",
+                    "tax_detail_amount": "",
+                    "traffic_date_start": ""
+                },
+                {
+                    "num": "",
+                    "type": "",
+                    "unit": "",
+                    "rowNo": "2",
+                    "ssflbm": "",
+                    "all_tax": "-0.69",
+                    "plate_no": "",
+                    "standard": "",
+                    "tax_rate": "13",
+                    "detail_no": "2",
+                    "net_value": "",
+                    "goods_name": "*软饮料*红牛（RedBull）维生素牛磺酸饮料 250ml*24罐 功能",
+                    "expense_item": "",
+                    "detail_amount": "-5.34",
+                    "tax_unit_price": "",
+                    "taxClassifyCode": "1030307990000000000",
+                    "traffic_date_end": "",
+                    "tax_detail_amount": "",
+                    "traffic_date_start": ""
+                }
+            ],
+            "saler_name": "北京京东弘健健康有限公司",
+            "invalid_mark": "N",
+            "invoice_code": "",
+            "invoice_date": "20250527",
+            "invoice_type": "32",
+            "machine_code": "",
+            "receive_name": "",
+            "invoice_money": "97.31",
+            "invoice_number": "25117000000742225706",
+            "purchaser_name": "北京大学工会",
+            "all_valorem_tax": "109.97",
+            "inspection_amount": "11",
+            "saler_bank_account": "招商银行股份有限公司北京亚运村支行 110939298810106",
+            "saler_bank_and_number": "招商银行股份有限公司北京亚运村支行 110939298810106",
+            "saler_taxpayer_number": "91110302MA01LR25XA",
+            "saler_address_or_phone": "北京市北京经济技术开发区科创十一街20号院3号楼8层801室 57807000",
+            "purchaser_bank_and_number": "",
+            "purchaser_taxpayer_number": "8111000071782973X6",
+            "seller_unit_or_individual": "北京京东弘健健康有限公司",
+            "purchaser_address_or_phone": ""
+        },
+        "verify_time": "2025-12-26T09:04:48.000783+00:00",
+        "invalid_mark": "N",
+        "invoice_code": "",
+        "invoice_date": "20250527",
+        "invoice_type": "32",
+        "verify_source": "textin",
+        "invoice_number": "25117000000742225706",
+        "purchaser_taxpayer_number": "8111000071782973X6"
+    },
+    "message": "验真成功，更新了6个字段, 导入了0条行项目",
+    "success": true,
+    "merge_result": {
+        "changes": {
+            "issuer_phone": {
+                "new": "57807000",
+                "old": null,
+                "reason": "从验真数据拆分"
+            },
+            "issuer_tax_id": {
+                "new": "91110302MA01LR25XA",
+                "old": null,
+                "reason": "当前字段为空"
+            },
+            "issuer_address": {
+                "new": "北京市北京经济技术开发区科创十一街20号院3号楼8层801室",
+                "old": null,
+                "reason": "从验真数据拆分"
+            },
+            "issuer_bank_name": {
+                "new": "招商银行股份有限公司北京亚运村支行",
+                "old": null,
+                "reason": "从验真数据拆分"
+            },
+            "purchaser_tax_id": {
+                "new": "8111000071782973X6",
+                "old": null,
+                "reason": "当前字段为空"
+            },
+            "issuer_bank_account": {
+                "new": "110939298810106",
+                "old": null,
+                "reason": "从验真数据拆分"
+            }
+        },
+        "updated": true,
+        "updated_fields": [
+            "purchaser_tax_id",
+            "issuer_tax_id",
+            "issuer_address",
+            "issuer_phone",
+            "issuer_bank_name",
+            "issuer_bank_account"
+        ],
+        "duplicate_count": 0,
+        "line_items_count": 0,
+        "line_items_imported": true,
+        "total_line_items_count": 0,
+        "existing_line_items_count": 0
+    }
+},
+
+{
+    "result": "valid",
+    "details": {
+        "raw_data": {
+            "note": "",
+            "cyjgxx": "查验成功发票一致",
+            "all_tax": "10.97",
+            "check_code": "25312000000110002267",
+            "detailList": [
+                {
+                    "num": "1",
+                    "type": "",
+                    "unit": "台",
+                    "rowNo": "1",
+                    "ssflbm": "",
+                    "all_tax": "2.80",
+                    "plate_no": "",
+                    "standard": "",
+                    "tax_rate": "1",
+                    "detail_no": "1",
+                    "net_value": "280.455445544554",
+                    "goods_name": "*家具*活动文件柜",
+                    "expense_item": "",
+                    "detail_amount": "280.46",
+                    "tax_unit_price": "",
+                    "taxClassifyCode": "1050201040000000000",
+                    "traffic_date_end": "",
+                    "tax_detail_amount": "",
+                    "traffic_date_start": ""
+                },
+                {
+                    "num": "1",
+                    "type": "",
+                    "unit": "台",
+                    "rowNo": "2",
+                    "ssflbm": "",
+                    "all_tax": "8.17",
+                    "plate_no": "",
+                    "standard": "",
+                    "tax_rate": "1",
+                    "detail_no": "2",
+                    "net_value": "816.554455445545",
+                    "goods_name": "*家具*六门书柜右",
+                    "expense_item": "",
+                    "detail_amount": "816.55",
+                    "tax_unit_price": "",
+                    "taxClassifyCode": "1050201040000000000",
+                    "traffic_date_end": "",
+                    "tax_detail_amount": "",
+                    "traffic_date_start": ""
+                }
+            ],
+            "saler_name": "上海魁迦家具有限公司",
+            "invalid_mark": "N",
+            "invoice_code": "",
+            "invoice_date": "20250411",
+            "invoice_type": "32",
+            "machine_code": "",
+            "receive_name": "",
+            "invoice_money": "1097.01",
+            "invoice_number": "25312000000110002267",
+            "purchaser_name": "北京大学",
+            "all_valorem_tax": "1107.98",
+            "inspection_amount": "1",
+            "saler_bank_account": "中国建设银行股份有限公司上海华和路支行 310501110177000001099",
+            "saler_bank_and_number": "中国建设银行股份有限公司上海华和路支行 310501110177000001099",
+            "saler_taxpayer_number": "91310230MACWC2HE1P",
+            "saler_address_or_phone": "上海市崇明区绿华镇富华路79号（上海绿华经济开发区） 15821085058",
+            "purchaser_bank_and_number": "",
+            "purchaser_taxpayer_number": "12100000400002259P",
+            "seller_unit_or_individual": "上海魁迦家具有限公司",
+            "purchaser_address_or_phone": ""
+        },
+        "verify_time": "2025-12-26T09:09:14.995470+00:00",
+        "invalid_mark": "N",
+        "invoice_code": "",
+        "invoice_date": "20250411",
+        "invoice_type": "32",
+        "verify_source": "textin",
+        "invoice_number": "25312000000110002267",
+        "purchaser_taxpayer_number": "12100000400002259P"
+    },
+    "message": "验真成功，更新了7个字段, 导入了0条行项目",
+    "success": true,
+    "merge_result": {
+        "changes": {
+            "issuer_name": {
+                "new": "上海魁迦家具有限公司",
+                "old": "上海魅迪家具有限公司",
+                "reason": "值不同"
+            },
+            "issuer_phone": {
+                "new": "15821085058",
+                "old": null,
+                "reason": "从验真数据拆分"
+            },
+            "issuer_tax_id": {
+                "new": "91310230MACWC2HE1P",
+                "old": null,
+                "reason": "当前字段为空"
+            },
+            "issuer_address": {
+                "new": "上海市崇明区绿华镇富华路79号（上海绿华经济开发区）",
+                "old": null,
+                "reason": "从验真数据拆分"
+            },
+            "issuer_bank_name": {
+                "new": "中国建设银行股份有限公司上海华和路支行",
+                "old": null,
+                "reason": "从验真数据拆分"
+            },
+            "purchaser_tax_id": {
+                "new": "12100000400002259P",
+                "old": null,
+                "reason": "当前字段为空"
+            },
+            "issuer_bank_account": {
+                "new": "310501110177000001099",
+                "old": null,
+                "reason": "从验真数据拆分"
+            }
+        },
+        "updated": true,
+        "updated_fields": [
+            "purchaser_tax_id",
+            "issuer_name",
+            "issuer_tax_id",
+            "issuer_address",
+            "issuer_phone",
+            "issuer_bank_name",
+            "issuer_bank_account"
+        ],
+        "duplicate_count": 0,
+        "line_items_count": 0,
+        "line_items_imported": true,
+        "total_line_items_count": 0,
+        "existing_line_items_count": 0
+    }
+}
+]

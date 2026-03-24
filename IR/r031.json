@@ -1,0 +1,16 @@
+{
+  "rule_id": "R031",
+  "rule_type": "prohibition",
+  "priority": 5,
+  "conditions": {
+    "logic": "AND",
+    "items": [
+      {"field": "external_transport_provided", "operator": "equal", "value": true}
+    ]
+  },
+  "effects": [
+    {"field": "local_transport_per_day", "action": "forbid", "value": null, "unit": null}
+  ],
+  "exception_of": null,
+  "source_text": "已由校外单位负担市内交通费用的，不得重复报销。"
+}
